@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<script>
+(function () {
+  try {
+    var log = console.error ? console.error.bind(console) : function () {};
+    console.error = function () {
+      var text = "";
+      for (var i = 0; i < arguments.length; i++) {
+        var part = arguments[i];
+        text += part && part.message ? part.message : String(part);
+      }
+      if (text.indexOf("localStorage") !== -1 || text.indexOf("sessionStorage") !== -1) return;
+      return log.apply(console, arguments);
+    };
+  } catch (e) {}
+  window.addEventListener("error", function (event) {
+    var message = String(event && event.message || "");
+    if (message.indexOf("localStorage") !== -1 || message.indexOf("sessionStorage") !== -1) {
+      event.preventDefault();
+      if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+    }
+  }, true);
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (reg) { reg.unregister(); });
+      }).catch(function () {});
+    }
+  } catch (e) {}
+  function Memory() { this.map = Object.create(null); }
+  Memory.prototype.getItem = function (key) {
+    key = String(key);
+    return Object.prototype.hasOwnProperty.call(this.map, key) ? this.map[key] : null;
+  };
+  Memory.prototype.setItem = function (key, value) { this.map[String(key)] = String(value); };
+  Memory.prototype.removeItem = function (key) { delete this.map[String(key)]; };
+  Memory.prototype.clear = function () { this.map = Object.create(null); };
+  Memory.prototype.key = function (index) {
+    var keys = Object.keys(this.map);
+    return index >= 0 && index < keys.length ? keys[index] : null;
+  };
+  Object.defineProperty(Memory.prototype, "length", {
+    get: function () { return Object.keys(this.map).length; }
+  });
+  var memory = new Memory();
+  var nativeOk = false;
+  try {
+    var box = window.localStorage;
+    box.setItem("topik_probe", "1");
+    nativeOk = box.getItem("topik_probe") === "1";
+    box.removeItem("topik_probe");
+  } catch (e) {
+    nativeOk = false;
+  }
+  function hide(name) {
+    try {
+      Object.defineProperty(window, name, { configurable: true, get: function () { return memory; } });
+    } catch (e) {}
+  }
+  if (!nativeOk) {
+    hide("localStorage");
+    hide("sessionStorage");
+  }
+})();
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPIK 1 Korean Reading Program</title>
+<style>
+:root {
+  --bg: #0f0f0f; --card: #1a1a1a; --border: #2a2a2a;
+  --text: #f0f0f0; --muted: #8d8d8d; --accent: #4f8cff;
+  --green: #3dd68c; --red: #ff5c5c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 720px; padding: 20px 16px 48px;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+header { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.mark {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: #243044; color: #9ec1ff; font-weight: 700;
+}
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.subtitle { color: var(--muted); margin: 0 0 16px; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.tab {
+  background: none; border: none; color: var(--muted); padding: 8px 10px;
+  cursor: pointer; white-space: nowrap; font-size: 0.92rem;
+}
+.tab.active { color: var(--text); border-bottom: 2px solid var(--accent); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.stat, .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+.card { margin-bottom: 12px; }
+.stat-value { font-size: 1.35rem; font-weight: 700; }
+.stat-label { color: var(--muted); font-size: 0.8rem; }
+.korean { font-size: 1.45rem; font-weight: 650; margin: 10px 0; line-height: 1.55; }
+.hints { color: #c5c5c5; font-size: 0.92rem; margin: 8px 0 12px; }
+input[type="text"], select, textarea {
+  width: 100%; background: #111; color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 1rem;
+}
+button.primary, button.secondary {
+  width: 100%; border: none; border-radius: 10px; padding: 12px 16px;
+  font-size: 1rem; cursor: pointer; margin-top: 8px;
+}
+button.primary { background: var(--accent); color: white; }
+button.secondary { background: #2c2c2c; color: var(--text); }
+.row { display: flex; gap: 8px; }
+.row button { width: auto; flex: 1; }
+.feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; }
+.correct { background: #1a3a2a; color: var(--green); }
+.wrong { background: #3a1a1a; color: var(--red); }
+.badge {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px;
+  background: #243044; color: #b9d0ff; margin-right: 6px;
+}
+.badge.news { background: #3a341c; color: #f0d48a; }
+.badge.social { background: #1c3330; color: #9ee0c8; }
+.badge.story { background: #2d2440; color: #d2c0f5; }
+.badge.history { background: #3a2430; color: #f0b7c8; }
+.badge.locked { background: #2a2a2a; color: #888; }
+.badge.current { background: #1d3358; color: #9ec1ff; }
+.badge.done { background: #1a3a2a; color: var(--green); }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.toggle { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 0.92rem; }
+.milestone, .sample { padding: 12px 0; border-top: 1px solid var(--border); }
+.chat { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; max-height: 420px; overflow: auto; }
+.bubble { padding: 10px 12px; border-radius: 12px; white-space: pre-wrap; }
+.bubble.user { background: #243044; margin-left: 32px; }
+.bubble.agent { background: #1c1c1c; border: 1px solid var(--border); margin-right: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chips button {
+  width: auto; background: #222; color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 10px; cursor: pointer; font-size: 0.82rem;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">한</div>
+  <h1>TOPIK 1 Korean Reading Program</h1>
+</header>
+<p class="subtitle">Read a sentence, type the English, and come back later for the words that are due.</p>
+
+<div class="tabs">
+  <button class="tab active" type="button" onclick="showTab('roadmap', this)">Roadmap</button>
+  <button class="tab" type="button" onclick="showTab('practice', this)">Practice</button>
+  <button class="tab" type="button" onclick="showTab('milestones', this)">Milestones</button>
+  <button class="tab" type="button" onclick="showTab('sources', this)">Sources</button>
+  <button class="tab" type="button" onclick="showTab('ask', this)">Ask</button>
+  <button class="tab" type="button" onclick="showTab('journey', this)">Journey</button>
+  <button class="tab" type="button" onclick="showTab('sheet', this)">Words</button>
+</div>
+
+<div id="roadmap" class="tab-content">
+  <div class="grid">
+    <div class="stat"><div class="stat-value" id="hours">0h 0m / 200h</div><div class="stat-label">Time actually spent answering</div></div>
+    <div class="stat"><div class="stat-value" id="words">0 / 800</div><div class="stat-label">Words seen in this library</div></div>
+    <div class="stat"><div class="stat-value" id="mastered">0</div><div class="stat-label">On a longer review gap</div></div>
+    <div class="stat"><div class="stat-value" id="unit-label">Basics</div><div class="stat-label">Current category</div></div>
+  </div>
+  <div class="card">
+    <h2>How to study</h2>
+    <p class="muted">Open Practice and translate the sentence. The next line changes shape, so food does not follow food and a job line does not follow another job. Each word is scheduled in the background: after a correct answer it waits 1 day, then 6 days, then longer. A miss brings that word back the next day. Time is counted only when you check an answer, up to 3 minutes for that sentence. Progress is saved in this page’s address, so a new tab opened from that link keeps your hours and words.</p>
+    <button class="secondary" type="button" onclick="resetProgress()">Reset progress</button>
+  </div>
+</div>
+
+<div id="practice" class="tab-content" style="display:none">
+  <div class="card">
+    <h2>Sentence practice</h2>
+    <p class="muted">Read the Korean and type the English. Turn meanings on when a sentence is still new.</p>
+    <div class="toggle">
+      <label for="sourceFilter">Source</label>
+      <select id="sourceFilter" onchange="renderQuestion()">
+        <option value="all">All sources</option>
+        <option value="ai">AI practice</option>
+        <option value="news">News-style</option>
+        <option value="social">Social-style</option>
+        <option value="story">Short story</option>
+        <option value="history">History</option>
+      </select>
+    </div>
+    <div class="toggle">
+      <input type="checkbox" id="hintsToggle" checked>
+      <label for="hintsToggle">Show word meanings</label>
+    </div>
+    <div class="muted" id="score">Score: 0 / 0</div>
+    <div id="question-area"></div>
+  </div>
+</div>
+
+<div id="milestones" class="tab-content" style="display:none">
+  <div class="card">
+    <h2>Milestone categories</h2>
+    <p class="muted">Ten categories, 20 hours apart. Practice stays in the categories your logged time has reached. The samples below are previews and do not change your progress.</p>
+    <div id="milestone-list"></div>
+  </div>
+</div>
+
+<div id="sources" class="tab-content" style="display:none">
+  <div class="card">
+    <h2>Where sentences come from</h2>
+    <p class="muted">News articles, social posts, and published stories are not pasted here. Every line was written for study.</p>
+    <div id="source-list"></div>
+  </div>
+</div>
+
+<div id="ask" class="tab-content" style="display:none">
+  <div class="card">
+    <h2>Study tutor</h2>
+    <p class="muted">Looks through this file only: the sentence on screen, the word list, and the milestones. It does not browse the web.</p>
+    <div class="chips" id="chips"></div>
+    <div class="chat" id="chat"></div>
+    <form id="ask-form">
+      <textarea id="ask-input" rows="2" placeholder="Ask about this sentence, a word, or your milestone"></textarea>
+      <button class="primary" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+
+<div id="journey" class="tab-content" style="display:none">
+  <div class="card">
+    <h2>Start-to-finish preview</h2>
+    <p class="muted">This runs a modeled 200-hour learner on the same sentences. It does not change your saved progress.</p>
+    <button class="primary" type="button" onclick="runJourney()">Run the 200-hour preview</button>
+    <div id="journey-out"></div>
+  </div>
+</div>
+
+<div id="sheet" class="tab-content" style="display:none">
+  <div class="card">
+    <h2>Practiced words</h2>
+    <p class="muted">Only words that have already appeared in a sentence you answered.</p>
+    <div id="word-list"></div>
+  </div>
+</div>
+
+<script>
+/* TOPIK 1 reading engine. Browser global + Node export. */
+(function (root) {
+  "use strict";
+
+  const WORD_TARGET = 800;
+  const HOUR_TARGET = 200;
+  const COOLDOWN = 10;
+  const CONSECUTIVE_MASTERY = 3;
+  const MIN_EXPOSURES = 4;
+  const TARGET_EXPOSURES = 8;
+
+  const MILESTONES = [
+    { id: 1, category: "Basics", hours: [0, 20], words: 80, focus: "Greetings, daily routine, short sentences" },
+    { id: 2, category: "People", hours: [20, 40], words: 160, focus: "Family and people around you" },
+    { id: 3, category: "Food", hours: [40, 60], words: 240, focus: "Meals, orders, and 을/를" },
+    { id: 4, category: "Time", hours: [60, 80], words: 320, focus: "Days, today/yesterday, time phrases" },
+    { id: 5, category: "Places", hours: [80, 100], words: 400, focus: "Going places, 에 and 에서" },
+    { id: 6, category: "Home", hours: [100, 120], words: 480, focus: "Rooms and objects" },
+    { id: 7, category: "School", hours: [120, 140], words: 560, focus: "Study, reading, and class" },
+    { id: 8, category: "Shopping", hours: [140, 160], words: 640, focus: "Buying, price, cheap and expensive" },
+    { id: 9, category: "Weather and health", hours: [160, 180], words: 720, focus: "Weather, body, feeling" },
+    { id: 10, category: "Mixed reading", hours: [180, 200], words: 800, focus: "News-style, stories, and history together" }
+  ];
+
+  const SOURCES = {
+    ai: "AI practice",
+    news: "News-style",
+    social: "Social-style",
+    story: "Short story",
+    history: "History"
+  };
+
+  function W(ko, rom, en, pos, unit, extra) {
+    return Object.assign({ ko, rom, en, pos, unit }, extra || {});
+  }
+
+  const WORD_DEFS = [
+    W("안녕하세요", "annyeonghaseyo", "hello", "phrase", 1),
+    W("학생", "haksaeng", "student", "person", 1),
+    W("매일", "maeil", "every day", "time", 1),
+    W("학교", "hakgyo", "school", "place", 1),
+    W("아침", "achim", "morning", "time", 1),
+    W("물", "mul", "water", "food", 1),
+    W("마시다", "masida", "to drink", "verb", 1, { pol: "마셔요", past: "마셨어요" }),
+    W("저녁", "jeonyeok", "evening", "time", 1),
+    W("밥", "bap", "meal", "food", 1),
+    W("먹다", "meokda", "to eat", "verb", 1, { pol: "먹어요", past: "먹었어요" }),
+    W("집", "jip", "home", "place", 1),
+    W("가다", "gada", "to go", "verb", 1, { pol: "가요", past: "갔어요" }),
+    W("저", "jeo", "I", "person", 1),
+
+    W("친구", "chingu", "friend", "person", 2),
+    W("어머니", "eomeoni", "mother", "person", 2),
+    W("아버지", "abeoji", "father", "person", 2),
+    W("동생", "dongsaeng", "younger sibling", "person", 2),
+    W("언니", "eonni", "older sister", "person", 2),
+    W("형", "hyeong", "older brother", "person", 2),
+    W("선생님", "seonsaengnim", "teacher", "person", 2),
+    W("가족", "gajok", "family", "person", 2),
+    W("이름", "ireum", "name", "noun", 2),
+    W("나이", "nai", "age", "noun", 2),
+    W("사람", "saram", "person", "person", 2),
+    W("아이", "ai", "child", "person", 2),
+    W("만나다", "mannada", "to meet", "verb", 2, { pol: "만나요", past: "만났어요" }),
+
+    W("음식", "eumsik", "food", "food", 3),
+    W("커피", "keopi", "coffee", "food", 3),
+    W("빵", "ppang", "bread", "food", 3),
+    W("사과", "sagwa", "apple", "food", 3, { count: true }),
+    W("계란", "gyeran", "egg", "food", 3, { count: true }),
+    W("고기", "gogi", "meat", "food", 3),
+    W("김치", "gimchi", "kimchi", "food", 3),
+    W("과일", "gwail", "fruit", "food", 3),
+    W("우유", "uyu", "milk", "food", 3),
+    W("라면", "ramyeon", "ramen", "food", 3),
+    W("김밥", "gimbap", "gimbap", "food", 3),
+    W("주스", "juseu", "juice", "food", 3),
+    W("생선", "saengseon", "fish", "food", 3),
+    W("주세요", "juseyo", "please give me", "phrase", 3),
+
+    W("오늘", "oneul", "today", "time", 4),
+    W("내일", "naeil", "tomorrow", "time", 4),
+    W("어제", "eoje", "yesterday", "time", 4),
+    W("토요일", "toyoil", "Saturday", "time", 4),
+    W("일요일", "iryoil", "Sunday", "time", 4),
+    W("월요일", "woryoil", "Monday", "time", 4),
+    W("주말", "jumal", "weekend", "time", 4),
+    W("오전", "ojeon", "morning (a.m.)", "time", 4),
+    W("오후", "ohu", "afternoon", "time", 4),
+    W("지금", "jigeum", "now", "time", 4),
+    W("올해", "olhae", "this year", "time", 4),
+    W("시간", "sigan", "time", "noun", 4),
+
+    W("도서관", "doseogwan", "library", "place", 5),
+    W("식당", "sikdang", "restaurant", "place", 5),
+    W("병원", "byeongwon", "hospital", "place", 5),
+    W("공원", "gongwon", "park", "place", 5),
+    W("회사", "hoesa", "work / company", "place", 5),
+    W("가게", "gage", "shop", "place", 5),
+    W("시장", "sijang", "market", "place", 5),
+    W("버스", "beoseu", "bus", "vehicle", 5),
+    W("지하철", "jihacheol", "subway", "vehicle", 5),
+    W("택시", "taeksi", "taxi", "vehicle", 5),
+    W("타다", "tada", "to take (a ride)", "verb", 5, { pol: "타요", past: "탔어요" }),
+    W("서울", "seoul", "Seoul", "place", 5),
+
+    W("방", "bang", "room", "place", 6),
+    W("책", "chaek", "book", "noun", 6, { count: true }),
+    W("책상", "chaeksang", "desk", "noun", 6),
+    W("문", "mun", "door", "noun", 6),
+    W("가방", "gabang", "bag", "noun", 6, { count: true }),
+    W("의자", "uija", "chair", "noun", 6, { count: true }),
+    W("창문", "changmun", "window", "noun", 6, { count: true }),
+    W("텔레비전", "tellebijeon", "television", "noun", 6),
+    W("전화", "jeonhwa", "phone", "noun", 6),
+    W("컴퓨터", "keompyuteo", "computer", "noun", 6, { count: true }),
+
+    W("한국어", "hangugeo", "Korean language", "noun", 7),
+    W("공부하다", "gongbuhada", "to study", "verb", 7, { pol: "공부해요", past: "공부했어요" }),
+    W("숙제", "sukje", "homework", "noun", 7),
+    W("교실", "gyosil", "classroom", "place", 7),
+    W("시험", "siheom", "test", "noun", 7, { count: true }),
+    W("연필", "yeonpil", "pencil", "noun", 7, { count: true }),
+    W("수업", "sueop", "class", "noun", 7),
+    W("읽다", "ikda", "to read", "verb", 7, { pol: "읽어요", past: "읽었어요" }),
+    W("쓰다", "sseuda", "to write", "verb", 7, { pol: "써요", past: "썼어요" }),
+    W("배우다", "baeuda", "to learn", "verb", 7, { pol: "배워요", past: "배웠어요" }),
+    W("하다", "hada", "to do", "verb", 7, { pol: "해요", past: "했어요", alt: ["하고"] }),
+
+    W("옷", "ot", "clothes", "noun", 8),
+    W("신발", "sinbal", "shoes", "noun", 8),
+    W("사다", "sada", "to buy", "verb", 8, { pol: "사요", past: "샀어요" }),
+    W("돈", "don", "money", "noun", 8),
+    W("가격", "gagyeok", "price", "noun", 8),
+    W("얼마", "eolma", "how much", "phrase", 8),
+    W("싸다", "ssada", "to be cheap", "adj", 8, { pol: "싸요", past: "쌌어요" }),
+    W("비싸다", "bissada", "to be expensive", "adj", 8, { pol: "비싸요", past: "비쌌어요" }),
+    W("마트", "mateu", "supermarket", "place", 8),
+    W("카드", "kadeu", "card", "noun", 8, { count: true }),
+    W("주식", "jusik", "stock / share", "noun", 8),
+    W("내리다", "naerida", "to fall", "verb", 8, { pol: "내려요", past: "내렸어요" }),
+
+    W("날씨", "nalssi", "weather", "noun", 9),
+    W("비", "bi", "rain", "noun", 9),
+    W("눈", "nun", "snow", "noun", 9),
+    W("오다", "oda", "to come", "verb", 9, { pol: "와요", past: "왔어요" }),
+    W("춥다", "chupda", "to be cold", "adj", 9, { pol: "추워요", past: "추웠어요" }),
+    W("덥다", "deopda", "to be hot", "adj", 9, { pol: "더워요", past: "더웠어요" }),
+    W("아프다", "apeuda", "to hurt", "adj", 9, { pol: "아파요", past: "아팠어요" }),
+    W("머리", "meori", "head", "noun", 9),
+    W("약", "yak", "medicine", "noun", 9),
+    W("괜찮다", "gwaenchanta", "to be okay", "adj", 9, { pol: "괜찮아요", past: "괜찮았어요" }),
+    W("대학생", "daehaksaeng", "university student", "person", 9),
+    W("모이다", "moida", "to gather", "verb", 9, { pol: "모여요", past: "모였어요" }),
+    W("한국", "hanguk", "Korea", "place", 9),
+    W("미국", "miguk", "the United States", "place", 9),
+    W("반도체", "bandoche", "semiconductor", "noun", 9),
+    W("수출하다", "suchulhada", "to export", "verb", 9, { pol: "수출해요", past: "수출했어요" }),
+    W("많이", "mani", "a lot", "adv", 9),
+    W("다음", "daeum", "next", "time", 9),
+    W("달", "dal", "month", "noun", 9),
+    W("다시", "dasi", "again", "adv", 9),
+
+    W("좋다", "jota", "to be good", "adj", 10, { pol: "좋아요", past: "좋았어요" }),
+    W("많다", "manta", "to be many", "adj", 10, { pol: "많아요", past: "많았어요" }),
+    W("작다", "jakda", "to be small", "adj", 10, { pol: "작아요", past: "작았어요" }),
+    W("크다", "keuda", "to be big", "adj", 10, { pol: "커요", past: "컸어요" }),
+    W("맛있다", "masitda", "to be delicious", "adj", 10, { pol: "맛있어요", past: "맛있었어요" }),
+    W("같이", "gachi", "together", "adv", 10),
+    W("그리고", "geurigo", "and", "grammar", 10),
+    W("하지만", "hajiman", "but", "grammar", 10),
+    W("그래서", "geuraeseo", "so", "grammar", 10),
+    W("또", "tto", "also", "adv", 10),
+    W("우리", "uri", "we / our", "person", 10),
+    W("옛날", "yetnal", "long ago", "time", 10),
+    W("한글", "hangeul", "Hangul", "noun", 10),
+    W("세종", "sejong", "Sejong", "person", 10),
+    W("만들다", "mandeulda", "to make", "verb", 10, { pol: "만들어요", past: "만들었어요" }),
+    W("형제", "hyeongje", "brothers", "person", 10),
+    W("착하다", "chakada", "to be kind", "adj", 10, { pol: "착해요", past: "착했어요" }),
+    W("흥부", "heungbu", "Heungbu", "person", 10),
+    W("놀부", "nolbu", "Nolbu", "person", 10),
+    W("살다", "salda", "to live", "verb", 10, { pol: "살아요", past: "살았어요" }),
+    W("나중에", "najunge", "later", "adv", 10),
+    W("있다", "itda", "to be / to have", "verb", 10, { pol: "있어요", past: "있었어요" }),
+    W("진짜", "jinjja", "really", "adv", 3)
+  ];
+
+  function hasBatchim(word) {
+    const chars = Array.from(word);
+    for (let i = chars.length - 1; i >= 0; i--) {
+      const code = chars[i].codePointAt(0);
+      if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 !== 0;
+    }
+    return false;
+  }
+  function obj(w) { return w + (hasBatchim(w) ? "을" : "를"); }
+  function subj(w) { return w + (hasBatchim(w) ? "이" : "가"); }
+  function topic(w) { return w + (hasBatchim(w) ? "은" : "는"); }
+  function withAnd(w) { return w + (hasBatchim(w) ? "과" : "와"); }
+
+  function timePhrase(ko) {
+    const bare = { "오늘": 1, "내일": 1, "어제": 1, "지금": 1, "매일": 1, "올해": 1, "옛날": 1 };
+    return bare[ko] ? ko : ko + "에";
+  }
+
+  function classifySentence(ko, lemmas, words) {
+    const food = {};
+    words.forEach(function (w) { if (w.pos === "food") food[w.ko] = 1; });
+    const jobs = { "학생": 1, "선생님": 1, "대학생": 1, "회사": 1 };
+    const hasFood = lemmas.some(function (id) {
+      return food[id] || id === "마시다" || id === "주세요" || id === "맛있다" || (id === "먹다" && lemmas.indexOf("약") === -1);
+    });
+    const hasJob = lemmas.some(function (id) { return jobs[id]; });
+    let topic = "daily";
+    if (hasFood) topic = "food";
+    else if (hasJob) topic = "job";
+    else if (lemmas.some(function (id) { return id === "가다" || id === "타다"; })) topic = "move";
+    else if (lemmas.indexOf("만나다") !== -1) topic = "people";
+    else if (lemmas.indexOf("사다") !== -1) topic = "shop";
+    else if (lemmas.some(function (id) { return ["날씨", "비", "눈", "춥다", "덥다", "오다"].indexOf(id) !== -1; })) topic = "weather";
+    else if (lemmas.some(function (id) { return ["아프다", "약", "괜찮다", "머리"].indexOf(id) !== -1; })) topic = "health";
+    else if (lemmas.some(function (id) { return ["읽다", "쓰다", "숙제", "시험", "배우다", "공부하다", "한국어", "교실"].indexOf(id) !== -1; })) topic = "school";
+    else if (lemmas.some(function (id) { return ["세종", "한글", "흥부", "놀부", "살다", "형제"].indexOf(id) !== -1; })) topic = "history";
+    else if (lemmas.indexOf("있다") !== -1) topic = "home";
+
+    let structure = "statement";
+    if (ko.indexOf("주세요") !== -1) structure = "request";
+    else if (/먹었|먹어요/.test(ko)) structure = "eat";
+    else if (/마셨|마셔요/.test(ko)) structure = "drink";
+    else if (/갔|가요/.test(ko)) structure = "go";
+    else if (ko.indexOf("탔") !== -1) structure = "ride";
+    else if (/만났|만나요/.test(ko)) structure = "meet";
+    else if (/읽었|읽어요/.test(ko)) structure = "read";
+    else if (ko.indexOf("샀") !== -1) structure = "buy";
+    else if (ko.indexOf("입니다") !== -1 || ko.indexOf("예요") !== -1) structure = "copula";
+    else if (ko.indexOf("?") !== -1) structure = "question";
+    else if (ko.indexOf("있어요") !== -1 || ko.indexOf("이에요") !== -1) structure = "exist";
+    else if (ko.indexOf("와요") !== -1) structure = "come";
+    else if (/커요|컸어요|작아요|작았어요/.test(ko)) structure = "size";
+    else if (/싸요|비싸요/.test(ko)) structure = "price";
+    else if (/맛있/.test(ko)) structure = "taste";
+    else if (/만들/.test(ko)) structure = "make";
+    else if (/살았|살아요/.test(ko)) structure = "live";
+    else if (/공부|배워|써요|썼어요/.test(ko)) structure = "study";
+    else if (/좋아요|많아요|괜찮|착했|추워|더워|아파/.test(ko)) structure = "describe";
+    return { topic: topic, structure: structure };
+  }
+
+  function assortmentPenalty(sentence, recentTopics, recentStructures) {
+    const topics = recentTopics || [];
+    const structures = recentStructures || [];
+    const prevTopic = topics.length ? topics[topics.length - 1] : "";
+    const prevStruct = structures.length ? structures[structures.length - 1] : "";
+    let penalty = 0;
+    if (sentence.structure && sentence.structure === prevStruct) penalty += 520;
+    else if (structures.slice(-3).indexOf(sentence.structure) !== -1) penalty += 240;
+    if (sentence.topic && sentence.topic === prevTopic) penalty += 520;
+    else if ((sentence.topic === "food" || sentence.topic === "job") && topics.slice(-3).indexOf(sentence.topic) !== -1) penalty += 280;
+    else if (topics.slice(-2).indexOf(sentence.topic) !== -1) penalty += 160;
+    return penalty;
+  }
+
+  function easeAfter(ef, q) {
+    let next = ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+    if (next < 1.3) next = 1.3;
+    return Math.round(next * 100) / 100;
+  }
+
+  function gradeAnswer(isCorrect, seconds) {
+    if (!isCorrect) return 2;
+    if (seconds <= 8) return 5;
+    if (seconds <= 20) return 4;
+    return 3;
+  }
+
+  function sm2Review(word, q, day) {
+    let elapsed = null;
+    const span = word.interval || 0;
+    if (typeof day === "number" && word.exposures) {
+      elapsed = day - (typeof word.lastDay === "number" ? word.lastDay : day);
+    } else if (word.dueAt && span) {
+      elapsed = (Date.now() - (word.dueAt - span * 86400000)) / 86400000;
+    }
+    const late = elapsed != null && span > 0 && elapsed > span * 2;
+    const veryLate = elapsed != null && span > 0 && elapsed > span * 4;
+    if (late && q > 3) q = 3;
+    word.exposures += 1;
+    if (q >= 3) {
+      word.correct += 1;
+      if (veryLate && word.reps >= 2) {
+        word.interval = Math.max(1, word.interval);
+      } else if (word.reps <= 0) word.interval = 1;
+      else if (word.reps === 1) word.interval = 6;
+      else word.interval = Math.max(1, Math.round(word.interval * word.ef));
+      word.reps += 1;
+      word.ef = easeAfter(word.ef, q);
+    } else {
+      word.wrong += 1;
+      word.reps = 0;
+      word.interval = 1;
+    }
+    word.consecutive = word.reps;
+    if (word.reps >= 3 && word.interval >= 15) word.status = "mastered";
+    else if (word.reps >= 2) word.status = "cycling";
+    else word.status = "learning";
+    if (typeof day === "number") {
+      word.lastDay = day;
+      word.dueDay = day + word.interval;
+      word.dueAt = day * 86400000 + word.interval * 86400000;
+    } else {
+      word.lastDay = Math.floor(Date.now() / 86400000);
+      word.dueAt = Date.now() + word.interval * 86400000;
+    }
+  }
+
+  function blankWord(def) {
+    return {
+      ko: def.ko, rom: def.rom, en: def.en, pos: def.pos, unit: def.unit,
+      pol: def.pol || "", past: def.past || "", alt: def.alt || [],
+      count: !!def.count,
+      exposures: 0, consecutive: 0, correct: 0, wrong: 0,
+      status: "learning",
+      ef: 2.5, reps: 0, interval: 0, dueDay: 0, dueAt: 0, lastDay: 0
+    };
+  }
+
+  function freshWords() {
+    return WORD_DEFS.map(blankWord);
+  }
+
+  function buildSentences() {
+    const words = freshWords();
+    const by = function (pos) { return words.filter(function (w) { return w.pos === pos; }); };
+    const sentences = [];
+    const seen = {};
+
+    function add(ko, en, source, lemmas, note) {
+      if (seen[ko]) return;
+      seen[ko] = 1;
+      const unit = lemmas.reduce(function (max, id) {
+        const w = words.find(function (x) { return x.ko === id; });
+        return Math.max(max, w ? w.unit : 1);
+      }, 1);
+      const kind = classifySentence(ko, lemmas, words);
+      sentences.push({
+        ko: ko, en: en, source: source, unit: unit, lemmas: lemmas.slice(),
+        note: note || "", topic: kind.topic, structure: kind.structure
+      });
+    }
+
+    function enThing(w) {
+      if (w.ko === "밥") return "a meal";
+      if (w.count) return (/^[aeiou]/i.test(w.en) ? "an " : "a ") + w.en;
+      return w.en;
+    }
+    function timeEnglish(ko) {
+      const map = {
+        "오늘": "today",
+        "어제": "yesterday",
+        "내일": "tomorrow",
+        "아침": "in the morning",
+        "저녁": "in the evening",
+        "토요일": "on Saturday",
+        "일요일": "on Sunday",
+        "월요일": "on Monday",
+        "주말": "on the weekend"
+      };
+      return map[ko] || ko;
+    }
+
+    const drinks = { "물": 1, "커피": 1, "우유": 1, "주스": 1 };
+    by("food").forEach(function (f) {
+      if (!drinks[f.ko]) {
+        add(obj(f.ko) + " 먹었어요.", "I ate " + enThing(f) + ".", "ai", [f.ko, "먹다"]);
+      }
+      if (drinks[f.ko]) {
+        add(obj(f.ko) + " 마셨어요.", "I drank " + f.en + ".", "ai", [f.ko, "마시다"]);
+      }
+      if (f.ko !== "음식") {
+        add(f.ko + " 주세요.", f.en.charAt(0).toUpperCase() + f.en.slice(1) + ", please.", "ai", [f.ko, "주세요"]);
+      }
+    });
+
+    by("place").forEach(function (p) {
+      let line = p.ko + "에 갔어요.";
+      let gloss = "I went to the " + p.en + ".";
+      if (p.ko === "집") { line = "집에 갔어요."; gloss = "I went home."; }
+      else if (p.ko === "학교") { line = "학교에 갔어요."; gloss = "I went to school."; }
+      else if (p.ko === "회사") { line = "회사에 갔어요."; gloss = "I went to work."; }
+      else if (p.ko === "서울") { gloss = "I went to Seoul."; }
+      add(line, gloss, "ai", [p.ko, "가다"]);
+    });
+
+    by("vehicle").forEach(function (v) {
+      add(obj(v.ko) + " 탔어요.", "I took the " + v.en + ".", "ai", [v.ko, "타다"]);
+    });
+
+    const times = by("time").filter(function (t) { return ["오늘", "어제", "내일", "토요일", "일요일", "월요일", "주말", "아침", "저녁"].indexOf(t.ko) !== -1; });
+    const people = by("person").filter(function (p) { return ["친구", "어머니", "아버지", "동생", "선생님", "아이"].indexOf(p.ko) !== -1; });
+    times.forEach(function (t) {
+      people.forEach(function (p) {
+        const who = (p.ko === "친구" || p.ko === "선생님" || p.ko === "아이") ? "a " + p.en : "my " + p.en;
+        const when = timeEnglish(t.ko);
+        if (t.ko === "내일") {
+          add(timePhrase(t.ko) + " " + obj(p.ko) + " 만나요.", "I will meet " + who + " " + when + ".", "ai", [t.ko, p.ko, "만나다"]);
+        } else {
+          add(timePhrase(t.ko) + " " + obj(p.ko) + " 만났어요.", "I met " + who + " " + when + ".", "ai", [t.ko, p.ko, "만나다"]);
+        }
+      });
+    });
+
+    const readPlaces = {
+      "도서관": ["도서관에서 책을 읽었어요.", "I read a book at the library."],
+      "집": ["집에서 책을 읽었어요.", "I read a book at home."],
+      "교실": ["교실에서 책을 읽었어요.", "I read a book in the classroom."],
+      "방": ["방에서 책을 읽었어요.", "I read a book in my room."]
+    };
+    Object.keys(readPlaces).forEach(function (place) {
+      add(readPlaces[place][0], readPlaces[place][1], "ai", [place, "책", "읽다"]);
+    });
+
+    by("food").forEach(function (f) {
+      if (f.ko === "음식") return;
+      add("시장에서 " + obj(f.ko) + " 샀어요.", "I bought " + enThing(f) + " at the market.", "ai", ["시장", f.ko, "사다"]);
+    });
+
+    ["친구", "어머니", "가족"].forEach(function (person) {
+      ["밥", "빵", "김치"].forEach(function (food) {
+        const p = words.find(function (w) { return w.ko === person; });
+        const f = words.find(function (w) { return w.ko === food; });
+        add(withAnd(person) + " 같이 " + obj(food) + " 먹었어요.", "I ate " + enThing(f) + " with " + (person === "친구" ? "a friend" : "my " + p.en) + ".", "ai", [person, "같이", food, "먹다"]);
+      });
+    });
+
+    ["옷", "신발"].forEach(function (item) {
+      add(topic(item) + " 싸요.", "The " + words.find(function (w) { return w.ko === item; }).en + " are cheap.", "ai", [item, "싸다"]);
+      add(topic(item) + " 비싸요.", "The " + words.find(function (w) { return w.ko === item; }).en + " are expensive.", "ai", [item, "비싸다"]);
+    });
+
+    add("오늘은 날씨가 추워요.", "The weather is cold today.", "ai", ["오늘", "날씨", "춥다"]);
+    add("오늘은 날씨가 더워요.", "The weather is hot today.", "ai", ["오늘", "날씨", "덥다"]);
+    add("비가 와요.", "It is raining.", "ai", ["비", "오다"]);
+    add("눈이 와요.", "It is snowing.", "ai", ["눈", "오다"]);
+    add("머리가 아파요.", "My head hurts.", "ai", ["머리", "아프다"]);
+    add("약을 먹었어요.", "I took medicine.", "ai", ["약", "먹다"]);
+    add("괜찮아요.", "It is okay.", "ai", ["괜찮다"]);
+    add("김치는 맛있어요.", "Kimchi is delicious.", "ai", ["김치", "맛있다"]);
+    add("하지만 커피는 비싸요.", "But the coffee is expensive.", "ai", ["하지만", "커피", "비싸다"]);
+    add("그래서 물을 마셨어요.", "So I drank water.", "ai", ["그래서", "물", "마시다"]);
+    add("그리고 빵도 샀어요.", "And I also bought bread.", "ai", ["그리고", "빵", "사다"]);
+    add("책은 작아요.", "The book is small.", "ai", ["책", "작다"]);
+    add("가방은 커요.", "The bag is big.", "ai", ["가방", "크다"]);
+    add("사람이 많아요.", "There are many people.", "ai", ["사람", "많다"]);
+    add("수업이 좋아요.", "The class is good.", "ai", ["수업", "좋다"]);
+    add("저는 매일 학교에 가요.", "I go to school every day.", "ai", ["저", "매일", "학교", "가다"]);
+    add("아침에 물을 마셔요.", "I drink water in the morning.", "ai", ["아침", "물", "마시다"]);
+    add("저녁에 밥을 먹어요.", "I eat a meal in the evening.", "ai", ["저녁", "밥", "먹다"]);
+    add("교실에서 한국어를 공부해요.", "I study Korean in the classroom.", "ai", ["교실", "한국어", "공부하다"]);
+    add("숙제를 하고 집에 가요.", "I do homework and go home.", "ai", ["숙제", "하다", "집", "가다"]);
+    add("연필로 써요.", "I write with a pencil.", "ai", ["연필", "쓰다"]);
+    add("한국어를 배워요.", "I learn Korean.", "ai", ["한국어", "배우다"]);
+
+    add("안녕하세요. 저는 학생입니다.", "Hello. I am a student.", "ai", ["안녕하세요", "저", "학생"]);
+    add("언니는 학생입니다.", "My older sister is a student.", "ai", ["언니", "학생"]);
+    add("형은 선생님입니다.", "My older brother is a teacher.", "ai", ["형", "선생님"]);
+    add("제 이름은 민수예요.", "My name is Minsoo.", "ai", ["이름"]);
+    add("선생님은 나이가 많아요.", "The teacher is old.", "ai", ["선생님", "나이", "많다"]);
+    add("오전에 학교에 가요.", "I go to school in the morning.", "ai", ["오전", "학교", "가다"]);
+    add("오후에 집에 가요.", "I go home in the afternoon.", "ai", ["오후", "집", "가다"]);
+    add("시간이 있어요.", "I have time.", "ai", ["시간", "있다"]);
+    add("책상에 책이 있어요.", "There is a book on the desk.", "ai", ["책상", "책", "있다"]);
+    add("문이 있어요.", "There is a door.", "ai", ["문", "있다"]);
+    add("의자가 있어요.", "There is a chair.", "ai", ["의자", "있다"]);
+    add("창문이 커요.", "The window is big.", "ai", ["창문", "크다"]);
+    add("방에 텔레비전이 있어요.", "There is a television in the room.", "ai", ["방", "텔레비전", "있다"]);
+    add("전화가 있어요.", "I have a phone.", "ai", ["전화", "있다"]);
+    add("컴퓨터로 한국어를 공부해요.", "I study Korean on a computer.", "ai", ["컴퓨터", "한국어", "공부하다"]);
+    add("내일 시험이 있어요.", "There is a test tomorrow.", "ai", ["내일", "시험", "있다"]);
+    add("가격이 얼마예요?", "What is the price?", "ai", ["가격", "얼마"]);
+    add("카드로 빵을 샀어요.", "I bought bread with a card.", "ai", ["카드", "빵", "사다"]);
+    add("또 우유를 샀어요.", "I also bought milk.", "ai", ["또", "우유", "사다"]);
+
+    add("오늘 서울에서 주식이 내렸어요.", "Stocks in Seoul fell today.", "news", ["오늘", "서울", "주식", "내리다"], "Original learner sentence. Topic: Seoul shares fell on Dec 22, 2026. Not a quotation.");
+    add("올해 한국은 반도체를 많이 수출했어요.", "This year Korea exported a lot of semiconductors.", "news", ["올해", "한국", "반도체", "많이", "수출하다"], "Original learner sentence. Topic: strong chip exports. Not a quotation.");
+    add("대학생들이 학교에 모였어요.", "University students gathered at school.", "news", ["대학생", "학교", "모이다"], "Original learner sentence. Topic: students gathering at universities. Not a quotation.");
+    add("한국과 미국이 다음 달에 다시 만나요.", "Korea and the United States meet again next month.", "news", ["한국", "미국", "다음", "달", "다시", "만나다"], "Original learner sentence about further talks. Not a quotation.");
+
+    add("오늘 커피 마셨어요. 진짜 맛있어요.", "I drank coffee today. It is really delicious.", "social", ["오늘", "커피", "마시다", "진짜", "맛있다"], "Original short post written for practice.");
+    add("주말에 친구 만나요.", "I am meeting a friend on the weekend.", "social", ["주말", "친구", "만나다"], "Original short post written for practice.");
+    add("지금 도서관이에요.", "I am at the library now.", "social", ["지금", "도서관"], "Original short post written for practice.");
+    add("비 와요. 집에 있어요.", "It is raining. I am at home.", "social", ["비", "오다", "집", "있다"], "Original short post written for practice.");
+    add("사과 샀어요. 싸요.", "I bought apples. They are cheap.", "social", ["사과", "사다", "싸다"], "Original short post written for practice.");
+
+    add("토요일에 친구를 만났어요.", "I met a friend on Saturday.", "story", ["토요일", "친구", "만나다"], "Original micro-story: a weekend day.");
+    add("우리는 시장에 갔어요.", "We went to the market.", "story", ["우리", "시장", "가다"], "Original micro-story: a weekend day.");
+    add("사과와 빵을 샀어요.", "We bought apples and bread.", "story", ["사과", "빵", "사다"], "Original micro-story: a weekend day.");
+    add("저녁에 같이 밥을 먹었어요.", "In the evening we ate a meal together.", "story", ["저녁", "같이", "밥", "먹다"], "Original micro-story: a weekend day.");
+    add("저는 학생입니다.", "I am a student.", "story", ["저", "학생"], "Original micro-story: a school day.");
+    add("매일 학교에 가요.", "I go to school every day.", "story", ["매일", "학교", "가다"], "Original micro-story: a school day.");
+    add("교실에서 책을 읽어요.", "I read a book in the classroom.", "story", ["교실", "책", "읽다"], "Original micro-story: a school day.");
+
+    add("세종은 한글을 만들었어요.", "Sejong made Hangul.", "history", ["세종", "한글", "만들다"], "Original simple retelling. Hangul was created under King Sejong in the 15th century.");
+    add("사람들은 한글로 읽어요.", "People read in Hangul.", "history", ["사람", "한글", "읽다"], "Original simple retelling.");
+    add("옛날에 흥부와 놀부가 살았어요.", "Long ago, Heungbu and Nolbu lived.", "history", ["옛날", "흥부", "놀부", "살다"], "Original simple retelling of the Joseon folktale.");
+    add("놀부는 돈이 많았어요.", "Nolbu had a lot of money.", "history", ["놀부", "돈", "많다"], "Original simple retelling.");
+    add("흥부는 착했어요.", "Heungbu was kind.", "history", ["흥부", "착하다"], "Original simple retelling.");
+    add("나중에 형제는 같이 살았어요.", "Later the brothers lived together.", "history", ["나중에", "형제", "같이", "살다"], "Original simple retelling.");
+
+    return sentences;
+  }
+
+  const SENTENCES = buildSentences();
+
+  function findWords(sentence, words) {
+    const forms = [];
+    words.forEach(function (w) {
+      const list = [w.ko].concat(w.alt || []).concat([w.pol, w.past]).filter(Boolean);
+      list.forEach(function (form) {
+        let i = 0;
+        while ((i = sentence.indexOf(form, i)) !== -1) {
+          forms.push({ start: i, end: i + form.length, word: w, len: form.length });
+          i += form.length;
+        }
+      });
+    });
+    forms.sort(function (a, b) { return b.len - a.len || a.start - b.start; });
+    const used = [];
+    const picked = [];
+    forms.forEach(function (f) {
+      if (used.some(function (u) { return !(f.end <= u.start || f.start >= u.end); })) return;
+      used.push(f);
+      if (!picked.some(function (p) { return p.ko === f.word.ko; })) picked.push(f.word);
+    });
+    return picked;
+  }
+
+  function definitionsFor(sentence, words) {
+    return findWords(sentence, words).map(function (w) { return w.ko + " = " + w.en; }).join(" · ");
+  }
+
+  function milestoneForHour(hours) {
+    const h = Math.max(0, hours);
+    const found = MILESTONES.find(function (m) { return h >= m.hours[0] && h < m.hours[1]; });
+    if (found) return found;
+    return MILESTONES[MILESTONES.length - 1];
+  }
+
+  function unlockedUnit(hours) {
+    if (hours >= HOUR_TARGET) return 10;
+    return milestoneForHour(hours).id;
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function blocked(sentence, recentSets) {
+    return sentence.lemmas.some(function (id) {
+      return recentSets.some(function (set) { return set.indexOf(id) !== -1; });
+    });
+  }
+
+  function applyResult(words, lemmas, isCorrect, ctx) {
+    const quality = ctx && typeof ctx.quality === "number" ? ctx.quality : (isCorrect ? 4 : 2);
+    const day = ctx && typeof ctx.day === "number" ? ctx.day : null;
+    lemmas.forEach(function (id) {
+      const w = words.find(function (x) { return x.ko === id; });
+      if (!w) return;
+      if (typeof w.ef !== "number") w.ef = 2.5;
+      sm2Review(w, quality, day);
+    });
+  }
+
+  function counts(words) {
+    return {
+      learning: words.filter(function (w) { return w.status === "learning"; }).length,
+      cycling: words.filter(function (w) { return w.status === "cycling"; }).length,
+      mastered: words.filter(function (w) { return w.status === "mastered"; }).length,
+      seen: words.filter(function (w) { return w.exposures > 0; }).length,
+      total: words.length
+    };
+  }
+
+  function dueWords(hours) {
+    return Math.max(0, Math.min(WORD_TARGET, Math.round(hours / HOUR_TARGET * WORD_TARGET)));
+  }
+
+  function simulate() {
+    const rng = mulberry32(20261222);
+    const words = freshWords();
+    const recentSets = [];
+    const recentSources = [];
+    const marks = { 0: 1, 1: 1, 20: 1, 50: 1, 100: 1, 150: 1, 200: 1 };
+    const snapshots = [];
+    let prompts = 0;
+    let correctN = 0;
+    let relaxations = 0;
+    let structureRuns = 0;
+    let topicRuns = 0;
+    let foodRuns = 0;
+    let jobRuns = 0;
+    const hourLog = [];
+    const recentTopics = [];
+    const recentStructures = [];
+
+    function snapshot(hour) {
+      const m = milestoneForHour(hour === 0 ? 0 : Math.min(199.9, hour - 0.01));
+      const atEnd = hour >= 200 ? MILESTONES[9] : m;
+      snapshots.push({
+        hour: hour,
+        category: hour >= 200 ? "Mixed reading" : atEnd.category,
+        milestone: hour >= 200 ? 10 : atEnd.id,
+        due: dueWords(hour),
+        counts: counts(words),
+        samples: hourLog.slice(-12).map(function (s) {
+          return { ko: s.ko, en: s.en, source: s.source, unit: s.unit, lemmas: s.lemmas.slice(), topic: s.topic, structure: s.structure };
+        }),
+        relaxations: relaxations
+      });
+    }
+
+    snapshot(0);
+
+    for (let hour = 1; hour <= HOUR_TARGET; hour++) {
+      const unit = unlockedUnit(hour - 0.01);
+      const candidates = SENTENCES.filter(function (s) { return s.unit <= unit; });
+      for (let n = 0; n < 12; n++) {
+        const banned = {};
+        recentSets.forEach(function (set) {
+          set.forEach(function (id) { banned[id] = 1; });
+        });
+        candidates.forEach(function (s) {
+          const overlap = s.lemmas.filter(function (id) { return banned[id]; }).length;
+          const exps = s.lemmas.map(function (id) {
+            const w = words.find(function (x) { return x.ko === id; });
+            return w ? w.exposures : 0;
+          });
+          const minExp = exps.length ? Math.min.apply(null, exps) : 0;
+          const sourceHits = recentSources.slice(-4).filter(function (src) { return src === s.source; }).length;
+          let seenAt = -1;
+          for (let i = hourLog.length - 1; i >= 0; i--) {
+            if (hourLog[i].ko === s.ko) { seenAt = i; break; }
+          }
+          const repeatPenalty = seenAt === -1 ? 0 : (seenAt + 8) * 15;
+          let dueBoost = 0;
+          s.lemmas.forEach(function (id) {
+            const w = words.find(function (x) { return x.ko === id; });
+            if (!w || !w.exposures) dueBoost += 6;
+            else if (w.dueDay <= hour) dueBoost += 18;
+          });
+          s._overlap = overlap;
+          s._score = overlap * 250 + assortmentPenalty(s, recentTopics, recentStructures) + repeatPenalty + minExp + sourceHits * 4 - dueBoost;
+        });
+        const pool = candidates.slice().sort(function (a, b) { return a._score - b._score; });
+        const bestOverlap = pool[0]._overlap;
+        const top = pool.filter(function (s) { return s._score <= pool[0]._score + 8; }).slice(0, 4);
+        const chosen = top[Math.floor(rng() * top.length)];
+        if (bestOverlap > 0) relaxations += 1;
+        const avg = chosen.lemmas.reduce(function (sum, id) {
+          const w = words.find(function (x) { return x.ko === id; });
+          return sum + (w ? w.exposures : 0);
+        }, 0) / Math.max(1, chosen.lemmas.length);
+        const p = Math.min(0.96, 0.48 + 0.5 * Math.min(1, avg / 8));
+        const isCorrect = rng() < p;
+        const quality = isCorrect ? (rng() < 0.45 ? 5 : 4) : 2;
+        applyResult(words, chosen.lemmas, isCorrect, { quality: quality, day: hour });
+        prompts += 1;
+        if (isCorrect) correctN += 1;
+        if (recentStructures.length && recentStructures[recentStructures.length - 1] === chosen.structure) structureRuns += 1;
+        if (recentTopics.length && recentTopics[recentTopics.length - 1] === chosen.topic) {
+          topicRuns += 1;
+          if (chosen.topic === "food") foodRuns += 1;
+          if (chosen.topic === "job") jobRuns += 1;
+        }
+        recentSets.push(chosen.lemmas.slice());
+        while (recentSets.length > COOLDOWN) recentSets.shift();
+        recentTopics.push(chosen.topic);
+        recentStructures.push(chosen.structure);
+        while (recentTopics.length > 6) recentTopics.shift();
+        while (recentStructures.length > 6) recentStructures.shift();
+        recentSources.push(chosen.source);
+        hourLog.push(chosen);
+        while (hourLog.length > 12) hourLog.shift();
+      }
+      if (marks[hour]) snapshot(hour);
+    }
+
+    const finalSamples = snapshots[snapshots.length - 1].samples;
+    const gapOk = cooldownHolds(finalSamples);
+
+    return {
+      prompts: prompts,
+      correct: correctN,
+      accuracy: Math.round(correctN / prompts * 1000) / 10,
+      relaxations: relaxations,
+      libraryWords: words.length,
+      librarySentences: SENTENCES.length,
+      foodWords: words.filter(function (w) { return w.pos === "food"; }).length,
+      sources: sourceCounts(SENTENCES),
+      cooldownHoldsAt200: gapOk.ok,
+      closestRepeat: gapOk.closest,
+      structureRuns: structureRuns,
+      topicRuns: topicRuns,
+      foodRuns: foodRuns,
+      jobRuns: jobRuns,
+      snapshots: snapshots,
+      finalCounts: counts(words)
+    };
+  }
+
+  function sourceCounts(list) {
+    const out = { ai: 0, news: 0, social: 0, story: 0, history: 0 };
+    list.forEach(function (s) { out[s.source] = (out[s.source] || 0) + 1; });
+    return out;
+  }
+
+  function cooldownHolds(samples) {
+    let closest = 99;
+    for (let i = 0; i < samples.length; i++) {
+      for (let j = i + 1; j < samples.length; j++) {
+        const overlap = samples[i].lemmas && samples[j].lemmas
+          ? samples[i].lemmas.some(function (id) { return samples[j].lemmas.indexOf(id) !== -1; })
+          : false;
+        if (overlap) closest = Math.min(closest, j - i);
+      }
+    }
+    return { ok: closest >= COOLDOWN || closest === 99, closest: closest === 99 ? null : closest };
+  }
+
+  function formatReport(report) {
+    const lines = [];
+    lines.push("Prompts " + report.prompts + "  correct " + report.accuracy + "%  cooldown relaxations " + report.relaxations);
+    lines.push("Library " + report.libraryWords + " words, " + report.librarySentences + " sentences");
+    lines.push("Sources " + JSON.stringify(report.sources));
+    lines.push("Food words in library " + report.foodWords);
+    lines.push("Hour 200 cooldown holds in the 12-sentence window: " + report.cooldownHoldsAt200 + " closest " + report.closestRepeat);
+    lines.push("Back-to-back same structure: " + report.structureRuns + " / " + report.prompts);
+    lines.push("Back-to-back same topic: " + report.topicRuns + "  food-after-food: " + report.foodRuns + "  job-after-job: " + report.jobRuns);
+    report.snapshots.forEach(function (s) {
+      lines.push("--- hour " + s.hour + " · " + s.category + " · due " + s.due + "/" + WORD_TARGET);
+      lines.push("    learning " + s.counts.learning + " cycling " + s.counts.cycling + " mastered " + s.counts.mastered + " seen " + s.counts.seen);
+      s.samples.forEach(function (q) {
+        lines.push("    [" + q.source + " · " + q.topic + " · " + q.structure + "] " + q.ko + "  →  " + q.en);
+      });
+    });
+    return lines.join("\n");
+  }
+
+  function contentWords(text) {
+    const stop = { i: 1, a: 1, an: 1, the: 1, to: 1, on: 1, in: 1, at: 1, my: 1, is: 1, it: 1, are: 1, was: 1, of: 1, with: 1, and: 1, for: 1, this: 1, we: 1, they: 1 };
+    return String(text || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(function (w) {
+      return w && !stop[w] && w.length > 1;
+    });
+  }
+
+  function answerMatches(input, expected) {
+    const inp = contentWords(input);
+    const exp = contentWords(expected);
+    if (!exp.length || !inp.length) return false;
+    const set = {};
+    inp.forEach(function (w) { set[w] = 1; });
+    const hit = exp.filter(function (w) { return set[w]; }).length;
+    if (exp.length <= 5) return hit === exp.length;
+    return hit / exp.length >= 0.8;
+  }
+
+  function grammarNotes(sentence) {
+    const notes = [];
+    if (sentence.indexOf("에서") !== -1) notes.push("에서 marks the place where an action happens.");
+    else if (sentence.indexOf("에") !== -1) notes.push("에 marks a time or a destination.");
+    if (/[을를]/.test(sentence)) notes.push("을/를 marks the object. 을 follows a batchim, 를 follows a vowel.");
+    if (/[은는]/.test(sentence)) notes.push("은/는 marks the topic. 은 follows a batchim, 는 follows a vowel.");
+    if (sentence.indexOf("습니다") !== -1 || sentence.indexOf("입니다") !== -1) notes.push("습니다/입니다 is the formal polite ending.");
+    if (sentence.indexOf("어요") !== -1 || sentence.indexOf("아요") !== -1 || sentence.indexOf("해요") !== -1) notes.push("아요/어요/해요 is the everyday polite ending.");
+    if (sentence.indexOf("주세요") !== -1) notes.push("주세요 is a polite request: please give me.");
+    if (sentence.indexOf("지만") !== -1 || sentence.indexOf("하지만") !== -1) notes.push("하지만 / 지만 contrasts two ideas: but.");
+    if (sentence.indexOf("그래서") !== -1) notes.push("그래서 connects a reason to a result: so.");
+    return notes;
+  }
+
+  function research(query, ctx) {
+    const q = String(query || "").trim();
+    const lower = q.toLowerCase();
+    const words = (ctx && ctx.words) || freshWords();
+    const sentence = ctx && ctx.currentSentence;
+    const hours = ctx && ctx.hours || 0;
+    const report = ctx && ctx.report;
+    const lines = [];
+
+    if (!q) return "Ask about the sentence on screen, a Korean word, a milestone, or where a sentence came from.";
+
+    if (/where|source|news|social|stor(y|ies)|history|article|quote/.test(lower)) {
+      lines.push("Every sentence in this file was written for study. Nothing is copied from a news article, a social post, or a published story.");
+      lines.push("AI practice: pattern sentences built from the word list.");
+      lines.push("News-style: original simple lines about public facts from Dec 22, 2026 (Seoul shares fell, students gathered, chip exports were strong, more Korea–US talks). The wording is not a quotation.");
+      lines.push("Social-style: original short posts.");
+      lines.push("Short story: two original micro-stories, a weekend day and a school day.");
+      lines.push("History: original simple retellings of Sejong creating Hangul, and the folktale of Heungbu and Nolbu.");
+      if (sentence) lines.push("This sentence is tagged " + (SOURCES[sentence.source] || sentence.source) + ". " + (sentence.note || ""));
+      return lines.join("\n");
+    }
+
+    if (/200|end state|finish|eight hundred|800|full run|simulation/.test(lower)) {
+      if (!report) return "Open the Journey tab and run the simulation. It walks 200 hours on this library and shows the sentences at each milestone.";
+      const end = report.snapshots[report.snapshots.length - 1];
+      lines.push("Simulated finish: " + report.prompts + " sentences over 200 hours. Modeled accuracy " + report.accuracy + "%.");
+      lines.push("Roadmap pace at hour 200: " + end.due + " / " + WORD_TARGET + " words due.");
+      lines.push("This file's library is " + report.libraryWords + " real words and " + report.librarySentences + " sentences, not a fake list of 800. At hour 200 those library words were: " + end.counts.mastered + " mastered, " + end.counts.cycling + " cycling, " + end.counts.learning + " still learning.");
+      lines.push("Cooldown relaxations across the whole run: " + report.relaxations + ". They happen early, when a milestone does not yet have enough words to rest each one for 10 sentences.");
+      lines.push("Last prompts in that run:");
+      end.samples.forEach(function (s) { lines.push("[" + s.source + "] " + s.ko + " → " + s.en); });
+      return lines.join("\n");
+    }
+
+    if (/milestone|how far|what unit|category|progress/.test(lower)) {
+      const m = milestoneForHour(hours);
+      lines.push("Logged hours: " + hours + " / " + HOUR_TARGET + ".");
+      lines.push("Current category: " + m.id + ". " + m.category + " (" + m.hours[0] + "–" + m.hours[1] + " h, word pace " + m.words + " / 800).");
+      lines.push(m.focus + ".");
+      lines.push("Practice unlocks sentences from this category and earlier ones. Later news and history lines wait until their words are unlocked.");
+      return lines.join("\n");
+    }
+
+    if (/cooldown|10 sentence|repeat|spacing|algorithm|consecutive/.test(lower)) {
+      lines.push("A word that appears in a sentence is rested for the next 10 sentences, when the unlocked set is large enough.");
+      lines.push("The next sentence also avoids the same grammar pattern, and it avoids another food sentence or another job sentence, for several prompts.");
+      lines.push("Each word uses SM-2 in the background. A correct answer waits 1 day, then 6 days, then the last gap times an ease factor that starts at 2.5. A miss restarts that word at 1 day and does not change the ease. Ease never drops below 1.3. Those numbers are not shown on the question.");
+      return lines.join("\n");
+    }
+
+    if (/food|apple|egg|meal/.test(lower)) {
+      const foods = words.filter(function (w) { return w.pos === "food"; });
+      lines.push("Food words in this library: " + foods.length + ".");
+      lines.push(foods.map(function (w) { return w.ko + " (" + w.en + ")"; }).join(", "));
+      lines.push("The 800-word roadmap keeps food as one category of about 80 words. This file currently drills the core set above.");
+      return lines.join("\n");
+    }
+
+    if (/explain|break down|this sentence|current/.test(lower) && sentence) {
+      const found = findWords(sentence.ko, words);
+      lines.push(sentence.ko);
+      lines.push(sentence.en);
+      lines.push("Source: " + (SOURCES[sentence.source] || sentence.source) + ".");
+      if (sentence.note) lines.push(sentence.note);
+      if (found.length) lines.push(found.map(function (w) { return w.ko + " = " + w.en + " (" + w.rom + ")"; }).join("\n"));
+      grammarNotes(sentence.ko).forEach(function (n) { lines.push(n); });
+      return lines.join("\n");
+    }
+
+    const hits = words.filter(function (w) {
+      return q.indexOf(w.ko) !== -1 || lower.indexOf(w.en.toLowerCase()) !== -1 || lower.indexOf(w.rom.toLowerCase()) !== -1;
+    });
+    if (hits.length) {
+      hits.slice(0, 6).forEach(function (w) {
+        lines.push(w.ko + " · " + w.rom + " · " + w.en + " · " + w.pos + " · category " + MILESTONES[w.unit - 1].category);
+      });
+      const example = SENTENCES.find(function (s) { return s.lemmas.indexOf(hits[0].ko) !== -1; });
+      if (example) lines.push("Example: " + example.ko + " → " + example.en);
+      return lines.join("\n");
+    }
+
+    if (sentence) {
+      lines.push("I could not match that to a word in the library. The sentence on screen is:");
+      lines.push(sentence.ko + " → " + sentence.en);
+      lines.push("Try a word from the hint line, or ask where the sentence came from.");
+      return lines.join("\n");
+    }
+    return "I can look up words in this library, explain the sentence on screen, describe milestones, or show the 200-hour simulation. Try one of those.";
+  }
+
+  function packProgress(snapshot) {
+    const packedWords = [];
+    (snapshot.words || []).forEach(function (w) {
+      if (!w.exposures) return;
+      packedWords.push([
+        w.ko, w.exposures, w.correct, w.wrong, w.reps,
+        Math.round((w.ef || 2.5) * 100), w.interval || 0, w.dueAt || 0, w.status || "learning"
+      ]);
+    });
+    return JSON.stringify({
+      v: 5,
+      savedAt: snapshot.savedAt || 0,
+      hours: snapshot.hours || 0,
+      correct: snapshot.correct || 0,
+      total: snapshot.total || 0,
+      recent: snapshot.recent || [],
+      kos: snapshot.kos || [],
+      topics: snapshot.topics || [],
+      structures: snapshot.structures || [],
+      w: packedWords
+    });
+  }
+
+  function unpackProgress(raw) {
+    const data = JSON.parse(raw);
+    const stats = {};
+    (data.w || []).forEach(function (row) {
+      stats[row[0]] = {
+        exposures: row[1], correct: row[2], wrong: row[3], reps: row[4],
+        ef: row[5] / 100, interval: row[6], dueAt: row[7], status: row[8],
+        consecutive: row[4]
+      };
+    });
+    return {
+      savedAt: data.savedAt || 0,
+      hours: data.hours || 0,
+      correct: data.correct || 0,
+      total: data.total || 0,
+      recent: data.recent || [],
+      kos: data.kos || [],
+      topics: data.topics || [],
+      structures: data.structures || [],
+      stats: stats
+    };
+  }
+
+  function applyPacked(words, unpacked) {
+    const stats = unpacked.stats || {};
+    words.forEach(function (w) {
+      const s = stats[w.ko];
+      if (!s) return;
+      w.exposures = s.exposures || 0;
+      w.correct = s.correct || 0;
+      w.wrong = s.wrong || 0;
+      w.reps = s.reps || 0;
+      w.consecutive = s.reps || 0;
+      w.ef = s.ef || 2.5;
+      w.interval = s.interval || 0;
+      w.dueAt = s.dueAt || 0;
+      w.status = s.status || "learning";
+      w.lastDay = w.dueAt && w.interval ? Math.round(w.dueAt / 86400000) - w.interval : 0;
+      w.dueDay = w.lastDay + (w.interval || 0);
+    });
+  }
+
+  function recallChance(word, day) {
+    if (!word.exposures) return 0.55;
+    const elapsed = Math.max(0, day - (typeof word.lastDay === "number" ? word.lastDay : day));
+    const span = Math.max(1, word.interval || 1);
+    const stability = span / 0.1053605156578263;
+    return Math.max(0.15, Math.min(0.97, Math.exp(-elapsed / stability)));
+  }
+
+  function dueCount(words, day) {
+    const now = day * 86400000;
+    let due = 0;
+    let waiting = 0;
+    words.forEach(function (w) {
+      if (!w.exposures) return;
+      if (!w.dueAt || w.dueAt <= now) due += 1;
+      else waiting += 1;
+    });
+    return { due: due, waiting: waiting };
+  }
+
+  function infrequentUse() {
+    const rng = mulberry32(7);
+    const words = freshWords();
+    const recentSets = [];
+    const recentTopics = [];
+    const recentStructures = [];
+    let prompts = 0;
+    let correctN = 0;
+
+    function session(day, n) {
+      const unit = 10;
+      const candidates = SENTENCES.filter(function (s) { return s.unit <= unit; });
+      let lateWrong = 0;
+      let lateRight = 0;
+      for (let i = 0; i < n; i++) {
+        const banned = {};
+        recentSets.forEach(function (set) { set.forEach(function (id) { banned[id] = 1; }); });
+        candidates.forEach(function (s) {
+          const overlap = s.lemmas.filter(function (id) { return banned[id]; }).length;
+          let dueBoost = 0;
+          let recall = 1;
+          s.lemmas.forEach(function (id) {
+            const w = words.find(function (x) { return x.ko === id; });
+            if (!w || !w.exposures) dueBoost += 6;
+            else if (!w.dueAt || w.dueAt <= day * 86400000) dueBoost += 18;
+            recall = Math.min(recall, recallChance(w || { exposures: 0 }, day));
+          });
+          s._score = overlap * 250 + assortmentPenalty(s, recentTopics, recentStructures) - dueBoost;
+        });
+        candidates.sort(function (a, b) { return a._score - b._score; });
+        const chosen = candidates[0];
+        const isCorrect = rng() < recallChance(
+          words.find(function (w) { return chosen.lemmas.indexOf(w.ko) !== -1 && w.exposures; }) || { exposures: 0 },
+          day
+        );
+        const elapsedSample = chosen.lemmas.some(function (id) {
+          const w = words.find(function (x) { return x.ko === id; });
+          return w && w.interval && (day - w.lastDay) > w.interval * 2;
+        });
+        applyResult(words, chosen.lemmas, isCorrect, { quality: isCorrect ? 4 : 2, day: day });
+        if (elapsedSample) {
+          if (isCorrect) lateRight += 1;
+          else lateWrong += 1;
+        }
+        prompts += 1;
+        if (isCorrect) correctN += 1;
+        recentSets.push(chosen.lemmas.slice());
+        while (recentSets.length > COOLDOWN) recentSets.shift();
+        recentTopics.push(chosen.topic);
+        recentStructures.push(chosen.structure);
+        while (recentTopics.length > 6) recentTopics.shift();
+        while (recentStructures.length > 6) recentStructures.shift();
+      }
+      return { lateRight: lateRight, lateWrong: lateWrong };
+    }
+
+    session(0, 36);
+    const frozenAt = 0;
+    const packed = packProgress({
+      words: words, savedAt: frozenAt, hours: 0.4, correct: correctN, total: prompts,
+      recent: recentSets, kos: [], topics: recentTopics, structures: recentStructures
+    });
+    const bytes = packed.length;
+    const gaps = [0, 1, 3, 7, 14, 30, 60, 90];
+    const rows = gaps.map(function (gap) {
+      const copy = freshWords();
+      const unpacked = unpackProgress(packed);
+      applyPacked(copy, unpacked);
+      const again = packProgress({
+        words: copy, savedAt: unpacked.savedAt, hours: unpacked.hours,
+        correct: unpacked.correct, total: unpacked.total,
+        recent: unpacked.recent, topics: unpacked.topics, structures: unpacked.structures
+      });
+      const countsNow = dueCount(copy, gap);
+      return {
+        gap: gap,
+        due: countsNow.due,
+        waiting: countsNow.waiting,
+        bytes: again.length,
+        sameFile: again.length === bytes,
+        seen: copy.filter(function (w) { return w.exposures; }).length
+      };
+    });
+
+    const returned = freshWords();
+    applyPacked(returned, unpackProgress(packed));
+    const back = session.call ? null : null;
+    const beforeDue = dueCount(returned, 30).due;
+    const backStats = (function () {
+      const recentSets2 = recentSets.slice();
+      const words2 = returned;
+      let wrong = 0;
+      let right = 0;
+      const candidates = SENTENCES.filter(function (s) { return s.unit <= 10; });
+      for (let i = 0; i < 12; i++) {
+        candidates.forEach(function (s) {
+          let dueBoost = 0;
+          s.lemmas.forEach(function (id) {
+            const w = words2.find(function (x) { return x.ko === id; });
+            if (w && w.exposures && (!w.dueAt || w.dueAt <= 30 * 86400000)) dueBoost += 18;
+          });
+          s._score = -dueBoost;
+        });
+        candidates.sort(function (a, b) { return a._score - b._score; });
+        const chosen = candidates[0];
+        const p = Math.min.apply(null, chosen.lemmas.map(function (id) {
+          const w = words2.find(function (x) { return x.ko === id; });
+          return recallChance(w || { exposures: 0 }, 30);
+        }));
+        const ok = rng() < p;
+        if (ok) right += 1;
+        else wrong += 1;
+        applyResult(words2, chosen.lemmas, ok, { quality: ok ? 4 : 2, day: 30 });
+      }
+      const repacked = packProgress({
+        words: words2, savedAt: 30, hours: 0.55, correct: correctN + right, total: prompts + 12,
+        recent: recentSets2, topics: [], structures: []
+      });
+      return { right: right, wrong: wrong, bytes: repacked.length, dueNextDay: dueCount(words2, 31).due };
+    })();
+
+    return {
+      studied: prompts,
+      correct: correctN,
+      storedBytes: bytes,
+      rows: rows,
+      returnMonth: { beforeDue: beforeDue, right: backStats.right, wrong: backStats.wrong, bytes: backStats.bytes, dueNextDay: backStats.dueNextDay }
+    };
+  }
+
+  function formatGaps(report) {
+    const lines = [];
+    lines.push("Studied " + report.studied + " sentences, then left the save untouched.");
+    lines.push("Save size on the day you stop: " + report.storedBytes + " characters.");
+    report.rows.forEach(function (row) {
+      lines.push(
+        "After " + row.gap + " days away: " + row.due + " words due, " + row.waiting +
+        " still waiting, save " + row.bytes + " chars, file unchanged " + (row.sameFile ? "yes" : "no")
+      );
+    });
+    lines.push(
+      "Coming back on day 30: " + report.returnMonth.beforeDue + " words were due. Of the next 12 sentences, " +
+      report.returnMonth.right + " matched and " + report.returnMonth.wrong + " did not. Save grew to " +
+      report.returnMonth.bytes + " characters. Due again the next day: " + report.returnMonth.dueNextDay + "."
+    );
+    return lines.join("\n");
+  }
+
+  function availableSentences(hours, source) {
+    const unit = unlockedUnit(Math.max(hours, 0));
+    return SENTENCES.filter(function (s) {
+      return s.unit <= unit && (!source || source === "all" || s.source === source);
+    });
+  }
+
+  const api = {
+    WORD_TARGET: WORD_TARGET,
+    HOUR_TARGET: HOUR_TARGET,
+    COOLDOWN: COOLDOWN,
+    MILESTONES: MILESTONES,
+    SOURCES: SOURCES,
+    SENTENCES: SENTENCES,
+    freshWords: freshWords,
+    findWords: findWords,
+    definitionsFor: definitionsFor,
+    milestoneForHour: milestoneForHour,
+    unlockedUnit: unlockedUnit,
+    dueWords: dueWords,
+    simulate: simulate,
+    formatReport: formatReport,
+    answerMatches: answerMatches,
+    research: research,
+    availableSentences: availableSentences,
+    blocked: blocked,
+    applyResult: applyResult,
+    assortmentPenalty: assortmentPenalty,
+    gradeAnswer: gradeAnswer,
+    packProgress: packProgress,
+    unpackProgress: unpackProgress,
+    applyPacked: applyPacked,
+    infrequentUse: infrequentUse,
+    formatGaps: formatGaps,
+    hasBatchim: hasBatchim
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    Object.assign(module.exports, api);
+  }
+  root.Topik = api;
+
+  const isDirect = typeof process !== "undefined" && process.argv && process.argv[1] && process.argv[1].indexOf("engine.js") !== -1;
+  if (isDirect) {
+    const report = api.simulate();
+    console.log(api.formatReport(report));
+    console.log("--- infrequent use ---");
+    console.log(api.formatGaps(api.infrequentUse()));
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+let words = Topik.freshWords();
+let recentSets = [];
+let recentKos = [];
+let recentTopics = [];
+let recentStructures = [];
+let totalHours = 0;
+let sessionStart = Date.now();
+let correct = 0;
+let total = 0;
+let current = null;
+let questionStart = Date.now();
+let memoryStore = { raw: "" };
+let journeyReport = null;
+let answering = false;
+
+function readHash() {
+  try {
+    const hash = location.hash || "";
+    if (hash.indexOf("#t=") !== 0) return "";
+    return decodeURIComponent(hash.slice(3));
+  } catch (e) {
+    return "";
+  }
+}
+
+function writeHash(raw) {
+  if (!raw || raw.length > 50000) return;
+  const next = "#t=" + encodeURIComponent(raw);
+  try {
+    if ((location.hash || "") === next) return;
+    history.replaceState(null, "", next);
+  } catch (e) {
+    try { location.hash = "t=" + encodeURIComponent(raw); } catch (e2) {}
+  }
+}
+
+function readName() {
+  try {
+    if (typeof window.name === "string" && window.name.indexOf("topik1:") === 0) {
+      return decodeURIComponent(window.name.slice(7));
+    }
+  } catch (e) {}
+  return "";
+}
+
+function newer(raw, best) {
+  if (!raw) return best;
+  try {
+    const data = JSON.parse(raw);
+    const at = Number(data.savedAt) || 0;
+    if (!best || at >= best.at) return { raw: raw, at: at };
+  } catch (e) {}
+  return best;
+}
+
+function readSaved() {
+  const best = [readHash(), readName(), memoryStore.raw].reduce(function (picked, raw) {
+    return newer(raw, picked);
+  }, null);
+  return best ? best.raw : "";
+}
+
+function writeSaved(raw) {
+  memoryStore.raw = raw;
+  try { window.name = "topik1:" + encodeURIComponent(raw); } catch (e) {}
+  writeHash(raw);
+}
+
+function formatHours(h) {
+  const totalSec = Math.max(0, Math.round(Number(h) * 3600));
+  const hr = Math.floor(totalSec / 3600);
+  const min = Math.floor((totalSec % 3600) / 60);
+  if (hr === 0 && min === 0 && totalSec > 0) return "0h <1m / 200h";
+  return hr + "h " + min + "m / 200h";
+}
+
+function applyStats(stats) {
+  words.forEach(function (w) {
+    if (!stats[w.ko]) return;
+    w.exposures = stats[w.ko].exposures || 0;
+    w.consecutive = stats[w.ko].consecutive || 0;
+    w.correct = stats[w.ko].correct || 0;
+    w.wrong = stats[w.ko].wrong || 0;
+    w.status = stats[w.ko].status || "learning";
+    w.ef = typeof stats[w.ko].ef === "number" ? stats[w.ko].ef : 2.5;
+    w.reps = stats[w.ko].reps || 0;
+    w.interval = stats[w.ko].interval || 0;
+    w.dueAt = stats[w.ko].dueAt || 0;
+  });
+}
+
+function loadState() {
+  const raw = readSaved();
+  if (!raw) return;
+  try {
+    const data = Topik.unpackProgress(raw);
+    totalHours = Number(data.hours) || 0;
+    correct = data.correct || 0;
+    total = data.total || 0;
+    recentSets = data.recent || [];
+    recentKos = data.kos || [];
+    recentTopics = data.topics || [];
+    recentStructures = data.structures || [];
+    Topik.applyPacked(words, data);
+  } catch (e) {}
+}
+
+function saveState(credit) {
+  if (credit) {
+    const elapsed = (Date.now() - sessionStart) / 3600000;
+    totalHours = Math.round((totalHours + Math.min(Math.max(elapsed, 0), 0.05)) * 10000) / 10000;
+  }
+  sessionStart = Date.now();
+  writeSaved(Topik.packProgress({
+    words: words,
+    savedAt: Date.now(),
+    hours: totalHours,
+    correct: correct,
+    total: total,
+    recent: recentSets,
+    kos: recentKos,
+    topics: recentTopics,
+    structures: recentStructures
+  }));
+  updateStats();
+}
+
+function updateStats() {
+  const seen = words.filter(function (w) { return w.exposures > 0; }).length;
+  const moved = words.filter(function (w) { return w.status === "mastered" || w.status === "cycling"; }).length;
+  const m = Topik.milestoneForHour(totalHours >= 200 ? 199.9 : totalHours);
+  document.getElementById("hours").textContent = formatHours(totalHours);
+  document.getElementById("words").textContent = seen + " / 800";
+  document.getElementById("mastered").textContent = String(moved);
+  document.getElementById("unit-label").textContent = totalHours >= 200 ? "Mixed reading" : m.category;
+}
+
+function sourceName(id) { return Topik.SOURCES[id] || id; }
+
+function pickSentence() {
+  const filter = document.getElementById("sourceFilter").value;
+  let candidates = Topik.availableSentences(totalHours, filter);
+  if (!candidates.length) candidates = Topik.availableSentences(totalHours, "all");
+  const banned = {};
+  recentSets.forEach(function (set) { set.forEach(function (id) { banned[id] = 1; }); });
+  candidates.forEach(function (s) {
+    const overlap = s.lemmas.filter(function (id) { return banned[id]; }).length;
+    const exps = s.lemmas.map(function (id) {
+      const w = words.find(function (x) { return x.ko === id; });
+      return w ? w.exposures : 0;
+    });
+    const minExp = exps.length ? Math.min.apply(null, exps) : 0;
+    const idx = recentKos.lastIndexOf(s.ko);
+    const repeatPenalty = idx === -1 ? 0 : (idx + 8) * 15;
+    let dueBoost = 0;
+    s.lemmas.forEach(function (id) {
+      const w = words.find(function (x) { return x.ko === id; });
+      if (!w || !w.exposures) dueBoost += 6;
+      else if (w.dueAt && w.dueAt <= Date.now()) dueBoost += 18;
+    });
+    s._score = overlap * 250 + Topik.assortmentPenalty(s, recentTopics, recentStructures) + repeatPenalty + minExp - dueBoost;
+  });
+  candidates.sort(function (a, b) { return a._score - b._score; });
+  return candidates[0];
+}
+
+function renderQuestion() {
+  answering = false;
+  current = pickSentence();
+  questionStart = Date.now();
+  sessionStart = Date.now();
+  const box = document.getElementById("question-area");
+  if (!current) {
+    box.textContent = "No sentence is unlocked for that source yet. Choose All sources, or keep practicing to open the next category.";
+    return;
+  }
+  const hintsOn = document.getElementById("hintsToggle").checked;
+  const defs = Topik.definitionsFor(current.ko, words);
+  box.innerHTML = "";
+  const badges = document.createElement("div");
+  badges.style.margin = "8px 0";
+  badges.innerHTML = '<span class="badge ' + current.source + '"></span> <span class="badge"></span>';
+  badges.querySelectorAll(".badge")[0].textContent = sourceName(current.source);
+  badges.querySelectorAll(".badge")[1].textContent = Topik.MILESTONES[current.unit - 1].category;
+  const prompt = document.createElement("p");
+  prompt.textContent = "Translate the sentence into English.";
+  const korean = document.createElement("div");
+  korean.className = "korean";
+  korean.textContent = current.ko;
+  box.appendChild(badges);
+  box.appendChild(prompt);
+  box.appendChild(korean);
+  if (hintsOn && defs) {
+    const hints = document.createElement("div");
+    hints.className = "hints";
+    hints.textContent = defs;
+    box.appendChild(hints);
+  }
+  const input = document.createElement("input");
+  input.id = "answer";
+  input.type = "text";
+  input.placeholder = "Type the English";
+  input.autocomplete = "off";
+  input.onkeydown = function (event) { if (event.key === "Enter") checkAnswer(); };
+  const button = document.createElement("button");
+  button.className = "primary";
+  button.id = "check-btn";
+  button.textContent = "Check answer";
+  button.onclick = checkAnswer;
+  const fb = document.createElement("div");
+  fb.id = "feedback";
+  box.appendChild(input);
+  box.appendChild(button);
+  box.appendChild(fb);
+  if (document.getElementById("practice").style.display !== "none") input.focus();
+}
+
+function checkAnswer() {
+  if (!current || answering) return;
+  const input = document.getElementById("answer");
+  const fb = document.getElementById("feedback");
+  if (!input || !fb) return;
+  const typed = input.value.trim();
+  if (!typed) {
+    fb.className = "feedback wrong";
+    fb.textContent = "Type a translation first.";
+    return;
+  }
+  answering = true;
+  const ok = Topik.answerMatches(typed, current.en);
+  const seconds = Math.max(1, Math.round((Date.now() - questionStart) / 1000));
+  total += 1;
+  if (ok) correct += 1;
+  Topik.applyResult(words, current.lemmas, ok, { quality: Topik.gradeAnswer(ok, seconds) });
+  recentSets.push(current.lemmas.slice());
+  while (recentSets.length > Topik.COOLDOWN) recentSets.shift();
+  recentKos.push(current.ko);
+  while (recentKos.length > 12) recentKos.shift();
+  if (current.topic) recentTopics.push(current.topic);
+  if (current.structure) recentStructures.push(current.structure);
+  while (recentTopics.length > 6) recentTopics.shift();
+  while (recentStructures.length > 6) recentStructures.shift();
+  document.getElementById("score").textContent = "Score: " + correct + " / " + total;
+  fb.className = "feedback " + (ok ? "correct" : "wrong");
+  fb.textContent = ok ? "That matches. " + current.en : "Not yet. One reading: " + current.en;
+  input.disabled = true;
+  const btn = document.getElementById("check-btn");
+  if (btn) btn.style.display = "none";
+  const next = document.createElement("button");
+  next.className = "primary";
+  next.textContent = "Next sentence";
+  next.onclick = function () { renderQuestion(); };
+  fb.after(next);
+  next.focus();
+  saveState(true);
+}
+
+function resetProgress() {
+  if (!confirm("Erase saved hours and practiced words in this page link?")) return;
+  memoryStore.raw = "";
+  try { window.name = ""; } catch (e) {}
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {
+    try { location.hash = ""; } catch (e2) {}
+  }
+  words = Topik.freshWords();
+  recentSets = [];
+  recentKos = [];
+  recentTopics = [];
+  recentStructures = [];
+  totalHours = 0;
+  correct = 0;
+  total = 0;
+  sessionStart = Date.now();
+  updateStats();
+  renderMilestones();
+  renderWords();
+  renderQuestion();
+}
+
+function renderMilestones() {
+  const list = document.getElementById("milestone-list");
+  list.innerHTML = "";
+  Topik.MILESTONES.forEach(function (m) {
+    let state = "locked";
+    if (totalHours >= m.hours[1] || (m.id === 10 && totalHours >= 200)) state = "done";
+    else if (totalHours >= m.hours[0]) state = "current";
+    const el = document.createElement("div");
+    el.className = "milestone";
+    const head = document.createElement("div");
+    head.innerHTML = '<span class="badge ' + state + '"></span> ';
+    head.querySelector(".badge").textContent = state;
+    const title = document.createElement("strong");
+    title.textContent = m.id + ". " + m.category;
+    head.appendChild(title);
+    el.appendChild(head);
+    const meta = document.createElement("div");
+    meta.className = "muted";
+    meta.textContent = m.hours[0] + "–" + m.hours[1] + " h · roadmap " + m.words + " / 800 · " + m.focus;
+    el.appendChild(meta);
+    Topik.SENTENCES.filter(function (s) { return s.unit === m.id; }).slice(0, 2).forEach(function (s) {
+      const line = document.createElement("div");
+      line.className = "muted";
+      line.textContent = s.ko + " → " + s.en;
+      el.appendChild(line);
+    });
+    list.appendChild(el);
+  });
+}
+
+function renderSources() {
+  const counts = { ai: 0, news: 0, social: 0, story: 0, history: 0 };
+  Topik.SENTENCES.forEach(function (s) { counts[s.source] += 1; });
+  const notes = {
+    ai: "Pattern sentences built from the word list.",
+    news: "Original simple lines on public facts from Dec 22, 2026. Not quotations from news articles.",
+    social: "Original short posts written for practice.",
+    story: "Two original micro-stories: a weekend day and a school day.",
+    history: "Original simple retellings of Sejong and Hangul, and of Heungbu and Nolbu."
+  };
+  const box = document.getElementById("source-list");
+  box.innerHTML = "";
+  Object.keys(notes).forEach(function (key) {
+    const el = document.createElement("div");
+    el.className = "sample";
+    const badge = document.createElement("span");
+    badge.className = "badge " + key;
+    badge.textContent = sourceName(key);
+    el.appendChild(badge);
+    const count = document.createElement("span");
+    count.className = "muted";
+    count.textContent = " " + counts[key] + " sentences";
+    el.appendChild(count);
+    const p = document.createElement("div");
+    p.className = "muted";
+    p.textContent = notes[key];
+    el.appendChild(p);
+    box.appendChild(el);
+  });
+  const extra = document.createElement("p");
+  extra.className = "muted";
+  const food = Topik.freshWords().filter(function (w) { return w.pos === "food"; }).length;
+  extra.textContent = "Library: " + Topik.freshWords().length + " words and " + Topik.SENTENCES.length + " sentences, including " + food + " food words. The 800-word figure is the roadmap pace.";
+  box.appendChild(extra);
+}
+
+function addBubble(role, text) {
+  const chat = document.getElementById("chat");
+  const el = document.createElement("div");
+  el.className = "bubble " + role;
+  el.textContent = text;
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function submitAsk(preset) {
+  const input = document.getElementById("ask-input");
+  const q = preset || input.value.trim();
+  if (!q) return;
+  input.value = "";
+  addBubble("user", q);
+  if (!journeyReport && /200|800|simulation|finish/i.test(q)) journeyReport = Topik.simulate();
+  addBubble("agent", Topik.research(q, {
+    words: words, hours: totalHours, currentSentence: current, report: journeyReport
+  }));
+}
+
+function renderChips() {
+  const chips = document.getElementById("chips");
+  ["Explain this sentence", "Where do sentences come from?", "What milestone am I on?", "What does hour 200 look like?", "Which words are food?", "How does spacing work?"].forEach(function (label) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.onclick = function () { submitAsk(label); };
+    chips.appendChild(b);
+  });
+}
+
+function runJourney() {
+  const out = document.getElementById("journey-out");
+  out.textContent = "Running…";
+  setTimeout(function () {
+    journeyReport = Topik.simulate();
+    out.innerHTML = "";
+    const head = document.createElement("p");
+    head.className = "muted";
+    head.textContent = journeyReport.prompts + " sentences · modeled accuracy " + journeyReport.accuracy + "%. Same structure back to back: " + journeyReport.structureRuns + ". Food after food: " + journeyReport.foodRuns + ". Job after job: " + journeyReport.jobRuns + ". This does not change your saved hours.";
+    out.appendChild(head);
+    journeyReport.snapshots.forEach(function (snap) {
+      if (!snap.hour) return;
+      const card = document.createElement("div");
+      card.className = "sample";
+      const title = document.createElement("strong");
+      title.textContent = "Hour " + snap.hour + " · " + snap.category + " · pace " + snap.due + "/800";
+      card.appendChild(title);
+      const meta = document.createElement("div");
+      meta.className = "muted";
+      meta.textContent = snap.counts.mastered + " mastered · " + snap.counts.cycling + " cycling · " + snap.counts.learning + " learning · " + snap.counts.seen + " seen";
+      card.appendChild(meta);
+      snap.samples.forEach(function (s) {
+        const line = document.createElement("div");
+        line.style.marginTop = "6px";
+        const badge = document.createElement("span");
+        badge.className = "badge " + s.source;
+        badge.textContent = sourceName(s.source);
+        line.appendChild(badge);
+        line.appendChild(document.createTextNode(" " + s.ko + " → " + s.en));
+        card.appendChild(line);
+      });
+      out.appendChild(card);
+    });
+  }, 30);
+}
+
+function renderWords() {
+  const box = document.getElementById("word-list");
+  const practiced = words.filter(function (w) { return w.exposures > 0; });
+  box.innerHTML = "";
+  if (!practiced.length) {
+    box.textContent = "No words yet. Answer a sentence and the words in it will show up here.";
+    return;
+  }
+  practiced.forEach(function (w) {
+    const row = document.createElement("div");
+    row.className = "sample";
+    const strong = document.createElement("strong");
+    strong.textContent = w.ko;
+    const gloss = document.createElement("span");
+    gloss.className = "muted";
+    gloss.textContent = " " + w.rom + " · " + w.en;
+    const meta = document.createElement("div");
+    meta.className = "muted";
+    meta.textContent = Topik.MILESTONES[w.unit - 1].category + " · seen " + w.exposures + " times";
+    row.appendChild(strong);
+    row.appendChild(gloss);
+    row.appendChild(meta);
+    box.appendChild(row);
+  });
+}
+
+function showTab(id, el) {
+  document.querySelectorAll(".tab-content").forEach(function (n) { n.style.display = "none"; });
+  document.querySelectorAll(".tab").forEach(function (n) { n.classList.remove("active"); });
+  document.getElementById(id).style.display = "block";
+  if (el) el.classList.add("active");
+  if (id === "practice") renderQuestion();
+  if (id === "milestones") renderMilestones();
+  if (id === "sources") renderSources();
+  if (id === "sheet") renderWords();
+}
+
+document.getElementById("ask-form").onsubmit = function (event) {
+  event.preventDefault();
+  submitAsk();
+};
+document.getElementById("hintsToggle").onchange = function () {
+  if (!answering) renderQuestion();
+};
+
+window.addEventListener("beforeunload", function () { saveState(false); });
+loadState();
+updateStats();
+renderMilestones();
+renderSources();
+renderChips();
+renderQuestion();
+
+</script>
+</body>
+</html>
