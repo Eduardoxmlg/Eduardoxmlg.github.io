@@ -101,6 +101,21 @@ h2 { font-size: 1.05rem; margin: 0 0 8px; }
 .stat-value { font-size: 1.35rem; font-weight: 700; }
 .stat-label { color: var(--muted); font-size: 0.8rem; }
 .korean { font-size: 1.45rem; font-weight: 650; margin: 10px 0; line-height: 1.55; }
+.keypad { margin-top: 10px; user-select: none; }
+.keyrow { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+.key {
+  flex: 1; max-width: 58px; min-height: 50px; padding: 3px 0 4px;
+  background: #141414; color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer;
+}
+.key .en { display: block; font-size: 0.68rem; color: var(--muted); line-height: 1; }
+.key .ko { display: block; font-size: 1.05rem; line-height: 1.2; }
+.key.lit { background: #1d3358; border-color: var(--accent); }
+.key.wide { max-width: 88px; }
+.key-readout {
+  min-height: 28px; margin: 8px 0 0; color: #d7e6ff; font-size: 0.95rem;
+}
+.key-readout b { color: white; font-size: 1.15rem; }
 .hints { color: #c5c5c5; font-size: 0.92rem; margin: 8px 0 12px; }
 input[type="text"], select, textarea {
   width: 100%; background: #111; color: var(--text);
@@ -1587,6 +1602,207 @@ function pickSentence() {
   return candidates[0];
 }
 
+var HANGUL_KEY = {
+  q: "ㅂ", w: "ㅈ", e: "ㄷ", r: "ㄱ", t: "ㅅ", y: "ㅛ", u: "ㅕ", i: "ㅑ", o: "ㅐ", p: "ㅔ",
+  a: "ㅁ", s: "ㄴ", d: "ㅇ", f: "ㄹ", g: "ㅎ", h: "ㅗ", j: "ㅓ", k: "ㅏ", l: "ㅣ",
+  z: "ㅋ", x: "ㅌ", c: "ㅊ", v: "ㅍ", b: "ㅠ", n: "ㅜ", m: "ㅡ",
+  Q: "ㅃ", W: "ㅉ", E: "ㄸ", R: "ㄲ", T: "ㅆ", O: "ㅒ", P: "ㅖ"
+};
+var HANGUL_SHIFT = { q: "Q", w: "W", e: "E", r: "R", t: "T", o: "O", p: "P" };
+var HANGUL_CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+var HANGUL_JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
+var HANGUL_JONG = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+var HANGUL_JUNG_COMBO = { "ㅗㅏ": "ㅘ", "ㅗㅐ": "ㅙ", "ㅗㅣ": "ㅚ", "ㅜㅓ": "ㅝ", "ㅜㅔ": "ㅞ", "ㅜㅣ": "ㅟ", "ㅡㅣ": "ㅢ" };
+var HANGUL_JONG_COMBO = { "ㄱㅅ": "ㄳ", "ㄴㅈ": "ㄵ", "ㄴㅎ": "ㄶ", "ㄹㄱ": "ㄺ", "ㄹㅁ": "ㄻ", "ㄹㅂ": "ㄼ", "ㄹㅅ": "ㄽ", "ㄹㅌ": "ㄾ", "ㄹㅍ": "ㄿ", "ㄹㅎ": "ㅀ", "ㅂㅅ": "ㅄ" };
+var HANGUL_JONG_SPLIT = { "ㄳ": ["ㄱ", "ㅅ"], "ㄵ": ["ㄴ", "ㅈ"], "ㄶ": ["ㄴ", "ㅎ"], "ㄺ": ["ㄹ", "ㄱ"], "ㄻ": ["ㄹ", "ㅁ"], "ㄼ": ["ㄹ", "ㅂ"], "ㄽ": ["ㄹ", "ㅅ"], "ㄾ": ["ㄹ", "ㅌ"], "ㄿ": ["ㄹ", "ㅍ"], "ㅀ": ["ㄹ", "ㅎ"], "ㅄ": ["ㅂ", "ㅅ"] };
+var HANGUL_JUNG_SPLIT = { "ㅘ": "ㅗ", "ㅙ": "ㅗ", "ㅚ": "ㅗ", "ㅝ": "ㅜ", "ㅞ": "ㅜ", "ㅟ": "ㅜ", "ㅢ": "ㅡ" };
+
+function hangulIndex(list, ch) {
+  if (typeof list === "string") return list.indexOf(ch);
+  return list.indexOf(ch);
+}
+
+function hangulSyllable(cho, jung, jong) {
+  return String.fromCharCode(0xAC00 + (cho * 21 + jung) * 28 + (jong || 0));
+}
+
+function hangulBreak(ch) {
+  var code = ch.charCodeAt(0);
+  if (code < 0xAC00 || code > 0xD7A3) return null;
+  var n = code - 0xAC00;
+  return { cho: Math.floor(n / 588), jung: Math.floor((n % 588) / 28), jong: n % 28 };
+}
+
+function hangulApply(text, jamo) {
+  var vowel = hangulIndex(HANGUL_JUNG, jamo) !== -1;
+  var cons = hangulIndex(HANGUL_CHO, jamo) !== -1;
+  if (!text) return jamo;
+  var last = text.slice(-1);
+  var rest = text.slice(0, -1);
+  var syl = hangulBreak(last);
+  if (!syl) {
+    if (hangulIndex(HANGUL_CHO, last) !== -1 && vowel) {
+      return rest + hangulSyllable(hangulIndex(HANGUL_CHO, last), hangulIndex(HANGUL_JUNG, jamo), 0);
+    }
+    if (hangulIndex(HANGUL_JUNG, last) !== -1 && vowel && HANGUL_JUNG_COMBO[last + jamo]) {
+      return rest + HANGUL_JUNG_COMBO[last + jamo];
+    }
+    return text + jamo;
+  }
+  if (vowel) {
+    if (!syl.jong) {
+      var combo = HANGUL_JUNG_COMBO[HANGUL_JUNG.charAt(syl.jung) + jamo];
+      if (combo) return rest + hangulSyllable(syl.cho, hangulIndex(HANGUL_JUNG, combo), 0);
+      return text + jamo;
+    }
+    var moved = HANGUL_JONG[syl.jong];
+    var keep = 0;
+    if (HANGUL_JONG_SPLIT[moved]) {
+      keep = hangulIndex(HANGUL_JONG, HANGUL_JONG_SPLIT[moved][0]);
+      moved = HANGUL_JONG_SPLIT[moved][1];
+    }
+    return rest + hangulSyllable(syl.cho, syl.jung, keep) + hangulSyllable(hangulIndex(HANGUL_CHO, moved), hangulIndex(HANGUL_JUNG, jamo), 0);
+  }
+  if (cons) {
+    if (!syl.jong && hangulIndex(HANGUL_JONG, jamo) > 0) {
+      return rest + hangulSyllable(syl.cho, syl.jung, hangulIndex(HANGUL_JONG, jamo));
+    }
+    if (syl.jong) {
+      var joined = HANGUL_JONG_COMBO[HANGUL_JONG[syl.jong] + jamo];
+      if (joined) return rest + hangulSyllable(syl.cho, syl.jung, hangulIndex(HANGUL_JONG, joined));
+    }
+    return text + jamo;
+  }
+  return text + jamo;
+}
+
+function hangulBackspace(text) {
+  if (!text) return "";
+  var last = text.slice(-1);
+  var rest = text.slice(0, -1);
+  var syl = hangulBreak(last);
+  if (!syl) return rest;
+  if (syl.jong) {
+    var tail = HANGUL_JONG[syl.jong];
+    if (HANGUL_JONG_SPLIT[tail]) return rest + hangulSyllable(syl.cho, syl.jung, hangulIndex(HANGUL_JONG, HANGUL_JONG_SPLIT[tail][0]));
+    return rest + hangulSyllable(syl.cho, syl.jung, 0);
+  }
+  var head = HANGUL_JUNG_SPLIT[HANGUL_JUNG.charAt(syl.jung)];
+  if (head) return rest + hangulSyllable(syl.cho, hangulIndex(HANGUL_JUNG, head), 0);
+  return rest + HANGUL_CHO.charAt(syl.cho);
+}
+
+function hangulType(text, latin) {
+  if (latin === "Backspace") return hangulBackspace(text);
+  if (latin === " ") return text + " ";
+  var jamo = HANGUL_KEY[latin];
+  return jamo ? hangulApply(text, jamo) : text;
+}
+
+function lightHangulKey(en, ko) {
+  var pad = document.getElementById("hangul-pad");
+  var readout = document.getElementById("key-readout");
+  if (!pad) return;
+  pad.querySelectorAll(".key").forEach(function (key) { key.classList.remove("lit"); });
+  if (pad.dataset.shift === "1") {
+    var shiftKey = pad.querySelector('[data-en="shift"]');
+    if (shiftKey) shiftKey.classList.add("lit");
+  }
+  var match = pad.querySelector('[data-en="' + en + '"]');
+  if (match) match.classList.add("lit");
+  if (readout) {
+    readout.innerHTML = "";
+    if (ko && ko !== "space") {
+      var enEl = document.createElement("span");
+      enEl.textContent = en + " selected ";
+      var koEl = document.createElement("b");
+      koEl.textContent = ko;
+      readout.appendChild(enEl);
+      readout.appendChild(koEl);
+    } else if (ko === "space") {
+      readout.textContent = "space";
+    }
+  }
+}
+
+function buildHangulPad(input) {
+  var pad = document.createElement("div");
+  pad.className = "keypad";
+  pad.id = "hangul-pad";
+  var rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+  rows.forEach(function (row) {
+    var line = document.createElement("div");
+    line.className = "keyrow";
+    row.split("").forEach(function (en) {
+      line.appendChild(hangulKey(en, HANGUL_KEY[en], input));
+    });
+    pad.appendChild(line);
+  });
+  var tools = document.createElement("div");
+  tools.className = "keyrow";
+  var shift = hangulKey("shift", "쌍", input);
+  shift.classList.add("wide");
+  var space = hangulKey("space", "␣", input);
+  space.classList.add("wide");
+  var back = hangulKey("back", "⌫", input);
+  back.classList.add("wide");
+  tools.appendChild(shift);
+  tools.appendChild(space);
+  tools.appendChild(back);
+  pad.appendChild(tools);
+  var readout = document.createElement("div");
+  readout.id = "key-readout";
+  readout.className = "key-readout";
+  readout.textContent = "Press a key. The English letter selects the Hangul on that key.";
+  pad.appendChild(readout);
+  return pad;
+}
+
+function hangulKey(en, ko, input) {
+  var key = document.createElement("button");
+  key.type = "button";
+  key.className = "key";
+  key.dataset.en = en;
+  var enEl = document.createElement("span");
+  enEl.className = "en";
+  enEl.textContent = en === "shift" ? "shift" : en === "space" ? "space" : en === "back" ? "delete" : en;
+  var koEl = document.createElement("span");
+  koEl.className = "ko";
+  koEl.textContent = ko;
+  key.appendChild(enEl);
+  key.appendChild(koEl);
+  key.addEventListener("mousedown", function (event) { event.preventDefault(); });
+  key.onclick = function () {
+    if (answering) return;
+    if (en === "shift") {
+      var pad = document.getElementById("hangul-pad");
+      padShift(!pad || pad.dataset.shift !== "1");
+      input.focus();
+      return;
+    }
+    var latin = en === "space" ? " " : en === "back" ? "Backspace" : (document.getElementById("hangul-pad").dataset.shift === "1" && HANGUL_SHIFT[en] ? HANGUL_SHIFT[en] : en);
+    input.value = hangulType(input.value, latin);
+    lightHangulKey(en, en === "space" ? "space" : HANGUL_KEY[latin] || ko);
+    input.focus();
+  };
+  return key;
+}
+
+function padShift(on) {
+  var pad = document.getElementById("hangul-pad");
+  if (!pad) return;
+  pad.dataset.shift = on ? "1" : "0";
+  var shiftKey = pad.querySelector('[data-en="shift"]');
+  if (shiftKey) shiftKey.classList.toggle("lit", !!on);
+  pad.querySelectorAll(".key").forEach(function (key) {
+    var en = key.dataset.en;
+    if (!HANGUL_SHIFT[en]) return;
+    var latin = on ? HANGUL_SHIFT[en] : en;
+    key.querySelector(".ko").textContent = HANGUL_KEY[latin];
+    key.querySelector(".en").textContent = latin;
+  });
+}
+
 function renderQuestion() {
   answering = false;
   current = pickSentence();
@@ -1619,9 +1835,31 @@ function renderQuestion() {
   const input = document.createElement("input");
   input.id = "answer";
   input.type = "text";
-  input.placeholder = toKorean ? "Type the Korean" : "Type the English";
+  input.placeholder = toKorean ? "Type with English keys" : "Type the English";
   input.autocomplete = "off";
-  input.onkeydown = function (event) { if (event.key === "Enter") checkAnswer(); };
+  input.spellcheck = false;
+  input.onkeydown = function (event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      checkAnswer();
+      return;
+    }
+    if (!toKorean || answering) return;
+    if (event.key === "Shift") {
+      padShift(true);
+      return;
+    }
+    var latin = event.key;
+    if (latin.length === 1 && !HANGUL_KEY[latin] && HANGUL_KEY[latin.toLowerCase()]) latin = latin.toLowerCase();
+    if (latin === "Backspace" || latin === " " || HANGUL_KEY[latin]) {
+      event.preventDefault();
+      input.value = hangulType(input.value, latin);
+      lightHangulKey(latin === " " ? "space" : latin.toLowerCase(), HANGUL_KEY[latin] || "space");
+    }
+  };
+  input.onkeyup = function (event) {
+    if (toKorean && event.key === "Shift") padShift(false);
+  };
   const button = document.createElement("button");
   button.className = "primary";
   button.id = "check-btn";
@@ -1630,6 +1868,7 @@ function renderQuestion() {
   const fb = document.createElement("div");
   fb.id = "feedback";
   box.appendChild(input);
+  if (toKorean) box.appendChild(buildHangulPad(input));
   box.appendChild(button);
   box.appendChild(fb);
   if (document.getElementById("practice").style.display !== "none" && document.getElementById("boot").classList.contains("hide")) input.focus();
