@@ -140,6 +140,15 @@ button.secondary { background: #2c2c2c; color: var(--text); }
   width: auto; background: #222; color: var(--text); border: 1px solid var(--border);
   border-radius: 999px; padding: 6px 10px; cursor: pointer; font-size: 0.82rem;
 }
+.boot {
+  position: fixed; inset: 0; background: var(--bg); z-index: 30;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.boot.hide { display: none; }
+.boot-card { text-align: center; }
+.boot-card .mark { margin: 0 auto 14px; }
+#boot-line { font-size: 1.25rem; font-weight: 650; margin: 0; }
+#boot-sub { color: var(--muted); margin: 8px 0 0; }
 </style>
 </head>
 <body>
@@ -147,11 +156,19 @@ button.secondary { background: #2c2c2c; color: var(--text); }
   <div class="mark">한</div>
   <h1>TOPIK 1 Korean Reading Program</h1>
 </header>
-<p class="subtitle">Read a sentence, type the English, and come back later for the words that are due.</p>
+<p class="subtitle">Translate the sentence. Korean into English, then English into Korean.</p>
+
+<div id="boot" class="boot">
+  <div class="boot-card">
+    <div class="mark">한</div>
+    <p id="boot-line">Opening your progress</p>
+    <p id="boot-sub" class="muted"></p>
+  </div>
+</div>
 
 <div class="tabs">
-  <button class="tab active" type="button" onclick="showTab('roadmap', this)">Roadmap</button>
-  <button class="tab" type="button" onclick="showTab('practice', this)">Practice</button>
+  <button class="tab active" type="button" onclick="showTab('practice', this)">Sentence</button>
+  <button class="tab" type="button" onclick="showTab('roadmap', this)">Roadmap</button>
   <button class="tab" type="button" onclick="showTab('milestones', this)">Milestones</button>
   <button class="tab" type="button" onclick="showTab('sources', this)">Sources</button>
   <button class="tab" type="button" onclick="showTab('ask', this)">Ask</button>
@@ -159,7 +176,7 @@ button.secondary { background: #2c2c2c; color: var(--text); }
   <button class="tab" type="button" onclick="showTab('sheet', this)">Words</button>
 </div>
 
-<div id="roadmap" class="tab-content">
+<div id="roadmap" class="tab-content" style="display:none">
   <div class="grid">
     <div class="stat"><div class="stat-value" id="hours">0h 0m / 200h</div><div class="stat-label">Time actually spent answering</div></div>
     <div class="stat"><div class="stat-value" id="words">0 / 800</div><div class="stat-label">Words seen in this library</div></div>
@@ -173,21 +190,9 @@ button.secondary { background: #2c2c2c; color: var(--text); }
   </div>
 </div>
 
-<div id="practice" class="tab-content" style="display:none">
+<div id="practice" class="tab-content">
   <div class="card">
-    <h2>Sentence practice</h2>
-    <p class="muted">Read the Korean and type the English. Turn meanings on when a sentence is still new.</p>
-    <div class="toggle">
-      <label for="sourceFilter">Source</label>
-      <select id="sourceFilter" onchange="renderQuestion()">
-        <option value="all">All sources</option>
-        <option value="ai">AI practice</option>
-        <option value="news">News-style</option>
-        <option value="social">Social-style</option>
-        <option value="story">Short story</option>
-        <option value="history">History</option>
-      </select>
-    </div>
+    <p class="muted">Read the prompt and type the translation. Word meanings stay optional.</p>
     <div class="toggle">
       <input type="checkbox" id="hintsToggle" checked>
       <label for="hintsToggle">Show word meanings</label>
@@ -208,7 +213,7 @@ button.secondary { background: #2c2c2c; color: var(--text); }
 <div id="sources" class="tab-content" style="display:none">
   <div class="card">
     <h2>Where sentences come from</h2>
-    <p class="muted">News articles, social posts, and published stories are not pasted here. Every line was written for study.</p>
+    <p class="muted">Reference only. These labels are not a practice mode. Every line was written for study. News articles, social posts, and published stories are not pasted here.</p>
     <div id="source-list"></div>
   </div>
 </div>
@@ -1422,6 +1427,16 @@ let questionStart = Date.now();
 let memoryStore = { raw: "" };
 let journeyReport = null;
 let answering = false;
+let lastDir = "";
+
+function koreanMatches(input, expected) {
+  function norm(text) {
+    return String(text || "").replace(/[\s.?!,~]/g, "");
+  }
+  const typed = norm(input);
+  const goal = norm(expected);
+  return typed.length > 0 && typed === goal;
+}
 
 function readHash() {
   try {
@@ -1548,9 +1563,7 @@ function updateStats() {
 function sourceName(id) { return Topik.SOURCES[id] || id; }
 
 function pickSentence() {
-  const filter = document.getElementById("sourceFilter").value;
-  let candidates = Topik.availableSentences(totalHours, filter);
-  if (!candidates.length) candidates = Topik.availableSentences(totalHours, "all");
+  let candidates = Topik.availableSentences(totalHours, "all");
   const banned = {};
   recentSets.forEach(function (set) { set.forEach(function (id) { banned[id] = 1; }); });
   candidates.forEach(function (s) {
@@ -1581,25 +1594,22 @@ function renderQuestion() {
   sessionStart = Date.now();
   const box = document.getElementById("question-area");
   if (!current) {
-    box.textContent = "No sentence is unlocked for that source yet. Choose All sources, or keep practicing to open the next category.";
+    box.textContent = "No sentence is unlocked yet. Keep practicing to open the next category.";
     return;
   }
+  current.dir = lastDir === "ko-en" ? "en-ko" : "ko-en";
+  lastDir = current.dir;
+  const toKorean = current.dir === "en-ko";
   const hintsOn = document.getElementById("hintsToggle").checked;
   const defs = Topik.definitionsFor(current.ko, words);
   box.innerHTML = "";
-  const badges = document.createElement("div");
-  badges.style.margin = "8px 0";
-  badges.innerHTML = '<span class="badge ' + current.source + '"></span> <span class="badge"></span>';
-  badges.querySelectorAll(".badge")[0].textContent = sourceName(current.source);
-  badges.querySelectorAll(".badge")[1].textContent = Topik.MILESTONES[current.unit - 1].category;
   const prompt = document.createElement("p");
-  prompt.textContent = "Translate the sentence into English.";
-  const korean = document.createElement("div");
-  korean.className = "korean";
-  korean.textContent = current.ko;
-  box.appendChild(badges);
+  prompt.textContent = toKorean ? "Translate into Korean." : "Translate into English.";
+  const line = document.createElement("div");
+  line.className = "korean";
+  line.textContent = toKorean ? current.en : current.ko;
   box.appendChild(prompt);
-  box.appendChild(korean);
+  box.appendChild(line);
   if (hintsOn && defs) {
     const hints = document.createElement("div");
     hints.className = "hints";
@@ -1609,7 +1619,7 @@ function renderQuestion() {
   const input = document.createElement("input");
   input.id = "answer";
   input.type = "text";
-  input.placeholder = "Type the English";
+  input.placeholder = toKorean ? "Type the Korean" : "Type the English";
   input.autocomplete = "off";
   input.onkeydown = function (event) { if (event.key === "Enter") checkAnswer(); };
   const button = document.createElement("button");
@@ -1622,7 +1632,7 @@ function renderQuestion() {
   box.appendChild(input);
   box.appendChild(button);
   box.appendChild(fb);
-  if (document.getElementById("practice").style.display !== "none") input.focus();
+  if (document.getElementById("practice").style.display !== "none" && document.getElementById("boot").classList.contains("hide")) input.focus();
 }
 
 function checkAnswer() {
@@ -1637,7 +1647,8 @@ function checkAnswer() {
     return;
   }
   answering = true;
-  const ok = Topik.answerMatches(typed, current.en);
+  const toKorean = current.dir === "en-ko";
+  const ok = toKorean ? koreanMatches(typed, current.ko) : Topik.answerMatches(typed, current.en);
   const seconds = Math.max(1, Math.round((Date.now() - questionStart) / 1000));
   total += 1;
   if (ok) correct += 1;
@@ -1651,8 +1662,9 @@ function checkAnswer() {
   while (recentTopics.length > 6) recentTopics.shift();
   while (recentStructures.length > 6) recentStructures.shift();
   document.getElementById("score").textContent = "Score: " + correct + " / " + total;
+  const reading = toKorean ? current.ko : current.en;
   fb.className = "feedback " + (ok ? "correct" : "wrong");
-  fb.textContent = ok ? "That matches. " + current.en : "Not yet. One reading: " + current.en;
+  fb.textContent = ok ? "That matches. " + reading : "Not yet. " + reading;
   input.disabled = true;
   const btn = document.getElementById("check-btn");
   if (btn) btn.style.display = "none";
@@ -1873,6 +1885,37 @@ renderMilestones();
 renderSources();
 renderChips();
 renderQuestion();
+runBoot();
+
+function runBoot() {
+  const line = document.getElementById("boot-line");
+  const sub = document.getElementById("boot-sub");
+  const seen = words.filter(function (w) { return w.exposures > 0; }).length;
+  const category = totalHours >= 200 ? "Mixed reading" : Topik.milestoneForHour(totalHours >= 200 ? 199.9 : totalHours).category;
+  const steps = [
+    { main: formatHours(totalHours), sub: "Time studied" },
+    { main: seen + " / 800", sub: "Words practiced" },
+    { main: correct + " / " + total, sub: "Sentences matched" },
+    { main: category, sub: "Where you are" }
+  ];
+  let index = 0;
+  function show() {
+    line.textContent = steps[index].main;
+    sub.textContent = steps[index].sub;
+  }
+  show();
+  const timer = setInterval(function () {
+    index += 1;
+    if (index >= steps.length) {
+      clearInterval(timer);
+      document.getElementById("boot").classList.add("hide");
+      const input = document.getElementById("answer");
+      if (input) input.focus();
+      return;
+    }
+    show();
+  }, 650);
+}
 
 </script>
 </body>
