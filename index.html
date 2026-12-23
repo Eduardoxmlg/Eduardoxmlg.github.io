@@ -141,14 +141,14 @@ button.secondary { background: #2c2c2c; color: var(--text); }
   border-radius: 999px; padding: 6px 10px; cursor: pointer; font-size: 0.82rem;
 }
 .boot {
-  position: fixed; inset: 0; background: var(--bg); z-index: 30;
-  display: flex; align-items: center; justify-content: center; padding: 24px;
+  margin: 0 0 12px; padding: 10px 12px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--border);
+  display: flex; gap: 12px; align-items: center;
 }
 .boot.hide { display: none; }
-.boot-card { text-align: center; }
-.boot-card .mark { margin: 0 auto 14px; }
-#boot-line { font-size: 1.25rem; font-weight: 650; margin: 0; }
-#boot-sub { color: var(--muted); margin: 8px 0 0; }
+.boot .mark { width: 28px; height: 28px; flex: none; }
+#boot-line { font-size: 1rem; font-weight: 650; margin: 0; }
+#boot-sub { color: var(--muted); margin: 0; font-size: 0.85rem; }
 </style>
 </head>
 <body>
@@ -159,10 +159,10 @@ button.secondary { background: #2c2c2c; color: var(--text); }
 <p class="subtitle">Translate the sentence. Korean into English, then English into Korean.</p>
 
 <div id="boot" class="boot">
-  <div class="boot-card">
-    <div class="mark">한</div>
+  <div class="mark">한</div>
+  <div>
     <p id="boot-line">Opening your progress</p>
-    <p id="boot-sub" class="muted"></p>
+    <p id="boot-sub">Time studied</p>
   </div>
 </div>
 
@@ -1884,6 +1884,10 @@ updateStats();
 renderMilestones();
 renderSources();
 renderChips();
+document.querySelectorAll(".tab-content").forEach(function (n) { n.style.display = "none"; });
+document.getElementById("practice").style.display = "block";
+document.querySelectorAll(".tab").forEach(function (n) { n.classList.remove("active"); });
+document.querySelector(".tab").classList.add("active");
 renderQuestion();
 runBoot();
 
@@ -1914,7 +1918,7 @@ function runBoot() {
       return;
     }
     show();
-  }, 650);
+  }, 450);
 }
 
 </script>
