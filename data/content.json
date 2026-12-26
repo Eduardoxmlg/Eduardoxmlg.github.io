@@ -1,0 +1,5875 @@
+[
+  {
+    "id": "s1-sent-0001",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "ai",
+    "ko": "물을 마셨어요.",
+    "en": "I drank water.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "물",
+      "마시다"
+    ],
+    "targetLemmaIds": [
+      "물",
+      "마시다"
+    ],
+    "allLemmaIds": [
+      "물",
+      "마시다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "drink"
+  },
+  {
+    "id": "s1-sent-0002",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "물 주세요.",
+    "en": "Water, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "물",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "물",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "물",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 4,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0003",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "ai",
+    "ko": "밥을 먹었어요.",
+    "en": "I ate a meal.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "밥",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "밥",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "밥",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0004",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "밥 주세요.",
+    "en": "Meal, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "밥",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "밥",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "밥",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 4,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0005",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "음식을 먹었어요.",
+    "en": "I ate food.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "음식",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "음식",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "음식",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0006",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "커피를 마셨어요.",
+    "en": "I drank coffee.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "커피",
+      "마시다"
+    ],
+    "targetLemmaIds": [
+      "커피",
+      "마시다"
+    ],
+    "allLemmaIds": [
+      "커피",
+      "마시다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "drink"
+  },
+  {
+    "id": "s1-sent-0007",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "커피 주세요.",
+    "en": "Coffee, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "커피",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "커피",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "커피",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0008",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "빵을 먹었어요.",
+    "en": "I ate bread.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "빵",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "빵",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "빵",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0009",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "빵 주세요.",
+    "en": "Bread, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "빵",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "빵",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "빵",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 4,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0010",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "사과를 먹었어요.",
+    "en": "I ate an apple.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "사과",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "사과",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "사과",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0011",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "사과 주세요.",
+    "en": "Apple, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "사과",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "사과",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "사과",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0012",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "계란을 먹었어요.",
+    "en": "I ate an egg.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "계란",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "계란",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "계란",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0013",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "계란 주세요.",
+    "en": "Egg, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "계란",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "계란",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "계란",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0014",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "고기를 먹었어요.",
+    "en": "I ate meat.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "고기",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "고기",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "고기",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0015",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "고기 주세요.",
+    "en": "Meat, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "고기",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "고기",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "고기",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0016",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "김치를 먹었어요.",
+    "en": "I ate kimchi.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "김치",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "김치",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "김치",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0017",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "김치 주세요.",
+    "en": "Kimchi, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "김치",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "김치",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "김치",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0018",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "과일을 먹었어요.",
+    "en": "I ate fruit.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "과일",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "과일",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "과일",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0019",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "과일 주세요.",
+    "en": "Fruit, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "과일",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "과일",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "과일",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0020",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "우유를 마셨어요.",
+    "en": "I drank milk.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "우유",
+      "마시다"
+    ],
+    "targetLemmaIds": [
+      "우유",
+      "마시다"
+    ],
+    "allLemmaIds": [
+      "우유",
+      "마시다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "drink"
+  },
+  {
+    "id": "s1-sent-0021",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "우유 주세요.",
+    "en": "Milk, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "우유",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "우유",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "우유",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0022",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "라면을 먹었어요.",
+    "en": "I ate ramen.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "라면",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "라면",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "라면",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0023",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "라면 주세요.",
+    "en": "Ramen, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "라면",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "라면",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "라면",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0024",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "김밥을 먹었어요.",
+    "en": "I ate gimbap.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "김밥",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "김밥",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "김밥",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0025",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "김밥 주세요.",
+    "en": "Gimbap, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "김밥",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "김밥",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "김밥",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0026",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "주스를 마셨어요.",
+    "en": "I drank juice.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주스",
+      "마시다"
+    ],
+    "targetLemmaIds": [
+      "주스",
+      "마시다"
+    ],
+    "allLemmaIds": [
+      "주스",
+      "마시다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "drink"
+  },
+  {
+    "id": "s1-sent-0027",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "주스 주세요.",
+    "en": "Juice, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주스",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "주스",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "주스",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0028",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "생선을 먹었어요.",
+    "en": "I ate fish.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "생선",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "생선",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "생선",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0029",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 3,
+    "source": "ai",
+    "ko": "생선 주세요.",
+    "en": "Fish, please.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "생선",
+      "주세요"
+    ],
+    "targetLemmaIds": [
+      "생선",
+      "주세요"
+    ],
+    "allLemmaIds": [
+      "생선",
+      "주세요"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "request"
+  },
+  {
+    "id": "s1-sent-0030",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "ai",
+    "ko": "학교에 갔어요.",
+    "en": "I went to school.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "학교",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "학교",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "학교",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0031",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "ai",
+    "ko": "집에 갔어요.",
+    "en": "I went home.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "집",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "집",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "집",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0032",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "도서관에 갔어요.",
+    "en": "I went to the library.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "도서관",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "도서관",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "도서관",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0033",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "식당에 갔어요.",
+    "en": "I went to the restaurant.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "식당",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "식당",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "식당",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0034",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "병원에 갔어요.",
+    "en": "I went to the hospital.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "병원",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "병원",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "병원",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0035",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "공원에 갔어요.",
+    "en": "I went to the park.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "공원",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "공원",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "공원",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0036",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "회사에 갔어요.",
+    "en": "I went to work.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "회사",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "회사",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "회사",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0037",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "가게에 갔어요.",
+    "en": "I went to the shop.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "가게",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "가게",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "가게",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0038",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "시장에 갔어요.",
+    "en": "I went to the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0039",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "서울에 갔어요.",
+    "en": "I went to Seoul.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "서울",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "서울",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "서울",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0040",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 6,
+    "source": "ai",
+    "ko": "방에 갔어요.",
+    "en": "I went to the room.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "방",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "방",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "방",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0041",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "교실에 갔어요.",
+    "en": "I went to the classroom.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "교실",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "교실",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "교실",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0042",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "마트에 갔어요.",
+    "en": "I went to the supermarket.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "마트",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "마트",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "마트",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0043",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "한국에 갔어요.",
+    "en": "I went to the Korea.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "한국",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "한국",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "한국",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0044",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "미국에 갔어요.",
+    "en": "I went to the the United States.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "미국",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "미국",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "미국",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0045",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "버스를 탔어요.",
+    "en": "I took the bus.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "버스",
+      "타다"
+    ],
+    "targetLemmaIds": [
+      "버스",
+      "타다"
+    ],
+    "allLemmaIds": [
+      "버스",
+      "타다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "ride"
+  },
+  {
+    "id": "s1-sent-0046",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "지하철을 탔어요.",
+    "en": "I took the subway.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "지하철",
+      "타다"
+    ],
+    "targetLemmaIds": [
+      "지하철",
+      "타다"
+    ],
+    "allLemmaIds": [
+      "지하철",
+      "타다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "ride"
+  },
+  {
+    "id": "s1-sent-0047",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "ai",
+    "ko": "택시를 탔어요.",
+    "en": "I took the taxi.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "택시",
+      "타다"
+    ],
+    "targetLemmaIds": [
+      "택시",
+      "타다"
+    ],
+    "allLemmaIds": [
+      "택시",
+      "타다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "ride"
+  },
+  {
+    "id": "s1-sent-0048",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "아침에 친구를 만났어요.",
+    "en": "I met a friend in the morning.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "아침",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "아침",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "아침",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0049",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "아침에 어머니를 만났어요.",
+    "en": "I met my mother in the morning.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "아침",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "아침",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "아침",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0050",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "아침에 아버지를 만났어요.",
+    "en": "I met my father in the morning.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "아침",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "아침",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "아침",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0051",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "아침에 동생을 만났어요.",
+    "en": "I met my younger sibling in the morning.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "아침",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "아침",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "아침",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0052",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "아침에 선생님을 만났어요.",
+    "en": "I met a teacher in the morning.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "아침",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "아침",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "아침",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0053",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "아침에 아이를 만났어요.",
+    "en": "I met a child in the morning.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "아침",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "아침",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "아침",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0054",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "저녁에 친구를 만났어요.",
+    "en": "I met a friend in the evening.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저녁",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "저녁",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "저녁",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0055",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "저녁에 어머니를 만났어요.",
+    "en": "I met my mother in the evening.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저녁",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "저녁",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "저녁",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0056",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "저녁에 아버지를 만났어요.",
+    "en": "I met my father in the evening.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저녁",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "저녁",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "저녁",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0057",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "저녁에 동생을 만났어요.",
+    "en": "I met my younger sibling in the evening.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저녁",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "저녁",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "저녁",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0058",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "저녁에 선생님을 만났어요.",
+    "en": "I met a teacher in the evening.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저녁",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "저녁",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "저녁",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0059",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "저녁에 아이를 만났어요.",
+    "en": "I met a child in the evening.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저녁",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "저녁",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "저녁",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0060",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "오늘 친구를 만났어요.",
+    "en": "I met a friend today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0061",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "오늘 어머니를 만났어요.",
+    "en": "I met my mother today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0062",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "오늘 아버지를 만났어요.",
+    "en": "I met my father today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0063",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "오늘 동생을 만났어요.",
+    "en": "I met my younger sibling today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0064",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "오늘 선생님을 만났어요.",
+    "en": "I met a teacher today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0065",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "오늘 아이를 만났어요.",
+    "en": "I met a child today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0066",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "내일 친구를 만나요.",
+    "en": "I will meet a friend tomorrow.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "내일",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "내일",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "내일",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0067",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "내일 어머니를 만나요.",
+    "en": "I will meet my mother tomorrow.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "내일",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "내일",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "내일",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0068",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "내일 아버지를 만나요.",
+    "en": "I will meet my father tomorrow.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "내일",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "내일",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "내일",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0069",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "내일 동생을 만나요.",
+    "en": "I will meet my younger sibling tomorrow.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "내일",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "내일",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "내일",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0070",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "내일 선생님을 만나요.",
+    "en": "I will meet a teacher tomorrow.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "내일",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "내일",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "내일",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0071",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "내일 아이를 만나요.",
+    "en": "I will meet a child tomorrow.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "내일",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "내일",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "내일",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0072",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "어제 친구를 만났어요.",
+    "en": "I met a friend yesterday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어제",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "어제",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "어제",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0073",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "어제 어머니를 만났어요.",
+    "en": "I met my mother yesterday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어제",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "어제",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "어제",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0074",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "어제 아버지를 만났어요.",
+    "en": "I met my father yesterday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어제",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "어제",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "어제",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0075",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "어제 동생을 만났어요.",
+    "en": "I met my younger sibling yesterday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어제",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "어제",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "어제",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0076",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "어제 선생님을 만났어요.",
+    "en": "I met a teacher yesterday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어제",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "어제",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "어제",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0077",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "어제 아이를 만났어요.",
+    "en": "I met a child yesterday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어제",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "어제",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "어제",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0078",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "토요일에 친구를 만났어요.",
+    "en": "I met a friend on Saturday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "토요일",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "토요일",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "토요일",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0079",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "토요일에 어머니를 만났어요.",
+    "en": "I met my mother on Saturday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "토요일",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "토요일",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "토요일",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0080",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "토요일에 아버지를 만났어요.",
+    "en": "I met my father on Saturday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "토요일",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "토요일",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "토요일",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0081",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "토요일에 동생을 만났어요.",
+    "en": "I met my younger sibling on Saturday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "토요일",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "토요일",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "토요일",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0082",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "토요일에 선생님을 만났어요.",
+    "en": "I met a teacher on Saturday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "토요일",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "토요일",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "토요일",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0083",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "토요일에 아이를 만났어요.",
+    "en": "I met a child on Saturday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "토요일",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "토요일",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "토요일",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0084",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "일요일에 친구를 만났어요.",
+    "en": "I met a friend on Sunday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "일요일",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "일요일",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "일요일",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0085",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "일요일에 어머니를 만났어요.",
+    "en": "I met my mother on Sunday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "일요일",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "일요일",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "일요일",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0086",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "일요일에 아버지를 만났어요.",
+    "en": "I met my father on Sunday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "일요일",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "일요일",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "일요일",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0087",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "일요일에 동생을 만났어요.",
+    "en": "I met my younger sibling on Sunday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "일요일",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "일요일",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "일요일",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0088",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "일요일에 선생님을 만났어요.",
+    "en": "I met a teacher on Sunday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "일요일",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "일요일",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "일요일",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0089",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "일요일에 아이를 만났어요.",
+    "en": "I met a child on Sunday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "일요일",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "일요일",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "일요일",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0090",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "월요일에 친구를 만났어요.",
+    "en": "I met a friend on Monday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "월요일",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "월요일",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "월요일",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0091",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "월요일에 어머니를 만났어요.",
+    "en": "I met my mother on Monday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "월요일",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "월요일",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "월요일",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0092",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "월요일에 아버지를 만났어요.",
+    "en": "I met my father on Monday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "월요일",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "월요일",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "월요일",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0093",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "월요일에 동생을 만났어요.",
+    "en": "I met my younger sibling on Monday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "월요일",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "월요일",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "월요일",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0094",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "월요일에 선생님을 만났어요.",
+    "en": "I met a teacher on Monday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "월요일",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "월요일",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "월요일",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0095",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "월요일에 아이를 만났어요.",
+    "en": "I met a child on Monday.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "월요일",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "월요일",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "월요일",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0096",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "주말에 친구를 만났어요.",
+    "en": "I met a friend on the weekend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주말",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "주말",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "주말",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0097",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "주말에 어머니를 만났어요.",
+    "en": "I met my mother on the weekend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주말",
+      "어머니",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "주말",
+      "어머니",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "주말",
+      "어머니",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0098",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "주말에 아버지를 만났어요.",
+    "en": "I met my father on the weekend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주말",
+      "아버지",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "주말",
+      "아버지",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "주말",
+      "아버지",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0099",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "주말에 동생을 만났어요.",
+    "en": "I met my younger sibling on the weekend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주말",
+      "동생",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "주말",
+      "동생",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "주말",
+      "동생",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0100",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "주말에 선생님을 만났어요.",
+    "en": "I met a teacher on the weekend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주말",
+      "선생님",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "주말",
+      "선생님",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "주말",
+      "선생님",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0101",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "주말에 아이를 만났어요.",
+    "en": "I met a child on the weekend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주말",
+      "아이",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "주말",
+      "아이",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "주말",
+      "아이",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet"
+  },
+  {
+    "id": "s1-sent-0102",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "도서관에서 책을 읽었어요.",
+    "en": "I read a book at the library.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "도서관",
+      "책",
+      "읽다"
+    ],
+    "targetLemmaIds": [
+      "도서관",
+      "책",
+      "읽다"
+    ],
+    "allLemmaIds": [
+      "도서관",
+      "책",
+      "읽다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "read"
+  },
+  {
+    "id": "s1-sent-0103",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "집에서 책을 읽었어요.",
+    "en": "I read a book at home.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "집",
+      "책",
+      "읽다"
+    ],
+    "targetLemmaIds": [
+      "집",
+      "책",
+      "읽다"
+    ],
+    "allLemmaIds": [
+      "집",
+      "책",
+      "읽다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "read"
+  },
+  {
+    "id": "s1-sent-0104",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "교실에서 책을 읽었어요.",
+    "en": "I read a book in the classroom.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "교실",
+      "책",
+      "읽다"
+    ],
+    "targetLemmaIds": [
+      "교실",
+      "책",
+      "읽다"
+    ],
+    "allLemmaIds": [
+      "교실",
+      "책",
+      "읽다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "read"
+  },
+  {
+    "id": "s1-sent-0105",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "방에서 책을 읽었어요.",
+    "en": "I read a book in my room.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "방",
+      "책",
+      "읽다"
+    ],
+    "targetLemmaIds": [
+      "방",
+      "책",
+      "읽다"
+    ],
+    "allLemmaIds": [
+      "방",
+      "책",
+      "읽다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "read"
+  },
+  {
+    "id": "s1-sent-0106",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 물을 샀어요.",
+    "en": "I bought water at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "물",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "물",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "물",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0107",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 밥을 샀어요.",
+    "en": "I bought a meal at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "밥",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "밥",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "밥",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0108",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 커피를 샀어요.",
+    "en": "I bought coffee at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "커피",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "커피",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "커피",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0109",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 빵을 샀어요.",
+    "en": "I bought bread at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "빵",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "빵",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "빵",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0110",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 사과를 샀어요.",
+    "en": "I bought an apple at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "사과",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "사과",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "사과",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0111",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 계란을 샀어요.",
+    "en": "I bought an egg at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "계란",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "계란",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "계란",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0112",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 고기를 샀어요.",
+    "en": "I bought meat at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "고기",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "고기",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "고기",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0113",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 김치를 샀어요.",
+    "en": "I bought kimchi at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "김치",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "김치",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "김치",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0114",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 과일을 샀어요.",
+    "en": "I bought fruit at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "과일",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "과일",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "과일",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0115",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 우유를 샀어요.",
+    "en": "I bought milk at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "우유",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "우유",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "우유",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0116",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 라면을 샀어요.",
+    "en": "I bought ramen at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "라면",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "라면",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "라면",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0117",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 김밥을 샀어요.",
+    "en": "I bought gimbap at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "김밥",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "김밥",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "김밥",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0118",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 주스를 샀어요.",
+    "en": "I bought juice at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "주스",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "주스",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "주스",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0119",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "시장에서 생선을 샀어요.",
+    "en": "I bought fish at the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시장",
+      "생선",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "시장",
+      "생선",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "시장",
+      "생선",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0120",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "친구와 같이 밥을 먹었어요.",
+    "en": "I ate a meal with a friend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "친구",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "친구",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "친구",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0121",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "친구와 같이 빵을 먹었어요.",
+    "en": "I ate bread with a friend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "친구",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "친구",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "친구",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0122",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "친구와 같이 김치를 먹었어요.",
+    "en": "I ate kimchi with a friend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "친구",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "친구",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "친구",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0123",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "어머니와 같이 밥을 먹었어요.",
+    "en": "I ate a meal with my mother.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어머니",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "어머니",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "어머니",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0124",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "어머니와 같이 빵을 먹었어요.",
+    "en": "I ate bread with my mother.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어머니",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "어머니",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "어머니",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0125",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "어머니와 같이 김치를 먹었어요.",
+    "en": "I ate kimchi with my mother.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "어머니",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "어머니",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "어머니",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 13,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0126",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "가족과 같이 밥을 먹었어요.",
+    "en": "I ate a meal with my family.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "가족",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "가족",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "가족",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0127",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "가족과 같이 빵을 먹었어요.",
+    "en": "I ate bread with my family.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "가족",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "가족",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "가족",
+      "같이",
+      "빵",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0128",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "가족과 같이 김치를 먹었어요.",
+    "en": "I ate kimchi with my family.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "가족",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "가족",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "가족",
+      "같이",
+      "김치",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0129",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "옷은 싸요.",
+    "en": "The clothes are cheap.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "옷",
+      "싸다"
+    ],
+    "targetLemmaIds": [
+      "옷",
+      "싸다"
+    ],
+    "allLemmaIds": [
+      "옷",
+      "싸다"
+    ],
+    "structureIds": [],
+    "charCount": 4,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "price"
+  },
+  {
+    "id": "s1-sent-0130",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "옷은 비싸요.",
+    "en": "The clothes are expensive.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "옷",
+      "비싸다"
+    ],
+    "targetLemmaIds": [
+      "옷",
+      "비싸다"
+    ],
+    "allLemmaIds": [
+      "옷",
+      "비싸다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "price"
+  },
+  {
+    "id": "s1-sent-0131",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "신발은 싸요.",
+    "en": "The shoes are cheap.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "신발",
+      "싸다"
+    ],
+    "targetLemmaIds": [
+      "신발",
+      "싸다"
+    ],
+    "allLemmaIds": [
+      "신발",
+      "싸다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "price"
+  },
+  {
+    "id": "s1-sent-0132",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "신발은 비싸요.",
+    "en": "The shoes are expensive.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "신발",
+      "비싸다"
+    ],
+    "targetLemmaIds": [
+      "신발",
+      "비싸다"
+    ],
+    "allLemmaIds": [
+      "신발",
+      "비싸다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "price"
+  },
+  {
+    "id": "s1-sent-0133",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "오늘은 날씨가 추워요.",
+    "en": "The weather is cold today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "날씨",
+      "춥다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "날씨",
+      "춥다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "날씨",
+      "춥다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "weather",
+    "structure": "describe"
+  },
+  {
+    "id": "s1-sent-0134",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "오늘은 날씨가 더워요.",
+    "en": "The weather is hot today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "날씨",
+      "덥다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "날씨",
+      "덥다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "날씨",
+      "덥다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "weather",
+    "structure": "describe"
+  },
+  {
+    "id": "s1-sent-0135",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "비가 와요.",
+    "en": "It is raining.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "비",
+      "오다"
+    ],
+    "targetLemmaIds": [
+      "비",
+      "오다"
+    ],
+    "allLemmaIds": [
+      "비",
+      "오다"
+    ],
+    "structureIds": [],
+    "charCount": 4,
+    "isProbeOnly": false,
+    "topic": "weather",
+    "structure": "come"
+  },
+  {
+    "id": "s1-sent-0136",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "눈이 와요.",
+    "en": "It is snowing.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "눈",
+      "오다"
+    ],
+    "targetLemmaIds": [
+      "눈",
+      "오다"
+    ],
+    "allLemmaIds": [
+      "눈",
+      "오다"
+    ],
+    "structureIds": [],
+    "charCount": 4,
+    "isProbeOnly": false,
+    "topic": "weather",
+    "structure": "come"
+  },
+  {
+    "id": "s1-sent-0137",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "머리가 아파요.",
+    "en": "My head hurts.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "머리",
+      "아프다"
+    ],
+    "targetLemmaIds": [
+      "머리",
+      "아프다"
+    ],
+    "allLemmaIds": [
+      "머리",
+      "아프다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "health",
+    "structure": "describe"
+  },
+  {
+    "id": "s1-sent-0138",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "약을 먹었어요.",
+    "en": "I took medicine.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "약",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "약",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "약",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "health",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0139",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "ai",
+    "ko": "괜찮아요.",
+    "en": "It is okay.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "괜찮다"
+    ],
+    "targetLemmaIds": [
+      "괜찮다"
+    ],
+    "allLemmaIds": [
+      "괜찮다"
+    ],
+    "structureIds": [],
+    "charCount": 4,
+    "isProbeOnly": false,
+    "topic": "health",
+    "structure": "describe"
+  },
+  {
+    "id": "s1-sent-0140",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "김치는 맛있어요.",
+    "en": "Kimchi is delicious.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "김치",
+      "맛있다"
+    ],
+    "targetLemmaIds": [
+      "김치",
+      "맛있다"
+    ],
+    "allLemmaIds": [
+      "김치",
+      "맛있다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "exist"
+  },
+  {
+    "id": "s1-sent-0141",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "하지만 커피는 비싸요.",
+    "en": "But the coffee is expensive.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "하지만",
+      "커피",
+      "비싸다"
+    ],
+    "targetLemmaIds": [
+      "하지만",
+      "커피",
+      "비싸다"
+    ],
+    "allLemmaIds": [
+      "하지만",
+      "커피",
+      "비싸다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "price"
+  },
+  {
+    "id": "s1-sent-0142",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "그래서 물을 마셨어요.",
+    "en": "So I drank water.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "그래서",
+      "물",
+      "마시다"
+    ],
+    "targetLemmaIds": [
+      "그래서",
+      "물",
+      "마시다"
+    ],
+    "allLemmaIds": [
+      "그래서",
+      "물",
+      "마시다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "drink"
+  },
+  {
+    "id": "s1-sent-0143",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "그리고 빵도 샀어요.",
+    "en": "And I also bought bread.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "그리고",
+      "빵",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "그리고",
+      "빵",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "그리고",
+      "빵",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0144",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "책은 작아요.",
+    "en": "The book is small.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "책",
+      "작다"
+    ],
+    "targetLemmaIds": [
+      "책",
+      "작다"
+    ],
+    "allLemmaIds": [
+      "책",
+      "작다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "size"
+  },
+  {
+    "id": "s1-sent-0145",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "가방은 커요.",
+    "en": "The bag is big.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "가방",
+      "크다"
+    ],
+    "targetLemmaIds": [
+      "가방",
+      "크다"
+    ],
+    "allLemmaIds": [
+      "가방",
+      "크다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "size"
+  },
+  {
+    "id": "s1-sent-0146",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "사람이 많아요.",
+    "en": "There are many people.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "사람",
+      "많다"
+    ],
+    "targetLemmaIds": [
+      "사람",
+      "많다"
+    ],
+    "allLemmaIds": [
+      "사람",
+      "많다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "describe"
+  },
+  {
+    "id": "s1-sent-0147",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "수업이 좋아요.",
+    "en": "The class is good.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "수업",
+      "좋다"
+    ],
+    "targetLemmaIds": [
+      "수업",
+      "좋다"
+    ],
+    "allLemmaIds": [
+      "수업",
+      "좋다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "describe"
+  },
+  {
+    "id": "s1-sent-0148",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "ai",
+    "ko": "저는 매일 학교에 가요.",
+    "en": "I go to school every day.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저",
+      "매일",
+      "학교",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "저",
+      "매일",
+      "학교",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "저",
+      "매일",
+      "학교",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0149",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "ai",
+    "ko": "아침에 물을 마셔요.",
+    "en": "I drink water in the morning.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "아침",
+      "물",
+      "마시다"
+    ],
+    "targetLemmaIds": [
+      "아침",
+      "물",
+      "마시다"
+    ],
+    "allLemmaIds": [
+      "아침",
+      "물",
+      "마시다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "drink"
+  },
+  {
+    "id": "s1-sent-0150",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "ai",
+    "ko": "저녁에 밥을 먹어요.",
+    "en": "I eat a meal in the evening.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저녁",
+      "밥",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "저녁",
+      "밥",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "저녁",
+      "밥",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat"
+  },
+  {
+    "id": "s1-sent-0151",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "교실에서 한국어를 공부해요.",
+    "en": "I study Korean in the classroom.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "교실",
+      "한국어",
+      "공부하다"
+    ],
+    "targetLemmaIds": [
+      "교실",
+      "한국어",
+      "공부하다"
+    ],
+    "allLemmaIds": [
+      "교실",
+      "한국어",
+      "공부하다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "study"
+  },
+  {
+    "id": "s1-sent-0152",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "숙제를 하고 집에 가요.",
+    "en": "I do homework and go home.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "숙제",
+      "하다",
+      "집",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "숙제",
+      "하다",
+      "집",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "숙제",
+      "하다",
+      "집",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0153",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "연필로 써요.",
+    "en": "I write with a pencil.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "연필",
+      "쓰다"
+    ],
+    "targetLemmaIds": [
+      "연필",
+      "쓰다"
+    ],
+    "allLemmaIds": [
+      "연필",
+      "쓰다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "study"
+  },
+  {
+    "id": "s1-sent-0154",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "한국어를 배워요.",
+    "en": "I learn Korean.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "한국어",
+      "배우다"
+    ],
+    "targetLemmaIds": [
+      "한국어",
+      "배우다"
+    ],
+    "allLemmaIds": [
+      "한국어",
+      "배우다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "study"
+  },
+  {
+    "id": "s1-sent-0155",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "ai",
+    "ko": "안녕하세요. 저는 학생입니다.",
+    "en": "Hello. I am a student.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "안녕하세요",
+      "저",
+      "학생"
+    ],
+    "targetLemmaIds": [
+      "안녕하세요",
+      "저",
+      "학생"
+    ],
+    "allLemmaIds": [
+      "안녕하세요",
+      "저",
+      "학생"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "copula"
+  },
+  {
+    "id": "s1-sent-0156",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "언니는 학생입니다.",
+    "en": "My older sister is a student.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "언니",
+      "학생"
+    ],
+    "targetLemmaIds": [
+      "언니",
+      "학생"
+    ],
+    "allLemmaIds": [
+      "언니",
+      "학생"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "copula"
+  },
+  {
+    "id": "s1-sent-0157",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "형은 선생님입니다.",
+    "en": "My older brother is a teacher.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "형",
+      "선생님"
+    ],
+    "targetLemmaIds": [
+      "형",
+      "선생님"
+    ],
+    "allLemmaIds": [
+      "형",
+      "선생님"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "copula"
+  },
+  {
+    "id": "s1-sent-0158",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 2,
+    "source": "ai",
+    "ko": "제 이름은 민수예요.",
+    "en": "My name is Minsoo.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "이름"
+    ],
+    "targetLemmaIds": [
+      "이름"
+    ],
+    "allLemmaIds": [
+      "이름"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "copula"
+  },
+  {
+    "id": "s1-sent-0159",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "선생님은 나이가 많아요.",
+    "en": "The teacher is old.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "선생님",
+      "나이",
+      "많다"
+    ],
+    "targetLemmaIds": [
+      "선생님",
+      "나이",
+      "많다"
+    ],
+    "allLemmaIds": [
+      "선생님",
+      "나이",
+      "많다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "describe"
+  },
+  {
+    "id": "s1-sent-0160",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "오전에 학교에 가요.",
+    "en": "I go to school in the morning.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오전",
+      "학교",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "오전",
+      "학교",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "오전",
+      "학교",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0161",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "ai",
+    "ko": "오후에 집에 가요.",
+    "en": "I go home in the afternoon.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오후",
+      "집",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "오후",
+      "집",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "오후",
+      "집",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go"
+  },
+  {
+    "id": "s1-sent-0162",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "시간이 있어요.",
+    "en": "I have time.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "시간",
+      "있다"
+    ],
+    "targetLemmaIds": [
+      "시간",
+      "있다"
+    ],
+    "allLemmaIds": [
+      "시간",
+      "있다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "home",
+    "structure": "exist"
+  },
+  {
+    "id": "s1-sent-0163",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "책상에 책이 있어요.",
+    "en": "There is a book on the desk.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "책상",
+      "책",
+      "있다"
+    ],
+    "targetLemmaIds": [
+      "책상",
+      "책",
+      "있다"
+    ],
+    "allLemmaIds": [
+      "책상",
+      "책",
+      "있다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "home",
+    "structure": "exist"
+  },
+  {
+    "id": "s1-sent-0164",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "문이 있어요.",
+    "en": "There is a door.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "문",
+      "있다"
+    ],
+    "targetLemmaIds": [
+      "문",
+      "있다"
+    ],
+    "allLemmaIds": [
+      "문",
+      "있다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "home",
+    "structure": "exist"
+  },
+  {
+    "id": "s1-sent-0165",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "의자가 있어요.",
+    "en": "There is a chair.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "의자",
+      "있다"
+    ],
+    "targetLemmaIds": [
+      "의자",
+      "있다"
+    ],
+    "allLemmaIds": [
+      "의자",
+      "있다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "home",
+    "structure": "exist"
+  },
+  {
+    "id": "s1-sent-0166",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "창문이 커요.",
+    "en": "The window is big.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "창문",
+      "크다"
+    ],
+    "targetLemmaIds": [
+      "창문",
+      "크다"
+    ],
+    "allLemmaIds": [
+      "창문",
+      "크다"
+    ],
+    "structureIds": [],
+    "charCount": 5,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "size"
+  },
+  {
+    "id": "s1-sent-0167",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "방에 텔레비전이 있어요.",
+    "en": "There is a television in the room.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "방",
+      "텔레비전",
+      "있다"
+    ],
+    "targetLemmaIds": [
+      "방",
+      "텔레비전",
+      "있다"
+    ],
+    "allLemmaIds": [
+      "방",
+      "텔레비전",
+      "있다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "home",
+    "structure": "exist"
+  },
+  {
+    "id": "s1-sent-0168",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "전화가 있어요.",
+    "en": "I have a phone.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "전화",
+      "있다"
+    ],
+    "targetLemmaIds": [
+      "전화",
+      "있다"
+    ],
+    "allLemmaIds": [
+      "전화",
+      "있다"
+    ],
+    "structureIds": [],
+    "charCount": 6,
+    "isProbeOnly": false,
+    "topic": "home",
+    "structure": "exist"
+  },
+  {
+    "id": "s1-sent-0169",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "ai",
+    "ko": "컴퓨터로 한국어를 공부해요.",
+    "en": "I study Korean on a computer.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "컴퓨터",
+      "한국어",
+      "공부하다"
+    ],
+    "targetLemmaIds": [
+      "컴퓨터",
+      "한국어",
+      "공부하다"
+    ],
+    "allLemmaIds": [
+      "컴퓨터",
+      "한국어",
+      "공부하다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "study"
+  },
+  {
+    "id": "s1-sent-0170",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "내일 시험이 있어요.",
+    "en": "There is a test tomorrow.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "내일",
+      "시험",
+      "있다"
+    ],
+    "targetLemmaIds": [
+      "내일",
+      "시험",
+      "있다"
+    ],
+    "allLemmaIds": [
+      "내일",
+      "시험",
+      "있다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "exist"
+  },
+  {
+    "id": "s1-sent-0171",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "가격이 얼마예요?",
+    "en": "What is the price?",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "가격",
+      "얼마"
+    ],
+    "targetLemmaIds": [
+      "가격",
+      "얼마"
+    ],
+    "allLemmaIds": [
+      "가격",
+      "얼마"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "copula"
+  },
+  {
+    "id": "s1-sent-0172",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "ai",
+    "ko": "카드로 빵을 샀어요.",
+    "en": "I bought bread with a card.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "카드",
+      "빵",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "카드",
+      "빵",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "카드",
+      "빵",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0173",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "ai",
+    "ko": "또 우유를 샀어요.",
+    "en": "I also bought milk.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "또",
+      "우유",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "또",
+      "우유",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "또",
+      "우유",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy"
+  },
+  {
+    "id": "s1-sent-0174",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "news",
+    "ko": "오늘 서울에서 주식이 내렸어요.",
+    "en": "Stocks in Seoul fell today.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "서울",
+      "주식",
+      "내리다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "서울",
+      "주식",
+      "내리다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "서울",
+      "주식",
+      "내리다"
+    ],
+    "structureIds": [],
+    "charCount": 13,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "statement",
+    "note": "Original learner sentence. Topic: Seoul shares fell on Dec 22, 2026. Not a quotation."
+  },
+  {
+    "id": "s1-sent-0175",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "news",
+    "ko": "올해 한국은 반도체를 많이 수출했어요.",
+    "en": "This year Korea exported a lot of semiconductors.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "올해",
+      "한국",
+      "반도체",
+      "많이",
+      "수출하다"
+    ],
+    "targetLemmaIds": [
+      "올해",
+      "한국",
+      "반도체",
+      "많이",
+      "수출하다"
+    ],
+    "allLemmaIds": [
+      "올해",
+      "한국",
+      "반도체",
+      "많이",
+      "수출하다"
+    ],
+    "structureIds": [],
+    "charCount": 16,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "statement",
+    "note": "Original learner sentence. Topic: strong chip exports. Not a quotation."
+  },
+  {
+    "id": "s1-sent-0176",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "news",
+    "ko": "대학생들이 학교에 모였어요.",
+    "en": "University students gathered at school.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "대학생",
+      "학교",
+      "모이다"
+    ],
+    "targetLemmaIds": [
+      "대학생",
+      "학교",
+      "모이다"
+    ],
+    "allLemmaIds": [
+      "대학생",
+      "학교",
+      "모이다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "statement",
+    "note": "Original learner sentence. Topic: students gathering at universities. Not a quotation."
+  },
+  {
+    "id": "s1-sent-0177",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 9,
+    "source": "news",
+    "ko": "한국과 미국이 다음 달에 다시 만나요.",
+    "en": "Korea and the United States meet again next month.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "한국",
+      "미국",
+      "다음",
+      "달",
+      "다시",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "한국",
+      "미국",
+      "다음",
+      "달",
+      "다시",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "한국",
+      "미국",
+      "다음",
+      "달",
+      "다시",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 15,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet",
+    "note": "Original learner sentence about further talks. Not a quotation."
+  },
+  {
+    "id": "s1-sent-0178",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "social",
+    "ko": "오늘 커피 마셨어요. 진짜 맛있어요.",
+    "en": "I drank coffee today. It is really delicious.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "오늘",
+      "커피",
+      "마시다",
+      "진짜",
+      "맛있다"
+    ],
+    "targetLemmaIds": [
+      "오늘",
+      "커피",
+      "마시다",
+      "진짜",
+      "맛있다"
+    ],
+    "allLemmaIds": [
+      "오늘",
+      "커피",
+      "마시다",
+      "진짜",
+      "맛있다"
+    ],
+    "structureIds": [],
+    "charCount": 14,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "drink",
+    "note": "Original short post written for practice."
+  },
+  {
+    "id": "s1-sent-0179",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 4,
+    "source": "social",
+    "ko": "주말에 친구 만나요.",
+    "en": "I am meeting a friend on the weekend.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "주말",
+      "친구",
+      "만나다"
+    ],
+    "targetLemmaIds": [
+      "주말",
+      "친구",
+      "만나다"
+    ],
+    "allLemmaIds": [
+      "주말",
+      "친구",
+      "만나다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "people",
+    "structure": "meet",
+    "note": "Original short post written for practice."
+  },
+  {
+    "id": "s1-sent-0180",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 5,
+    "source": "social",
+    "ko": "지금 도서관이에요.",
+    "en": "I am at the library now.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "지금",
+      "도서관"
+    ],
+    "targetLemmaIds": [
+      "지금",
+      "도서관"
+    ],
+    "allLemmaIds": [
+      "지금",
+      "도서관"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "daily",
+    "structure": "exist",
+    "note": "Original short post written for practice."
+  },
+  {
+    "id": "s1-sent-0181",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "social",
+    "ko": "비 와요. 집에 있어요.",
+    "en": "It is raining. I am at home.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "비",
+      "오다",
+      "집",
+      "있다"
+    ],
+    "targetLemmaIds": [
+      "비",
+      "오다",
+      "집",
+      "있다"
+    ],
+    "allLemmaIds": [
+      "비",
+      "오다",
+      "집",
+      "있다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "weather",
+    "structure": "exist",
+    "note": "Original short post written for practice."
+  },
+  {
+    "id": "s1-sent-0182",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "social",
+    "ko": "사과 샀어요. 싸요.",
+    "en": "I bought apples. They are cheap.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "사과",
+      "사다",
+      "싸다"
+    ],
+    "targetLemmaIds": [
+      "사과",
+      "사다",
+      "싸다"
+    ],
+    "allLemmaIds": [
+      "사과",
+      "사다",
+      "싸다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy",
+    "note": "Original short post written for practice."
+  },
+  {
+    "id": "s1-sent-0183",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "story",
+    "ko": "우리는 시장에 갔어요.",
+    "en": "We went to the market.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "우리",
+      "시장",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "우리",
+      "시장",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "우리",
+      "시장",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go",
+    "note": "Original micro-story: a weekend day."
+  },
+  {
+    "id": "s1-sent-0184",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 8,
+    "source": "story",
+    "ko": "사과와 빵을 샀어요.",
+    "en": "We bought apples and bread.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "사과",
+      "빵",
+      "사다"
+    ],
+    "targetLemmaIds": [
+      "사과",
+      "빵",
+      "사다"
+    ],
+    "allLemmaIds": [
+      "사과",
+      "빵",
+      "사다"
+    ],
+    "structureIds": [],
+    "charCount": 8,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "buy",
+    "note": "Original micro-story: a weekend day."
+  },
+  {
+    "id": "s1-sent-0185",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "story",
+    "ko": "저녁에 같이 밥을 먹었어요.",
+    "en": "In the evening we ate a meal together.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저녁",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "targetLemmaIds": [
+      "저녁",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "allLemmaIds": [
+      "저녁",
+      "같이",
+      "밥",
+      "먹다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "food",
+    "structure": "eat",
+    "note": "Original micro-story: a weekend day."
+  },
+  {
+    "id": "s1-sent-0186",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "story",
+    "ko": "저는 학생입니다.",
+    "en": "I am a student.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "저",
+      "학생"
+    ],
+    "targetLemmaIds": [
+      "저",
+      "학생"
+    ],
+    "allLemmaIds": [
+      "저",
+      "학생"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "job",
+    "structure": "copula",
+    "note": "Original micro-story: a school day."
+  },
+  {
+    "id": "s1-sent-0187",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 1,
+    "source": "story",
+    "ko": "매일 학교에 가요.",
+    "en": "I go to school every day.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "매일",
+      "학교",
+      "가다"
+    ],
+    "targetLemmaIds": [
+      "매일",
+      "학교",
+      "가다"
+    ],
+    "allLemmaIds": [
+      "매일",
+      "학교",
+      "가다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "move",
+    "structure": "go",
+    "note": "Original micro-story: a school day."
+  },
+  {
+    "id": "s1-sent-0188",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 7,
+    "source": "story",
+    "ko": "교실에서 책을 읽어요.",
+    "en": "I read a book in the classroom.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "교실",
+      "책",
+      "읽다"
+    ],
+    "targetLemmaIds": [
+      "교실",
+      "책",
+      "읽다"
+    ],
+    "allLemmaIds": [
+      "교실",
+      "책",
+      "읽다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "read",
+    "note": "Original micro-story: a school day."
+  },
+  {
+    "id": "s1-sent-0189",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "history",
+    "ko": "세종은 한글을 만들었어요.",
+    "en": "Sejong made Hangul.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "세종",
+      "한글",
+      "만들다"
+    ],
+    "targetLemmaIds": [
+      "세종",
+      "한글",
+      "만들다"
+    ],
+    "allLemmaIds": [
+      "세종",
+      "한글",
+      "만들다"
+    ],
+    "structureIds": [],
+    "charCount": 11,
+    "isProbeOnly": false,
+    "topic": "history",
+    "structure": "make",
+    "note": "Original simple retelling. Hangul was created under King Sejong in the 15th century."
+  },
+  {
+    "id": "s1-sent-0190",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "history",
+    "ko": "사람들은 한글로 읽어요.",
+    "en": "People read in Hangul.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "사람",
+      "한글",
+      "읽다"
+    ],
+    "targetLemmaIds": [
+      "사람",
+      "한글",
+      "읽다"
+    ],
+    "allLemmaIds": [
+      "사람",
+      "한글",
+      "읽다"
+    ],
+    "structureIds": [],
+    "charCount": 10,
+    "isProbeOnly": false,
+    "topic": "school",
+    "structure": "read",
+    "note": "Original simple retelling."
+  },
+  {
+    "id": "s1-sent-0191",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "history",
+    "ko": "옛날에 흥부와 놀부가 살았어요.",
+    "en": "Long ago, Heungbu and Nolbu lived.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "옛날",
+      "흥부",
+      "놀부",
+      "살다"
+    ],
+    "targetLemmaIds": [
+      "옛날",
+      "흥부",
+      "놀부",
+      "살다"
+    ],
+    "allLemmaIds": [
+      "옛날",
+      "흥부",
+      "놀부",
+      "살다"
+    ],
+    "structureIds": [],
+    "charCount": 13,
+    "isProbeOnly": false,
+    "topic": "history",
+    "structure": "live",
+    "note": "Original simple retelling of the Joseon folktale."
+  },
+  {
+    "id": "s1-sent-0192",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "history",
+    "ko": "놀부는 돈이 많았어요.",
+    "en": "Nolbu had a lot of money.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "놀부",
+      "돈",
+      "많다"
+    ],
+    "targetLemmaIds": [
+      "놀부",
+      "돈",
+      "많다"
+    ],
+    "allLemmaIds": [
+      "놀부",
+      "돈",
+      "많다"
+    ],
+    "structureIds": [],
+    "charCount": 9,
+    "isProbeOnly": false,
+    "topic": "history",
+    "structure": "statement",
+    "note": "Original simple retelling."
+  },
+  {
+    "id": "s1-sent-0193",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "history",
+    "ko": "흥부는 착했어요.",
+    "en": "Heungbu was kind.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "흥부",
+      "착하다"
+    ],
+    "targetLemmaIds": [
+      "흥부",
+      "착하다"
+    ],
+    "allLemmaIds": [
+      "흥부",
+      "착하다"
+    ],
+    "structureIds": [],
+    "charCount": 7,
+    "isProbeOnly": false,
+    "topic": "history",
+    "structure": "describe",
+    "note": "Original simple retelling."
+  },
+  {
+    "id": "s1-sent-0194",
+    "type": "sentence",
+    "stage": "S1",
+    "unit": 10,
+    "source": "history",
+    "ko": "나중에 형제는 같이 살았어요.",
+    "en": "Later the brothers lived together.",
+    "enVariants": [],
+    "koVariants": [],
+    "lemmaIds": [
+      "나중에",
+      "형제",
+      "같이",
+      "살다"
+    ],
+    "targetLemmaIds": [
+      "나중에",
+      "형제",
+      "같이",
+      "살다"
+    ],
+    "allLemmaIds": [
+      "나중에",
+      "형제",
+      "같이",
+      "살다"
+    ],
+    "structureIds": [],
+    "charCount": 12,
+    "isProbeOnly": false,
+    "topic": "history",
+    "structure": "live",
+    "note": "Original simple retelling."
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eduardoxmlg.github.io/schemas/words.schema.json",
+  "title": "Korean Reading Program Word Lemma Entry",
+  "description": "Homonym-safe vocabulary lexicon using <ko_nfc> or <ko_nfc>#<sense> canonical lemma IDs.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/WordEntry"
+  },
+  "$defs": {
+    "WordEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "ko",
+        "rom",
+        "en",
+        "pos",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[\\uAC00-\\uD7A3]+(#[a-z0-9_]+)?$",
+          "description": "Canonical lemma ID: NFC Hangul (<ko_nfc>) or homonym-disambiguated <ko_nfc>#<sense>."
+        },
+        "ko": {
+          "type": "string",
+          "minLength": 1,
+          "description": "NFC-normalized Korean headword."
+        },
+        "rom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enVariants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "pos": {
+          "type": "string",
+          "enum": [
+            "phrase",
+            "pron",
+            "noun",
+            "verb",
+            "adj",
+            "food",
+            "place",
+            "person",
+            "time",
+            "adv",
+            "conn",
+            "num",
+            "proper"
+          ]
+        },
+        "unit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        },
+        "pol": {
+          "type": "string"
+        },
+        "past": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "count": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
