@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-stage-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run unit & schema tests
+        run: npm test
+
+      - name: Smoke-test static serving
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/qa-server.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          sleep 1
+          for path in index.html src/styles.css src/app.js src/engine.js src/grading.js src/input.js src/state.js src/storage.js data/words.json data/content.json data/stories.json data/s0-decoding.json data/s1-words-batch1.json data/s1-sentences-heungbu-bridge.json data/s1-heungbu-ep1-3.json; do
+            status=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:4173/$path")
+            echo "$path -> HTTP $status"
+            test "$status" -eq 200
+          done
+
+      - name: Stage pre-deploy QA bundle
+        run: |
+          mkdir -p _qa_bundle
+          cp -r index.html src data schemas _qa_bundle/
+
+      - name: Upload pre-deploy QA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: korean-reading-app-qa-preview
+          path: _qa_bundle
+          retention-days: 14
