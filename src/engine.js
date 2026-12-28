@@ -868,17 +868,17 @@ export function research(query, ctx) {
   }
 
   if (/200|end state|finish|eight hundred|800|full run|simulation/.test(lower)) {
-    if (!report) return "Open the Journey tab and run the simulation. It walks 200 hours on this library and shows the sentences at each milestone.";
+    if (!report) return "Open the Journey tab and run the preview. It walks a modeled learner through this library and shows the sentences at each milestone.";
     const end = report.snapshots[report.snapshots.length - 1];
-    lines.push("Simulated finish: " + report.prompts + " sentences over 200 hours. Modeled accuracy " + report.accuracy + "%.");
-    lines.push("Roadmap pace at hour 200: " + end.due + " / " + WORD_TARGET + " words due.");
+    lines.push("Simulated finish: " + report.prompts + " sentences. Modeled accuracy " + report.accuracy + "%.");
+    lines.push("Roadmap pace at the end of the preview: " + end.due + " / " + WORD_TARGET + " words due.");
     return lines.join("\n");
   }
 
   if (/milestone|how far|what unit|category|progress/.test(lower)) {
     const m = milestoneForHour(hours);
-    lines.push("Logged hours: " + hours + " / " + HOUR_TARGET + ".");
-    lines.push("Current category: " + m.id + ". " + m.category + " (" + m.hours[0] + "–" + m.hours[1] + " h, word pace " + m.words + " / 800).");
+    lines.push("Active time logged: " + hours + " hours. Hours are a record of time spent, not a gate.");
+    lines.push("Current category: " + m.id + ". " + m.category + " (word pace " + m.words + " / 800).");
     return lines.join("\n");
   }
 
@@ -903,7 +903,7 @@ export function research(query, ctx) {
     return lines.join("\n");
   }
 
-  return "I can look up words in this library, explain the sentence on screen, describe milestones, or show the 200-hour simulation.";
+  return "I can look up words in this library, explain the sentence on screen, describe milestones, or show the finish preview.";
 }
 
 function mulberry32(seed) {

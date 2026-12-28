@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TOPIK 1 Korean Reading Program</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23243044'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='32' fill='%239ec1ff' font-family='sans-serif'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
@@ -29,76 +32,92 @@
   </div>
 </div>
 
-<div class="tabs" id="tabs">
-  <button class="tab active" type="button" data-tab="practice">Sentence</button>
-  <button class="tab" type="button" data-tab="stories">Stories</button>
-  <button class="tab" type="button" data-tab="roadmap">Roadmap</button>
-  <button class="tab" type="button" data-tab="milestones">Milestones</button>
-  <button class="tab" type="button" data-tab="sources">Sources</button>
-  <button class="tab" type="button" data-tab="ask">Ask</button>
-  <button class="tab" type="button" data-tab="journey">Journey</button>
-  <button class="tab" type="button" data-tab="sheet">Words</button>
-</div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Main">
+  <button class="tab active" type="button" role="tab" id="tab-practice" data-tab="practice" aria-selected="true" aria-controls="practice" aria-current="page"><span class="tab-ico" lang="ko" aria-hidden="true">읽</span><span class="tab-label tab-label-mobile">Read</span><span class="tab-label tab-label-desktop">Sentence</span></button>
+  <button class="tab" type="button" role="tab" id="tab-stories" data-tab="stories" aria-selected="false" aria-controls="stories"><span class="tab-ico" lang="ko" aria-hidden="true">책</span><span class="tab-label">Stories</span></button>
+  <button class="tab" type="button" role="tab" id="tab-sheet" data-tab="sheet" aria-selected="false" aria-controls="sheet"><span class="tab-ico" lang="ko" aria-hidden="true">말</span><span class="tab-label">Words</span></button>
+  <button class="tab" type="button" role="tab" id="tab-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="roadmap"><span class="tab-ico" lang="ko" aria-hidden="true">길</span><span class="tab-label tab-label-mobile">Progress</span><span class="tab-label tab-label-desktop">Roadmap</span></button>
+  <span class="tab-sep" aria-hidden="true"></span>
+  <button class="tab tab-secondary" type="button" role="tab" id="tab-milestones" data-tab="milestones" aria-selected="false" aria-controls="milestones">Milestones</button>
+  <button class="tab tab-secondary" type="button" role="tab" id="tab-journey" data-tab="journey" aria-selected="false" aria-controls="journey">Journey</button>
+  <button class="tab tab-secondary" type="button" role="tab" id="tab-sources" data-tab="sources" aria-selected="false" aria-controls="sources">Sources</button>
+  <button class="tab tab-secondary" type="button" role="tab" id="tab-ask" data-tab="ask" aria-selected="false" aria-controls="ask">Ask</button>
+</nav>
 
-<div id="roadmap" class="tab-content" style="display:none">
+<div id="roadmap" class="tab-content" role="tabpanel" aria-labelledby="tab-roadmap" style="display:none">
   <div class="grid">
-    <div class="stat"><div class="stat-value" id="hours">0h 0m / 200h</div><div class="stat-label">Time actually spent answering</div></div>
+    <div class="stat"><div class="stat-value" id="hours">0h 0m</div><div class="stat-label">Active time spent answering</div></div>
     <div class="stat"><div class="stat-value" id="words">0 / 800</div><div class="stat-label">Words seen in this library</div></div>
     <div class="stat"><div class="stat-value" id="mastered">0</div><div class="stat-label">On a longer review gap</div></div>
     <div class="stat"><div class="stat-value" id="unit-label">Basics</div><div class="stat-label">Current category</div></div>
   </div>
+  <div class="hub-links" id="progress-hub" aria-label="Progress sections">
+    <button type="button" class="hub-link" data-tab="roadmap">Roadmap</button>
+    <button type="button" class="hub-link" data-tab="milestones">Milestones</button>
+    <button type="button" class="hub-link" data-tab="journey">Journey</button>
+    <button type="button" class="hub-link" data-tab="sources">Sources</button>
+    <button type="button" class="hub-link" data-tab="ask">Ask</button>
+  </div>
   <div class="card">
     <h2>How to study &amp; backup</h2>
-    <p class="muted">Open Sentence and read the Korean prompt. Word meanings stay hidden by default so mastery tracking stays clean. Progress is saved automatically in your browser (localStorage + IndexedDB), and you can export or import a JSON backup anytime.</p>
+    <p class="muted">Open Read and translate the Korean prompt. Word meanings stay hidden by default so mastery tracking stays clean. Progress moves with mastery, not with hours studied. Active time is shown only as a record of time spent answering. Progress is saved automatically in your browser (localStorage + IndexedDB), and you can export or import a JSON backup anytime.</p>
     <div class="row">
       <button class="secondary" type="button" id="export-btn">Export JSON</button>
       <button class="secondary" type="button" id="import-btn">Import JSON</button>
-      <button class="secondary" type="button" id="reset-btn">Reset progress</button>
+      <button class="secondary destructive" type="button" id="reset-btn">Reset progress</button>
     </div>
     <input type="file" id="import-file" accept="application/json,.json" style="display:none">
-    <div id="import-status" class="muted import-status" role="status"></div>
+    <div id="import-status" class="muted import-status" role="status" aria-live="polite"></div>
   </div>
 </div>
 
-<div id="practice" class="tab-content">
+<div id="practice" class="tab-content" role="tabpanel" aria-labelledby="tab-practice">
   <div class="card">
     <p class="muted">Read the prompt and type the translation. Word meanings stay optional (off by default).</p>
+    <div id="recap-banner" class="recap-banner hide" role="status" aria-live="polite">
+      <span class="recap-badge" id="recap-badge">Review Missed</span>
+      <span class="recap-copy">A quick second look at sentences from this batch.</span>
+      <button type="button" class="recap-defer" id="recap-defer" aria-label="Hide review notice">✕</button>
+    </div>
     <div class="toggles">
-      <div class="toggle">
-        <input type="checkbox" id="hintsToggle">
-        <label for="hintsToggle">Show word meanings (peek)</label>
-      </div>
-      <div class="toggle">
-        <input type="checkbox" id="enToKoToggle">
-        <label for="enToKoToggle">Optional EN → KO typing</label>
-      </div>
+      <label class="switch" for="hintsToggle">
+        <input type="checkbox" id="hintsToggle" role="switch">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-text">Word meanings <span class="switch-state" data-off="Off" data-on="Peek on · practice only"></span></span>
+      </label>
+      <label class="switch" for="enToKoToggle">
+        <input type="checkbox" id="enToKoToggle" role="switch">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-text">Optional EN → KO typing</span>
+      </label>
     </div>
     <div class="queue-bar">
       <div class="muted" id="score">Score: 0 / 0</div>
-      <div class="muted" id="queue-progress">Batch: 1 / 20</div>
+      <span class="pill pill-practice hide" id="practice-only-pill">Practice only · not counted for mastery</span>
+      <div class="muted" id="queue-progress" aria-live="polite">Batch: 1 / 20</div>
     </div>
     <div id="question-area"></div>
   </div>
 </div>
 
-<div id="stories" class="tab-content" style="display:none">
+<div id="stories" class="tab-content" role="tabpanel" aria-labelledby="tab-stories" style="display:none">
   <div class="card">
-    <h2>Graded Stories</h2>
-    <p class="muted">Read the Korean episode first without hints, then click Done Reading to answer 5 comprehension questions.</p>
-    <div id="story-list"></div>
+    <h2 class="stories-intro">Graded Stories</h2>
+    <p class="muted stories-intro">Read the Korean episode first without hints, then click Done Reading to answer 5 comprehension questions.</p>
+    <div id="story-list" class="episode-strip" role="list"></div>
     <div id="story-reader"></div>
   </div>
 </div>
 
-<div id="milestones" class="tab-content" style="display:none">
+<div id="milestones" class="tab-content" role="tabpanel" aria-labelledby="tab-milestones" style="display:none">
   <div class="card">
     <h2>Milestone categories</h2>
-    <p class="muted">Ten categories, 20 hours apart. Practice stays in the categories your logged time has reached. The samples below are previews and do not change your progress.</p>
+    <p class="muted">Ten categories grouped by mastery, not by hours. Practice follows what you have mastered. The samples below are previews and do not change your progress.</p>
     <div id="milestone-list"></div>
   </div>
 </div>
 
-<div id="sources" class="tab-content" style="display:none">
+<div id="sources" class="tab-content" role="tabpanel" aria-labelledby="tab-sources" style="display:none">
   <div class="card">
     <h2>Where sentences come from</h2>
     <p class="muted">Reference only. These labels are not a practice mode. Every line was written for study.</p>
@@ -106,7 +125,7 @@
   </div>
 </div>
 
-<div id="ask" class="tab-content" style="display:none">
+<div id="ask" class="tab-content" role="tabpanel" aria-labelledby="tab-ask" style="display:none">
   <div class="card">
     <h2>Study tutor</h2>
     <p class="muted">Looks through this library only: the sentence on screen, the word list, and the milestones. It does not browse the web.</p>
@@ -119,16 +138,16 @@
   </div>
 </div>
 
-<div id="journey" class="tab-content" style="display:none">
+<div id="journey" class="tab-content" role="tabpanel" aria-labelledby="tab-journey" style="display:none">
   <div class="card">
     <h2>Start-to-finish preview</h2>
-    <p class="muted">This runs a modeled 200-hour learner on the same sentences. It does not change your saved progress.</p>
-    <button class="primary" type="button" id="journey-btn">Run the 200-hour preview</button>
+    <p class="muted">This runs a modeled learner on the same sentences. It does not change your saved progress.</p>
+    <button class="primary" type="button" id="journey-btn">Run the preview</button>
     <div id="journey-out"></div>
   </div>
 </div>
 
-<div id="sheet" class="tab-content" style="display:none">
+<div id="sheet" class="tab-content" role="tabpanel" aria-labelledby="tab-sheet" style="display:none">
   <div class="card">
     <h2>Practiced words</h2>
     <p class="muted">Only words that have already appeared in a sentence you answered.</p>
