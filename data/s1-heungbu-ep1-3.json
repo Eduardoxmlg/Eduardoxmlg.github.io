@@ -563,26 +563,26 @@
           "id": "s1-story-heungbu-01-q1",
           "kind": "mcq",
           "questionType": "literal",
-          "promptEn": "Which fact about the characters is true in this episode?",
+          "promptEn": "Which statement is true according to the story?",
           "choices": [
             {
               "id": "a",
-              "en": "Heungbu was the older brother."
+              "en": "Nolbu was a childhood friend."
             },
             {
               "id": "b",
-              "en": "Nolbu was the older brother."
+              "en": "Heungbu was a childhood friend."
             },
             {
               "id": "c",
-              "en": "They were friends from school, not brothers."
+              "en": "Nolbu was the older brother."
             },
             {
               "id": "d",
-              "en": "The two brothers were the same age."
+              "en": "Heungbu was the older brother."
             }
           ],
-          "answerId": "b",
+          "answerId": "c",
           "targetLemmaId": "형",
           "structureId": "s1_part_eunneun_topic",
           "explanationEn": "놀부는 형이고 says Nolbu was the older brother.",
@@ -594,29 +594,29 @@
           "id": "s1-story-heungbu-01-q2",
           "kind": "mcq",
           "questionType": "literal",
-          "promptEn": "Which detail is stated in this episode?",
+          "promptEn": "Which statement is true according to the story?",
           "choices": [
             {
               "id": "a",
-              "en": "Nolbu was poor."
-            },
-            {
-              "id": "b",
               "en": "Heungbu was poor."
             },
             {
+              "id": "b",
+              "en": "Nolbu was poor."
+            },
+            {
               "id": "c",
-              "en": "The two brothers were both rich."
+              "en": "Heungbu was ill."
             },
             {
               "id": "d",
-              "en": "Heungbu was a rich merchant."
+              "en": "Nolbu was ill."
             }
           ],
-          "answerId": "b",
+          "answerId": "a",
           "targetLemmaId": "가난하다",
           "structureId": "s1_pred_past_asseo_eosseo",
-          "explanationEn": "흥부는 동생이고, 가난했어요 says Heungbu was poor.",
+          "explanationEn": "하지만 흥부는 동생이고, 가난했어요 says Heungbu was poor.",
           "evidenceSentenceIndices": [
             4
           ]
@@ -625,26 +625,26 @@
           "id": "s1-story-heungbu-01-q3",
           "kind": "mcq",
           "questionType": "inference_relational",
-          "promptEn": "Which contrast does this episode make?",
+          "promptEn": "Which contrast does the story make?",
           "choices": [
             {
               "id": "a",
-              "en": "Heungbu’s house was small, but Heungbu was kind."
+              "en": "Heungbu’s house was big, but Heungbu was greedy."
             },
             {
               "id": "b",
-              "en": "Heungbu’s house was small, but Heungbu was greedy."
+              "en": "Heungbu’s house was big, but Heungbu was kind."
             },
             {
               "id": "c",
-              "en": "Nolbu’s house was big, but Nolbu was kind."
+              "en": "Heungbu’s house was small, but Heungbu was greedy."
             },
             {
               "id": "d",
-              "en": "Nolbu’s house was small, but Nolbu was kind."
+              "en": "Heungbu’s house was small, but Heungbu was kind."
             }
           ],
-          "answerId": "a",
+          "answerId": "d",
           "targetLemmaId": "착하다",
           "structureId": "s1_conn_jiman_but",
           "explanationEn": "흥부의 집은 작았지만, 흥부는 진짜 착했어요 contrasts the small house with Heungbu’s kindness.",
@@ -656,26 +656,26 @@
           "id": "s1-story-heungbu-01-q4",
           "kind": "mcq",
           "questionType": "inference_relational",
-          "promptEn": "Which paired detail is connected in this episode?",
+          "promptEn": "Which paired detail is connected in the story?",
           "choices": [
             {
               "id": "a",
-              "en": "Nolbu had a lot of money, and he was kind."
-            },
-            {
-              "id": "b",
               "en": "Heungbu had a lot of money, and he was greedy."
             },
             {
-              "id": "c",
+              "id": "b",
               "en": "Nolbu had a lot of money, and he was greedy."
             },
             {
+              "id": "c",
+              "en": "Heungbu had a lot of money, and he was kind."
+            },
+            {
               "id": "d",
-              "en": "Heungbu was poor, and he was greedy."
+              "en": "Nolbu had a lot of money, and he was kind."
             }
           ],
-          "answerId": "c",
+          "answerId": "b",
           "targetLemmaId": "욕심",
           "structureId": "s1_conn_geurigo_and",
           "explanationEn": "그리고 adds that Nolbu, who had a lot of money, was a greedy person.",
@@ -688,26 +688,26 @@
           "id": "s1-story-heungbu-01-q5",
           "kind": "mcq",
           "questionType": "main_idea_sequence",
-          "promptEn": "Which sequence best matches what happens in this episode?",
+          "promptEn": "Which sequence of events matches the story?",
           "choices": [
             {
               "id": "a",
-              "en": "The other brother’s life is described first, then the brothers are introduced, then the family meal is described."
+              "en": "First, the brothers are introduced. Next, the older brother’s circumstances are described. Last, the younger brother’s circumstances are described."
             },
             {
               "id": "b",
-              "en": "The brothers are introduced, then one brother’s circumstances are described, then the other brother’s circumstances are described."
+              "en": "First, the brothers are introduced. Next, the younger brother’s circumstances are described. Last, the older brother’s circumstances are described."
             },
             {
               "id": "c",
-              "en": "The brothers argue over money, then one leaves the house, then the family moves away."
+              "en": "First, the older brother’s circumstances are described. Next, the brothers are introduced. Last, the younger brother’s circumstances are described."
             },
             {
               "id": "d",
-              "en": "The brothers share a large house, then they lose their money, then they live apart."
+              "en": "First, the younger brother’s circumstances are described. Next, the brothers are introduced. Last, the older brother’s circumstances are described."
             }
           ],
-          "answerId": "b",
+          "answerId": "a",
           "targetLemmaId": "형제",
           "structureId": "s1_conn_hajiman_but",
           "explanationEn": "The episode first introduces the brothers, then describes Nolbu, then describes Heungbu and his family.",
@@ -1178,7 +1178,7 @@
           "id": "s1-story-heungbu-02-q1",
           "kind": "mcq",
           "questionType": "literal",
-          "promptEn": "Which detail about the setting or time is stated in this episode?",
+          "promptEn": "Which statement is true according to the story?",
           "choices": [
             {
               "id": "a",
@@ -1190,14 +1190,14 @@
             },
             {
               "id": "c",
-              "en": "Spring came."
+              "en": "Autumn came."
             },
             {
               "id": "d",
-              "en": "Autumn came."
+              "en": "Spring came."
             }
           ],
-          "answerId": "c",
+          "answerId": "d",
           "targetLemmaId": "봄",
           "structureId": "s1_part_iga_subject",
           "explanationEn": "봄이 왔어요 means spring came.",
@@ -1209,26 +1209,26 @@
           "id": "s1-story-heungbu-02-q2",
           "kind": "mcq",
           "questionType": "literal",
-          "promptEn": "Which detail is stated in this episode?",
+          "promptEn": "Which statement is true according to the story?",
           "choices": [
             {
               "id": "a",
-              "en": "The swallow’s wing hurt."
+              "en": "The swallow’s eye hurt."
             },
             {
               "id": "b",
-              "en": "The swallow’s leg hurt."
-            },
-            {
-              "id": "c",
               "en": "Heungbu’s leg hurt."
             },
             {
+              "id": "c",
+              "en": "The swallow’s leg hurt."
+            },
+            {
               "id": "d",
-              "en": "Nolbu’s leg hurt."
+              "en": "Heungbu’s eye hurt."
             }
           ],
-          "answerId": "b",
+          "answerId": "c",
           "targetLemmaId": "다리#leg",
           "structureId": "s1_part_iga_subject",
           "explanationEn": "제비는 다리가 아팠어요 says the swallow’s leg hurt.",
@@ -1240,7 +1240,7 @@
           "id": "s1-story-heungbu-02-q3",
           "kind": "mcq",
           "questionType": "inference_relational",
-          "promptEn": "Which cause-and-effect link is shown in this episode?",
+          "promptEn": "Which cause-and-effect link appears in the story?",
           "choices": [
             {
               "id": "a",
@@ -1248,18 +1248,18 @@
             },
             {
               "id": "b",
-              "en": "Because the swallow brought money, Heungbu helped it."
+              "en": "Because the swallow was hurt, Heungbu helped it."
             },
             {
               "id": "c",
-              "en": "Because the weather was cold, Heungbu chased it away."
+              "en": "Because the swallow was hurt, Nolbu chased it away."
             },
             {
               "id": "d",
-              "en": "Because the swallow was hurt, Heungbu helped it."
+              "en": "Because the swallow was hurt, Heungbu chased it away."
             }
           ],
-          "answerId": "d",
+          "answerId": "b",
           "targetLemmaId": "그래서",
           "structureId": "s1_conn_geuraeseo_so",
           "explanationEn": "그래서 links the hurt swallow to kind Heungbu helping it.",
@@ -1272,60 +1272,60 @@
           "id": "s1-story-heungbu-02-q4",
           "kind": "mcq",
           "questionType": "inference_relational",
-          "promptEn": "Which fact about the characters is true in this episode?",
+          "promptEn": "Which statement is true according to the story?",
           "choices": [
             {
               "id": "a",
-              "en": "Nolbu helped the swallow."
+              "en": "Heungbu’s family saw the swallow."
             },
             {
               "id": "b",
-              "en": "Heungbu helped the swallow."
+              "en": "Nolbu’s family saw the swallow."
             },
             {
               "id": "c",
-              "en": "The swallow helped Nolbu."
+              "en": "Heungbu’s family chased the swallow."
             },
             {
               "id": "d",
-              "en": "Nobody helped the swallow."
+              "en": "Nolbu’s family chased the swallow."
             }
           ],
-          "answerId": "b",
-          "targetLemmaId": "도와주다",
-          "structureId": "s1_part_eunneun_topic",
-          "explanationEn": "착한 흥부는 아픈 제비를 도와주었어요 says Heungbu helped the swallow.",
+          "answerId": "a",
+          "targetLemmaId": "보다",
+          "structureId": "s1_part_do_also",
+          "explanationEn": "흥부의 가족도 아픈 제비를 봤어요 says Heungbu’s family also saw the swallow.",
           "evidenceSentenceIndices": [
-            4
+            5
           ]
         },
         {
           "id": "s1-story-heungbu-02-q5",
           "kind": "mcq",
           "questionType": "main_idea_sequence",
-          "promptEn": "Which sequence best matches what happens in this episode?",
+          "promptEn": "Which sequence of events matches the story?",
           "choices": [
             {
               "id": "a",
-              "en": "The swallow came back first, then it arrived hurt, then it was helped."
+              "en": "The swallow arrived, then it was chased away, then it later stayed away."
             },
             {
               "id": "b",
-              "en": "The swallow was chased away, then it left, then it never came back."
+              "en": "The swallow arrived, then it was helped, then it later stayed away."
             },
             {
               "id": "c",
-              "en": "The swallow arrived, then it was helped, then it later came back."
+              "en": "The swallow arrived, then it was chased away, then it later came back."
             },
             {
               "id": "d",
-              "en": "The swallow arrived healthy, ate with Nolbu, and stayed through the season."
+              "en": "The swallow arrived, then it was helped, then it later came back."
             }
           ],
-          "answerId": "c",
+          "answerId": "d",
           "targetLemmaId": "다시",
           "structureId": "s1_conn_geurigo_and",
-          "explanationEn": "The swallow arrives, Heungbu helps it, it recovers, and later it comes back with a seed.",
+          "explanationEn": "The swallow arrives, Heungbu helps it, it recovers, and later it comes back.",
           "evidenceSentenceIndices": [
             2,
             4,
@@ -1927,7 +1927,7 @@
           "id": "s1-story-heungbu-03-q1",
           "kind": "mcq",
           "questionType": "literal",
-          "promptEn": "Which detail is stated in this episode?",
+          "promptEn": "Which statement is true according to the story?",
           "choices": [
             {
               "id": "a",
@@ -1943,7 +1943,7 @@
             },
             {
               "id": "d",
-              "en": "Nobody planted the seed."
+              "en": "A village person planted the seed."
             }
           ],
           "answerId": "b",
@@ -1958,26 +1958,26 @@
           "id": "s1-story-heungbu-03-q2",
           "kind": "mcq",
           "questionType": "literal",
-          "promptEn": "Which fact about the characters is true in this episode?",
+          "promptEn": "Which statement is true according to the story?",
           "choices": [
             {
               "id": "a",
-              "en": "Nolbu opened a big gourd."
+              "en": "Heungbu opened a big gourd."
             },
             {
               "id": "b",
-              "en": "Heungbu opened a small house."
+              "en": "Heungbu opened a small door."
             },
             {
               "id": "c",
-              "en": "The swallow opened a big gourd."
+              "en": "Nolbu opened a big gourd."
             },
             {
               "id": "d",
-              "en": "Heungbu opened a big gourd."
+              "en": "Nolbu opened a small door."
             }
           ],
-          "answerId": "d",
+          "answerId": "a",
           "targetLemmaId": "열다",
           "structureId": "s1_part_eulreul_object",
           "explanationEn": "흥부는 큰 박을 열었어요 says Heungbu opened a big gourd.",
@@ -1989,26 +1989,26 @@
           "id": "s1-story-heungbu-03-q3",
           "kind": "mcq",
           "questionType": "inference_relational",
-          "promptEn": "Which paired detail is connected in this episode?",
+          "promptEn": "Which paired detail is connected in the story?",
           "choices": [
             {
               "id": "a",
-              "en": "The opened gourd was empty, and nothing was inside."
+              "en": "The opened gourd had clothes and shoes inside."
             },
             {
               "id": "b",
-              "en": "The opened gourd had money and food inside."
-            },
-            {
-              "id": "c",
               "en": "The opened house had money and food inside."
             },
             {
+              "id": "c",
+              "en": "The opened gourd had money and food inside."
+            },
+            {
               "id": "d",
-              "en": "The opened gourd had only clothes inside."
+              "en": "The opened house had clothes and shoes inside."
             }
           ],
-          "answerId": "b",
+          "answerId": "c",
           "targetLemmaId": "돈",
           "structureId": "s1_part_e_time_place",
           "explanationEn": "큰 박에 돈과 밥과 맛있는 음식이 많았어요 says the opened gourd held money and food.",
@@ -2020,26 +2020,26 @@
           "id": "s1-story-heungbu-03-q4",
           "kind": "mcq",
           "questionType": "inference_relational",
-          "promptEn": "Which cause-and-effect link is shown in this episode?",
+          "promptEn": "Which cause-and-effect link appears in the story?",
           "choices": [
             {
               "id": "a",
-              "en": "Because village people came, Heungbu ate with them."
+              "en": "Because the swallow came, Heungbu ate with it."
             },
             {
               "id": "b",
-              "en": "Because village people came, Nolbu ate with them."
+              "en": "Because the village people came, Heungbu sent them away."
             },
             {
               "id": "c",
-              "en": "Because village people came, Heungbu sent them away."
+              "en": "Because the swallow came, Heungbu sent it away."
             },
             {
               "id": "d",
-              "en": "Because the swallow came, Heungbu closed the door."
+              "en": "Because the village people came, Heungbu ate with them."
             }
           ],
-          "answerId": "a",
+          "answerId": "d",
           "targetLemmaId": "마을",
           "structureId": "s1_conn_geurigo_and",
           "explanationEn": "그리고 마을 사람도 흥부의 집에 왔어요 is followed by 흥부는 마을 사람과 같이 음식을 먹고, so the visit is followed by eating together.",
@@ -2052,26 +2052,26 @@
           "id": "s1-story-heungbu-03-q5",
           "kind": "mcq",
           "questionType": "main_idea_sequence",
-          "promptEn": "Which sequence best matches what happens in this episode?",
+          "promptEn": "Which sequence of events matches the story?",
           "choices": [
             {
               "id": "a",
-              "en": "The food was shared first, then a seed was planted, then gourds grew."
+              "en": "A seed was planted, then flowers grew, then what was inside was shared."
             },
             {
               "id": "b",
-              "en": "Nolbu planted a seed, then he kept everything, then the family left."
-            },
-            {
-              "id": "c",
               "en": "A seed was planted, then gourds grew, then what was inside was shared."
             },
             {
+              "id": "c",
+              "en": "A seed was planted, then flowers grew, then what was inside was kept."
+            },
+            {
               "id": "d",
-              "en": "Gourds grew first, then the house was sold, then the village people left."
+              "en": "A seed was planted, then gourds grew, then what was inside was kept."
             }
           ],
-          "answerId": "c",
+          "answerId": "b",
           "targetLemmaId": "자라다",
           "structureId": "s1_conn_go_and",
           "explanationEn": "Heungbu plants the seed, gourds grow, he opens one, and the food is shared with family and village people.",
