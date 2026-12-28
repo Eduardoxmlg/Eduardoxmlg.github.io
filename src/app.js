@@ -38,6 +38,13 @@ import {
 } from "./input.js";
 import { StorageAdapter, createEmptyState, recordStoryAttempt } from "./storage.js";
 import { createPracticeController, createStoryReadingTimer } from "./state.js";
+import {
+  formatCharsPerMin,
+  formatQueueProgress,
+  formatActiveTime,
+  recapPromptPrefix,
+  showRecapChrome
+} from "./presentation.js";
 
 const storage = new StorageAdapter();
 let wordDefs = [];
@@ -60,11 +67,40 @@ const practice = createPracticeController({
 });
 
 function formatHours(h) {
-  const totalSec = Math.max(0, Math.round(Number(h) * 3600));
-  const hr = Math.floor(totalSec / 3600);
-  const min = Math.floor((totalSec % 3600) / 60);
-  if (hr === 0 && min === 0 && totalSec > 0) return "0h <1m / 200h";
-  return hr + "h " + min + "m / 200h";
+  return formatActiveTime(h);
+}
+
+let recapNoticeHidden = false;
+let recapNoticeKey = "";
+let phoneKeyboardPreferred = false;
+
+function syncPracticeOnlyPill() {
+  const pill = document.getElementById("practice-only-pill");
+  const toggle = document.getElementById("hintsToggle");
+  if (!pill || !toggle) return;
+  pill.classList.toggle("hide", !toggle.checked);
+}
+
+function updateRecapBanner() {
+  const banner = document.getElementById("recap-banner");
+  const sess = appState.activeSession;
+  const inRecap = Boolean(sess && showRecapChrome(sess.phase));
+  const key = inRecap ? String(sess.sessionId || sess.id || "") + ":" + (sess.recapQueue || []).join(",") : "";
+  if (!inRecap) {
+    recapNoticeHidden = false;
+    recapNoticeKey = "";
+  } else if (key !== recapNoticeKey) {
+    recapNoticeKey = key;
+    recapNoticeHidden = false;
+  }
+  if (!banner) return;
+  banner.classList.toggle("hide", !inRecap || recapNoticeHidden);
+  const badge = document.getElementById("recap-badge");
+  if (badge && inRecap) {
+    const total = sess.recapQueue.length;
+    const cur = Math.min((sess.recapCursor || 0) + 1, total || 1);
+    badge.textContent = "Review Missed · " + cur + " / " + total;
+  }
 }
 
 function sourceName(id) {
@@ -118,12 +154,10 @@ function updateBanners() {
 function updateQueueProgress() {
   const el = document.getElementById("queue-progress");
   const sess = appState.activeSession;
+  updateRecapBanner();
+  syncPracticeOnlyPill();
   if (!el || !sess) return;
-  if (sess.phase === "recap") {
-    el.textContent = "Review Missed: " + Math.min(sess.recapCursor + 1, sess.recapQueue.length) + " / " + sess.recapQueue.length + " (SRS-isolated)";
-  } else {
-    el.textContent = "Batch: " + Math.min(sess.cursor + 1, sess.mainQueue.length) + " / " + sess.mainQueue.length;
-  }
+  el.textContent = formatQueueProgress(sess);
 }
 
 function updateStats() {
@@ -281,13 +315,14 @@ function renderActiveQuestion() {
 
   const prompt = document.createElement("p");
   if (isDecoding) {
+    prompt.className = "decode-prompt";
     prompt.textContent = card.item.questions[0].promptEn || "How is this pronounced naturally?";
   } else {
-    prompt.textContent = (card.isRecap ? "[Review Missed] " : "") + (toKorean ? "Translate into Korean." : "Translate into English.");
+    prompt.textContent = recapPromptPrefix(appState.activeSession?.phase) + (toKorean ? "Translate into Korean." : "Translate into English.");
   }
 
   const line = document.createElement("div");
-  line.className = "korean";
+  line.className = isDecoding ? "korean decode-target" : "korean";
   if (!toKorean) line.lang = "ko";
   line.textContent = toKorean ? card.item.en : card.item.ko;
 
@@ -303,15 +338,27 @@ function renderActiveQuestion() {
   if (isDecoding) {
     const q = card.item.questions[0];
     const choicesBox = document.createElement("div");
+    choicesBox.className = "decode-choices" + ((q.choices || []).length > 4 ? " many" : "");
+    choicesBox.setAttribute("role", "group");
+    choicesBox.setAttribute("aria-label", "Pronunciation choices");
     const fb = document.createElement("div");
     fb.id = "feedback";
+    fb.setAttribute("aria-live", "polite");
     for (const ch of q.choices || []) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "secondary";
+      btn.className = "decode-choice";
+      btn.dataset.choiceId = ch.id;
       btn.lang = ch.ko ? "ko" : "en";
       btn.textContent = ch.ko || ch.en || ch.id;
       btn.disabled = card.answered;
+      if (card.answered) {
+        const selected = String(card.selectedChoiceId) === String(ch.id);
+        const correct = String(q.answerId) === String(ch.id);
+        if (selected) btn.classList.add("is-selected");
+        if (correct) btn.classList.add("is-correct");
+        if (selected && !correct) btn.classList.add("is-wrong");
+      }
       btn.onclick = () => submitDecodingChoice(ch.id, q);
       choicesBox.appendChild(btn);
     }
@@ -319,6 +366,11 @@ function renderActiveQuestion() {
     if (card.answered && card.result) renderFeedback(fb, card);
     return;
   }
+
+  const answerLabel = document.createElement("label");
+  answerLabel.htmlFor = "answer";
+  answerLabel.className = "sr-only";
+  answerLabel.textContent = toKorean ? "Your Korean translation" : "Your translation";
 
   const input = document.createElement("input");
   input.id = "answer";
@@ -348,9 +400,33 @@ function renderActiveQuestion() {
 
   const fb = document.createElement("div");
   fb.id = "feedback";
+  fb.setAttribute("aria-live", "polite");
 
-  box.appendChild(input);
-  if (toKorean) box.appendChild(buildHangulPad(input));
+  box.append(answerLabel, input);
+  if (toKorean) {
+    const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    const pad = buildHangulPad(input);
+    if (coarse && !phoneKeyboardPreferred) {
+      input.setAttribute("inputmode", "none");
+      box.appendChild(pad);
+      const phoneBtn = document.createElement("button");
+      phoneBtn.type = "button";
+      phoneBtn.className = "phone-keyboard-toggle";
+      phoneBtn.textContent = "Use phone keyboard";
+      phoneBtn.onclick = () => {
+        phoneKeyboardPreferred = true;
+        input.removeAttribute("inputmode");
+        pad.classList.add("hide");
+        phoneBtn.classList.add("hide");
+        input.focus();
+      };
+      box.appendChild(phoneBtn);
+    } else {
+      if (phoneKeyboardPreferred) input.removeAttribute("inputmode");
+      box.appendChild(pad);
+      if (phoneKeyboardPreferred) pad.classList.add("hide");
+    }
+  }
   box.append(button, fb);
 
   if (card.answered && card.result) {
@@ -420,6 +496,7 @@ function finalizeCardAttempt(card, grade) {
 function submitDecodingChoice(choiceId, q) {
   const card = practice.activeCard;
   if (!card || card.answered) return;
+  card.selectedChoiceId = choiceId;
   const ok = String(choiceId) === String(q.answerId);
   const grade = { ok, matchedVariant: q.answerId, reason: ok ? "mcq_match" : "mcq_mismatch", hintsUsed: card.hintsUsed };
   finalizeCardAttempt(card, grade);
@@ -440,6 +517,35 @@ function renderFeedback(fb, card) {
     ? ("[" + (card.item.phoneticOverride || card.item.ko) + "] — " + card.item.en)
     : (toKorean ? card.item.ko : card.item.en);
   fb.append(prefix, reading);
+  if (isDecoding) {
+    fb.classList.add("decode-feedback");
+    const rule = card.item.soundChangeRule;
+    if (rule && (rule.label || rule.explanationEn || rule.pronunciationCueEn)) {
+      const cardEl = document.createElement("div");
+      cardEl.className = "rule-card";
+      if (rule.label) {
+        const lab = document.createElement("span");
+        lab.className = "rule-label";
+        lab.textContent = rule.label;
+        cardEl.appendChild(lab);
+      }
+      if (rule.explanationEn) {
+        const ex = document.createElement("p");
+        ex.className = "rule-explain";
+        ex.textContent = rule.explanationEn;
+        cardEl.appendChild(ex);
+      }
+      const cueText = rule.pronunciationCueEn || card.item.pronunciationCueEn;
+      if (cueText) {
+        const cue = document.createElement("p");
+        cue.className = "rule-cue";
+        cue.lang = "ko";
+        cue.textContent = cueText;
+        cardEl.appendChild(cue);
+      }
+      fb.appendChild(cardEl);
+    }
+  }
 
   const next = document.createElement("button");
   next.className = "primary";
@@ -481,6 +587,7 @@ function checkAnswer() {
 
 function toggleHintsInPlace(checked) {
   practice.setHintsVisible(checked);
+  syncPracticeOnlyPill();
   const hintsEl = document.getElementById("active-hints");
   if (hintsEl) {
     const hasText = Boolean(hintsEl.textContent && hintsEl.textContent.trim());
@@ -491,30 +598,58 @@ function toggleHintsInPlace(checked) {
 
 // --- Graded Stories Tab (Pure readingMs + 5 MCQs) ---
 
+function storyGatePassed(storyId) {
+  return (appState.storyAttempts || []).some((a) => a.storyId === storyId && a.gatePassed);
+}
+
+function syncStorySectionClass() {
+  const section = document.getElementById("stories");
+  if (!section) return;
+  section.classList.remove("is-reading", "is-questions", "is-result");
+  if (activeStoryPhase === "reading") section.classList.add("is-reading");
+  else if (activeStoryPhase === "mcq") section.classList.add("is-questions");
+  else if (activeStoryPhase === "result") section.classList.add("is-result");
+}
+
+function leaveStory() {
+  if (storyTimer.isRunning()) storyTimer.stop();
+  activeStory = null;
+  activeStoryPhase = "idle";
+  renderStoryList();
+  renderStoryReader();
+}
+
 function renderStoryList() {
   const listEl = document.getElementById("story-list");
   if (!listEl) return;
   listEl.innerHTML = "";
+  syncStorySectionClass();
   if (!stories.length) {
     listEl.textContent = "No graded stories loaded yet.";
     return;
   }
   for (const st of stories) {
-    const row = document.createElement("div");
-    row.className = "sample";
-    const title = document.createElement("strong");
-    title.lang = "ko";
-    title.textContent = st.titleKo || st.id;
-    const enTitle = document.createElement("span");
-    enTitle.className = "muted";
-    enTitle.textContent = " — " + (st.titleEn || "") + " (" + (st.charCount || 0) + " Hangul chars · " + (st.questions?.length || 0) + " MCQs)";
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "secondary";
-    btn.textContent = "Read Episode " + (st.chapterIndex || "");
+    btn.className = "episode-pill";
+    btn.setAttribute("role", "listitem");
+    if (activeStory && activeStory.id === st.id) btn.classList.add("is-current");
+    if (storyGatePassed(st.id)) btn.classList.add("is-done");
+    const label = document.createElement("span");
+    label.lang = "ko";
+    label.textContent = (st.chapterIndex || "") + " · " + (st.titleKo || st.id);
+    const qa = document.createElement("span");
+    qa.className = "sr-only";
+    qa.textContent = "Read Episode " + (st.chapterIndex || "");
+    btn.append(label, qa);
+    if (storyGatePassed(st.id)) {
+      const mark = document.createElement("span");
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = " ✓";
+      btn.appendChild(mark);
+    }
     btn.onclick = () => openStory(st);
-    row.append(title, enTitle, btn);
-    listEl.appendChild(row);
+    listEl.appendChild(btn);
   }
 }
 
@@ -524,31 +659,77 @@ function openStory(st) {
   activeStoryHintsUsed = false;
   activeStoryReadingMs = 0;
   storyTimer.start();
+  renderStoryList();
   renderStoryReader();
+}
+
+function appendBookHeader(box) {
+  const head = document.createElement("div");
+  head.className = "book-head";
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "episode-back";
+  back.textContent = "‹ Episodes";
+  back.onclick = () => leaveStory();
+  head.appendChild(back);
+  box.appendChild(head);
+
+  const h = document.createElement("h2");
+  h.className = "book-title";
+  h.lang = "ko";
+  h.textContent = activeStory.titleKo || activeStory.id;
+  box.appendChild(h);
+  if (activeStory.titleEn) {
+    const sub = document.createElement("p");
+    sub.className = "book-subtitle";
+    sub.textContent = activeStory.titleEn;
+    box.appendChild(sub);
+  }
+  const rule = document.createElement("hr");
+  rule.className = "book-divider";
+  box.appendChild(rule);
+}
+
+function readingSpeedLabel() {
+  const ms = activeStoryReadingMs;
+  const chars = activeStory && activeStory.charCount ? activeStory.charCount : 0;
+  const cpm = ms > 0 ? (chars / (ms / 60000)) : 0;
+  return "Reading speed · " + formatCharsPerMin(cpm) + " chars/min";
 }
 
 function renderStoryReader() {
   const box = document.getElementById("story-reader");
   if (!box) return;
   box.innerHTML = "";
-  if (!activeStory || activeStoryPhase === "idle") return;
-
-  const h = document.createElement("h2");
-  h.lang = "ko";
-  h.textContent = activeStory.titleKo + " (" + (activeStory.titleEn || "") + ")";
-  box.appendChild(h);
+  syncStorySectionClass();
+  if (!activeStory || activeStoryPhase === "idle") {
+    box.classList.remove("book-page");
+    return;
+  }
+  box.classList.add("book-page");
+  appendBookHeader(box);
 
   if (activeStoryPhase === "reading") {
     const peekBtn = document.createElement("button");
     peekBtn.type = "button";
-    peekBtn.className = "secondary";
-    peekBtn.textContent = activeStoryHintsUsed ? "Word meanings shown (practice only)" : "Peek word meanings (opt-in)";
+    peekBtn.className = "story-peek";
+    peekBtn.textContent = activeStoryHintsUsed ? "Word meanings shown (practice only)" : "Peek word meanings";
     peekBtn.onclick = () => {
       activeStoryHintsUsed = true;
       storyTimer.recordActivity();
       renderStoryReader();
     };
-    box.appendChild(peekBtn);
+    const head = box.querySelector(".book-head");
+    if (head) head.appendChild(peekBtn);
+    else box.appendChild(peekBtn);
+
+    if (activeStoryHintsUsed) {
+      const pill = document.createElement("span");
+      pill.className = "pill pill-practice";
+      pill.setAttribute("role", "status");
+      pill.textContent = "Practice / Exposure Only";
+      box.appendChild(pill);
+    }
 
     for (const sent of activeStory.sentences || []) {
       const p = document.createElement("p");
@@ -558,13 +739,20 @@ function renderStoryReader() {
       box.appendChild(p);
       if (activeStoryHintsUsed && Array.isArray(sent.tokens)) {
         const gloss = document.createElement("div");
-        gloss.className = "hints";
+        gloss.className = "story-gloss";
         gloss.lang = "ko";
-        gloss.textContent = sent.tokens.map((t) => t.surface + " = " + t.gloss).join(" · ");
+        sent.tokens.forEach((t, i) => {
+          if (i) gloss.appendChild(document.createTextNode("  "));
+          const surface = document.createElement("b");
+          surface.textContent = t.surface;
+          gloss.append(surface, document.createTextNode(" " + (t.gloss || "")));
+        });
         box.appendChild(gloss);
       }
     }
 
+    const bar = document.createElement("div");
+    bar.className = "reader-cta-bar";
     const doneBtn = document.createElement("button");
     doneBtn.type = "button";
     doneBtn.className = "primary";
@@ -572,20 +760,35 @@ function renderStoryReader() {
     doneBtn.onclick = () => {
       activeStoryReadingMs = storyTimer.stop();
       activeStoryPhase = "mcq";
+      renderStoryList();
       renderStoryReader();
     };
-    box.appendChild(doneBtn);
+    bar.appendChild(doneBtn);
+    box.appendChild(bar);
     return;
   }
 
   if (activeStoryPhase === "mcq") {
+    const speed = document.createElement("p");
+    speed.className = "story-speed";
+    speed.textContent = readingSpeedLabel();
+    box.appendChild(speed);
+    if (activeStoryHintsUsed) {
+      const pill = document.createElement("span");
+      pill.className = "pill pill-practice";
+      pill.setAttribute("role", "status");
+      pill.textContent = "Practice / Exposure Only";
+      box.appendChild(pill);
+    }
+
     const form = document.createElement("form");
     for (const q of activeStory.questions || []) {
-      const block = document.createElement("div");
+      const block = document.createElement("fieldset");
       block.className = "mcq-block";
-      const qTitle = document.createElement("div");
-      qTitle.textContent = q.promptEn;
-      block.appendChild(qTitle);
+      const legend = document.createElement("legend");
+      legend.className = "mcq-q";
+      legend.textContent = q.promptEn;
+      block.appendChild(legend);
       for (const ch of q.choices || []) {
         const label = document.createElement("label");
         label.className = "mcq-choice";
@@ -600,11 +803,14 @@ function renderStoryReader() {
       }
       form.appendChild(block);
     }
+    const bar = document.createElement("div");
+    bar.className = "reader-cta-bar";
     const submitBtn = document.createElement("button");
     submitBtn.type = "submit";
     submitBtn.className = "primary";
     submitBtn.textContent = "Submit Comprehension Answers";
-    form.appendChild(submitBtn);
+    bar.appendChild(submitBtn);
+    form.appendChild(bar);
     form.onsubmit = (e) => {
       e.preventDefault();
       const answers = {};
@@ -631,29 +837,83 @@ function renderStoryReader() {
       applyWordStats(words, appState.wordStats);
       saveState(false);
       activeStoryPhase = "result";
+      renderStoryList();
       renderStoryResult(box, rec, graded);
     };
     box.appendChild(form);
   }
 }
 
+function choiceText(q, id) {
+  const ch = (q.choices || []).find((c) => String(c.id) === String(id));
+  if (!ch) return id == null ? "No answer" : String(id);
+  return ch.en || ch.ko || ch.id;
+}
+
 function renderStoryResult(box, rec, graded) {
   box.innerHTML = "";
-  const fb = document.createElement("div");
-  fb.className = "feedback " + (rec.gatePassed ? "correct" : "wrong");
-  fb.textContent = "Score: " + rec.mcqCorrect + " / " + rec.mcqTotal +
-    " (" + Math.round(rec.storyComp * 100) + "%) · Reading speed: " + rec.charsPerMin + " chars/min" +
-    (rec.gatePassed ? " · Gate Passed!" : (rec.hintsUsed ? " · Practice only (hints used)" : " · Review missed items and retry"));
-  box.appendChild(fb);
+  box.classList.add("book-page");
+  syncStorySectionClass();
+  if (activeStory) appendBookHeader(box);
+
+  const summary = document.createElement("div");
+  summary.className = "story-summary";
+  summary.setAttribute("aria-live", "polite");
+  const badge = document.createElement("div");
+  badge.className = "score-badge " + (rec.gatePassed ? "gate-pass" : "gate-review");
+  badge.textContent = rec.mcqCorrect + " / " + rec.mcqTotal;
+  const copy = document.createElement("div");
+  const speed = document.createElement("div");
+  speed.textContent = "Reading speed: " + formatCharsPerMin(rec.charsPerMin) + " chars/min";
+  const status = document.createElement("div");
+  status.className = "muted";
+  status.textContent = rec.gatePassed ? "Gate Passed!" : (rec.hintsUsed ? "Practice only (hints used)" : "Review missed items and retry");
+  copy.append(speed, status);
+  summary.append(badge, copy);
+  box.appendChild(summary);
+
+  const details = Array.isArray(graded && graded.details) ? graded.details : [];
+  const questions = (activeStory && activeStory.questions) || [];
+  questions.forEach((q, idx) => {
+    const detail = details.find((d) => d.id === q.id) || details[idx] || null;
+    const card = document.createElement("div");
+    card.className = "review-card" + (detail && detail.ok === false ? " is-missed" : "");
+    const prompt = document.createElement("p");
+    prompt.textContent = (idx + 1) + ". " + (q.promptEn || "");
+    card.appendChild(prompt);
+    if (detail) {
+      const yours = document.createElement("p");
+      yours.className = "muted";
+      yours.textContent = "Your answer: " + choiceText(q, detail.given);
+      const correct = document.createElement("p");
+      correct.className = "muted";
+      correct.textContent = "Correct answer: " + choiceText(q, detail.expected || q.answerId);
+      card.append(yours, correct);
+    }
+    if (q.explanationEn) {
+      const ex = document.createElement("p");
+      ex.textContent = q.explanationEn;
+      card.appendChild(ex);
+    }
+    const indices = Array.isArray(q.evidenceSentenceIndices) ? q.evidenceSentenceIndices : [];
+    const sentences = (activeStory && activeStory.sentences) || [];
+    indices.forEach((n) => {
+      const sent = sentences.find((s) => s.index === n) || sentences[n];
+      if (!sent) return;
+      const ev = document.createElement("p");
+      ev.className = "evidence";
+      ev.lang = "ko";
+      ev.textContent = sent.ko;
+      card.appendChild(ev);
+    });
+    box.appendChild(card);
+  });
+
   const backBtn = document.createElement("button");
   backBtn.type = "button";
   backBtn.className = "secondary";
   backBtn.textContent = "Back to episodes";
-  backBtn.onclick = () => {
-    activeStory = null;
-    activeStoryPhase = "idle";
-    renderStoryReader();
-  };
+  backBtn.onclick = () => leaveStory();
   box.appendChild(backBtn);
 }
 
@@ -715,23 +975,17 @@ function renderMilestones() {
   const list = document.getElementById("milestone-list");
   list.innerHTML = "";
   for (const m of MILESTONES) {
-    let state = "locked";
-    if (appState.hours >= m.hours[1] || (m.id === 10 && appState.hours >= 200)) state = "done";
-    else if (appState.hours >= m.hours[0]) state = "current";
     const el = document.createElement("div");
     el.className = "milestone";
     const head = document.createElement("div");
-    const badge = document.createElement("span");
-    badge.className = "badge " + state;
-    badge.textContent = state;
     const title = document.createElement("strong");
     title.textContent = m.id + ". " + m.category;
-    head.append(badge, " ", title);
+    head.append(title);
     el.appendChild(head);
 
     const meta = document.createElement("div");
     meta.className = "muted";
-    meta.textContent = m.hours[0] + "–" + m.hours[1] + " h · roadmap " + m.words + " / 800 · " + m.focus;
+    meta.textContent = "roadmap " + m.words + " / 800 · " + m.focus;
     el.appendChild(meta);
 
     contentItems.filter((s) => (s.unit || 1) === m.id && s.type === "sentence").slice(0, 2).forEach((s) => {
@@ -817,7 +1071,7 @@ function renderChips() {
     "Explain this sentence",
     "Where do sentences come from?",
     "What milestone am I on?",
-    "What does hour 200 look like?"
+    "Show the finish preview"
   ].forEach((label) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -842,7 +1096,7 @@ function runJourney() {
       const card = document.createElement("div");
       card.className = "sample";
       const title = document.createElement("strong");
-      title.textContent = "Hour " + snap.hour + " · " + snap.category + " · pace " + snap.due + "/800";
+      title.textContent = "Preview step " + snap.hour + " · " + snap.category + " · pace " + snap.due + "/800";
       const meta = document.createElement("div");
       meta.className = "muted";
       meta.textContent = snap.counts.mastered + " mastered · " + snap.counts.cycling + " cycling · " + snap.counts.learning + " learning · " + snap.counts.seen + " seen";
@@ -879,9 +1133,28 @@ function renderWords() {
 
 function showTab(id, el) {
   document.querySelectorAll(".tab-content").forEach((n) => { n.style.display = "none"; });
-  document.querySelectorAll(".tab").forEach((n) => { n.classList.remove("active"); });
+  document.querySelectorAll(".tab").forEach((n) => {
+    n.classList.remove("active");
+    n.setAttribute("aria-selected", "false");
+    n.removeAttribute("aria-current");
+  });
   document.getElementById(id).style.display = "block";
-  if (el) el.classList.add("active");
+  const mobile = window.matchMedia && window.matchMedia("(max-width: 639px)").matches;
+  const secondary = id === "milestones" || id === "journey" || id === "sources" || id === "ask";
+  const activeId = mobile && secondary ? "roadmap" : id;
+  document.querySelectorAll('#tabs .tab[data-tab="' + activeId + '"]').forEach((n) => {
+    n.classList.add("active");
+    n.setAttribute("aria-selected", "true");
+    n.setAttribute("aria-current", "page");
+  });
+  if (!mobile && el && el.classList.contains("tab")) {
+    el.classList.add("active");
+    el.setAttribute("aria-selected", "true");
+    el.setAttribute("aria-current", "page");
+  }
+  document.querySelectorAll(".hub-link").forEach((n) => {
+    n.classList.toggle("is-current", n.dataset.tab === id);
+  });
   if (id === "practice") {
     if (!practice.activeCard) {
       const item = ensureSessionAndGetCurrentItem();
@@ -904,7 +1177,7 @@ function runBoot() {
   const seen = words.filter((w) => w.exposures > 0).length;
   const category = appState.hours >= 200 ? "Mixed reading" : milestoneForHour(appState.hours).category;
   const steps = [
-    { main: formatHours(appState.hours), sub: "Time studied" },
+    { main: formatHours(appState.hours), sub: "Active time" },
     { main: seen + " / 800", sub: "Words practiced" },
     { main: appState.correct + " / " + appState.total, sub: "Sentences matched" },
     { main: category, sub: "Where you are" }
@@ -1011,6 +1284,23 @@ async function init() {
     if (!btn || !btn.dataset.tab) return;
     showTab(btn.dataset.tab, btn);
   });
+
+  const hub = document.getElementById("progress-hub");
+  if (hub) {
+    hub.addEventListener("click", (event) => {
+      const btn = event.target.closest(".hub-link");
+      if (!btn || !btn.dataset.tab) return;
+      showTab(btn.dataset.tab, btn);
+    });
+  }
+
+  const defer = document.getElementById("recap-defer");
+  if (defer) {
+    defer.addEventListener("click", () => {
+      recapNoticeHidden = true;
+      updateRecapBanner();
+    });
+  }
 
   document.getElementById("hintsToggle").addEventListener("change", (event) => {
     toggleHintsInPlace(event.target.checked);
