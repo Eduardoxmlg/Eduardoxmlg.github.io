@@ -345,3 +345,8 @@ button.destructive, #reset-btn.destructive {
   .decode-choice:active { transform: none; }
 }
 
+
+[hidden] { display: none !important; }
+@media (min-width: 640px) {
+  #tab-roadmap { display: none; }
+}

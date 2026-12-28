@@ -40,7 +40,7 @@
   <span class="tab-sep" aria-hidden="true"></span>
   <button class="tab tab-secondary" type="button" role="tab" id="tab-milestones" data-tab="milestones" aria-selected="false" aria-controls="milestones">Milestones</button>
   <button class="tab tab-secondary" type="button" role="tab" id="tab-journey" data-tab="journey" aria-selected="false" aria-controls="journey">Journey</button>
-  <button class="tab tab-secondary" type="button" role="tab" id="tab-sources" data-tab="sources" aria-selected="false" aria-controls="sources">Sources</button>
+  <button class="tab tab-secondary" type="button" role="tab" id="tab-sources" hidden data-tab="sources" aria-selected="false" aria-controls="sources">Sources</button>
   <button class="tab tab-secondary" type="button" role="tab" id="tab-ask" data-tab="ask" aria-selected="false" aria-controls="ask">Ask</button>
 </nav>
 
@@ -52,10 +52,10 @@
     <div class="stat"><div class="stat-value" id="unit-label">Basics</div><div class="stat-label">Current category</div></div>
   </div>
   <div class="hub-links" id="progress-hub" aria-label="Progress sections">
-    <button type="button" class="hub-link" data-tab="roadmap">Roadmap</button>
+    <button type="button" class="hub-link" data-tab="roadmap" hidden>Roadmap</button>
     <button type="button" class="hub-link" data-tab="milestones">Milestones</button>
     <button type="button" class="hub-link" data-tab="journey">Journey</button>
-    <button type="button" class="hub-link" data-tab="sources">Sources</button>
+    <button type="button" class="hub-link" data-tab="sources" hidden>Sources</button>
     <button type="button" class="hub-link" data-tab="ask">Ask</button>
   </div>
   <div class="card">
@@ -117,7 +117,7 @@
   </div>
 </div>
 
-<div id="sources" class="tab-content" role="tabpanel" aria-labelledby="tab-sources" style="display:none">
+<div id="sources" class="tab-content" hidden role="tabpanel" aria-labelledby="tab-sources" style="display:none">
   <div class="card">
     <h2>Where sentences come from</h2>
     <p class="muted">Reference only. These labels are not a practice mode. Every line was written for study.</p>
