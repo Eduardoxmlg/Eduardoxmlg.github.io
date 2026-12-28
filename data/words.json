@@ -1,0 +1,1335 @@
+[
+  {
+    "id": "안녕하세요",
+    "ko": "안녕하세요",
+    "rom": "annyeonghaseyo",
+    "en": "hello",
+    "enVariants": [],
+    "pos": "phrase",
+    "unit": 1
+  },
+  {
+    "id": "학생",
+    "ko": "학생",
+    "rom": "haksaeng",
+    "en": "student",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 1
+  },
+  {
+    "id": "매일",
+    "ko": "매일",
+    "rom": "maeil",
+    "en": "every day",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 1
+  },
+  {
+    "id": "학교",
+    "ko": "학교",
+    "rom": "hakgyo",
+    "en": "school",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 1
+  },
+  {
+    "id": "아침",
+    "ko": "아침",
+    "rom": "achim",
+    "en": "morning",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 1
+  },
+  {
+    "id": "물",
+    "ko": "물",
+    "rom": "mul",
+    "en": "water",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 1
+  },
+  {
+    "id": "마시다",
+    "ko": "마시다",
+    "rom": "masida",
+    "en": "to drink",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 1,
+    "pol": "마셔요",
+    "past": "마셨어요"
+  },
+  {
+    "id": "저녁",
+    "ko": "저녁",
+    "rom": "jeonyeok",
+    "en": "evening",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 1
+  },
+  {
+    "id": "밥",
+    "ko": "밥",
+    "rom": "bap",
+    "en": "meal",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 1
+  },
+  {
+    "id": "먹다",
+    "ko": "먹다",
+    "rom": "meokda",
+    "en": "to eat",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 1,
+    "pol": "먹어요",
+    "past": "먹었어요"
+  },
+  {
+    "id": "집",
+    "ko": "집",
+    "rom": "jip",
+    "en": "home",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 1
+  },
+  {
+    "id": "가다",
+    "ko": "가다",
+    "rom": "gada",
+    "en": "to go",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 1,
+    "pol": "가요",
+    "past": "갔어요"
+  },
+  {
+    "id": "저",
+    "ko": "저",
+    "rom": "jeo",
+    "en": "I",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 1
+  },
+  {
+    "id": "친구",
+    "ko": "친구",
+    "rom": "chingu",
+    "en": "friend",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "어머니",
+    "ko": "어머니",
+    "rom": "eomeoni",
+    "en": "mother",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "아버지",
+    "ko": "아버지",
+    "rom": "abeoji",
+    "en": "father",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "동생",
+    "ko": "동생",
+    "rom": "dongsaeng",
+    "en": "younger sibling",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "언니",
+    "ko": "언니",
+    "rom": "eonni",
+    "en": "older sister",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "형",
+    "ko": "형",
+    "rom": "hyeong",
+    "en": "older brother",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "선생님",
+    "ko": "선생님",
+    "rom": "seonsaengnim",
+    "en": "teacher",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "가족",
+    "ko": "가족",
+    "rom": "gajok",
+    "en": "family",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "이름",
+    "ko": "이름",
+    "rom": "ireum",
+    "en": "name",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 2
+  },
+  {
+    "id": "나이",
+    "ko": "나이",
+    "rom": "nai",
+    "en": "age",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 2
+  },
+  {
+    "id": "사람",
+    "ko": "사람",
+    "rom": "saram",
+    "en": "person",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "아이",
+    "ko": "아이",
+    "rom": "ai",
+    "en": "child",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 2
+  },
+  {
+    "id": "만나다",
+    "ko": "만나다",
+    "rom": "mannada",
+    "en": "to meet",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 2,
+    "pol": "만나요",
+    "past": "만났어요"
+  },
+  {
+    "id": "음식",
+    "ko": "음식",
+    "rom": "eumsik",
+    "en": "food",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "커피",
+    "ko": "커피",
+    "rom": "keopi",
+    "en": "coffee",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "빵",
+    "ko": "빵",
+    "rom": "ppang",
+    "en": "bread",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "사과",
+    "ko": "사과",
+    "rom": "sagwa",
+    "en": "apple",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3,
+    "count": true
+  },
+  {
+    "id": "계란",
+    "ko": "계란",
+    "rom": "gyeran",
+    "en": "egg",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3,
+    "count": true
+  },
+  {
+    "id": "고기",
+    "ko": "고기",
+    "rom": "gogi",
+    "en": "meat",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "김치",
+    "ko": "김치",
+    "rom": "gimchi",
+    "en": "kimchi",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "과일",
+    "ko": "과일",
+    "rom": "gwail",
+    "en": "fruit",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "우유",
+    "ko": "우유",
+    "rom": "uyu",
+    "en": "milk",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "라면",
+    "ko": "라면",
+    "rom": "ramyeon",
+    "en": "ramen",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "김밥",
+    "ko": "김밥",
+    "rom": "gimbap",
+    "en": "gimbap",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "주스",
+    "ko": "주스",
+    "rom": "juseu",
+    "en": "juice",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "생선",
+    "ko": "생선",
+    "rom": "saengseon",
+    "en": "fish",
+    "enVariants": [],
+    "pos": "food",
+    "unit": 3
+  },
+  {
+    "id": "주세요",
+    "ko": "주세요",
+    "rom": "juseyo",
+    "en": "please give me",
+    "enVariants": [],
+    "pos": "phrase",
+    "unit": 3
+  },
+  {
+    "id": "오늘",
+    "ko": "오늘",
+    "rom": "oneul",
+    "en": "today",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "내일",
+    "ko": "내일",
+    "rom": "naeil",
+    "en": "tomorrow",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "어제",
+    "ko": "어제",
+    "rom": "eoje",
+    "en": "yesterday",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "토요일",
+    "ko": "토요일",
+    "rom": "toyoil",
+    "en": "Saturday",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "일요일",
+    "ko": "일요일",
+    "rom": "iryoil",
+    "en": "Sunday",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "월요일",
+    "ko": "월요일",
+    "rom": "woryoil",
+    "en": "Monday",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "주말",
+    "ko": "주말",
+    "rom": "jumal",
+    "en": "weekend",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "오전",
+    "ko": "오전",
+    "rom": "ojeon",
+    "en": "morning (a.m.)",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "오후",
+    "ko": "오후",
+    "rom": "ohu",
+    "en": "afternoon",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "지금",
+    "ko": "지금",
+    "rom": "jigeum",
+    "en": "now",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "올해",
+    "ko": "올해",
+    "rom": "olhae",
+    "en": "this year",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 4
+  },
+  {
+    "id": "시간",
+    "ko": "시간",
+    "rom": "sigan",
+    "en": "time",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 4
+  },
+  {
+    "id": "도서관",
+    "ko": "도서관",
+    "rom": "doseogwan",
+    "en": "library",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 5
+  },
+  {
+    "id": "식당",
+    "ko": "식당",
+    "rom": "sikdang",
+    "en": "restaurant",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 5
+  },
+  {
+    "id": "병원",
+    "ko": "병원",
+    "rom": "byeongwon",
+    "en": "hospital",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 5
+  },
+  {
+    "id": "공원",
+    "ko": "공원",
+    "rom": "gongwon",
+    "en": "park",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 5
+  },
+  {
+    "id": "회사",
+    "ko": "회사",
+    "rom": "hoesa",
+    "en": "work / company",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 5
+  },
+  {
+    "id": "가게",
+    "ko": "가게",
+    "rom": "gage",
+    "en": "shop",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 5
+  },
+  {
+    "id": "시장",
+    "ko": "시장",
+    "rom": "sijang",
+    "en": "market",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 5
+  },
+  {
+    "id": "버스",
+    "ko": "버스",
+    "rom": "beoseu",
+    "en": "bus",
+    "enVariants": [],
+    "pos": "vehicle",
+    "unit": 5
+  },
+  {
+    "id": "지하철",
+    "ko": "지하철",
+    "rom": "jihacheol",
+    "en": "subway",
+    "enVariants": [],
+    "pos": "vehicle",
+    "unit": 5
+  },
+  {
+    "id": "택시",
+    "ko": "택시",
+    "rom": "taeksi",
+    "en": "taxi",
+    "enVariants": [],
+    "pos": "vehicle",
+    "unit": 5
+  },
+  {
+    "id": "타다",
+    "ko": "타다",
+    "rom": "tada",
+    "en": "to take (a ride)",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 5,
+    "pol": "타요",
+    "past": "탔어요"
+  },
+  {
+    "id": "서울",
+    "ko": "서울",
+    "rom": "seoul",
+    "en": "Seoul",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 5
+  },
+  {
+    "id": "방",
+    "ko": "방",
+    "rom": "bang",
+    "en": "room",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 6
+  },
+  {
+    "id": "책",
+    "ko": "책",
+    "rom": "chaek",
+    "en": "book",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6,
+    "count": true
+  },
+  {
+    "id": "책상",
+    "ko": "책상",
+    "rom": "chaeksang",
+    "en": "desk",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6
+  },
+  {
+    "id": "문",
+    "ko": "문",
+    "rom": "mun",
+    "en": "door",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6
+  },
+  {
+    "id": "가방",
+    "ko": "가방",
+    "rom": "gabang",
+    "en": "bag",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6,
+    "count": true
+  },
+  {
+    "id": "의자",
+    "ko": "의자",
+    "rom": "uija",
+    "en": "chair",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6,
+    "count": true
+  },
+  {
+    "id": "창문",
+    "ko": "창문",
+    "rom": "changmun",
+    "en": "window",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6,
+    "count": true
+  },
+  {
+    "id": "텔레비전",
+    "ko": "텔레비전",
+    "rom": "tellebijeon",
+    "en": "television",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6
+  },
+  {
+    "id": "전화",
+    "ko": "전화",
+    "rom": "jeonhwa",
+    "en": "phone",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6
+  },
+  {
+    "id": "컴퓨터",
+    "ko": "컴퓨터",
+    "rom": "keompyuteo",
+    "en": "computer",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 6,
+    "count": true
+  },
+  {
+    "id": "한국어",
+    "ko": "한국어",
+    "rom": "hangugeo",
+    "en": "Korean language",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 7
+  },
+  {
+    "id": "공부하다",
+    "ko": "공부하다",
+    "rom": "gongbuhada",
+    "en": "to study",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 7,
+    "pol": "공부해요",
+    "past": "공부했어요"
+  },
+  {
+    "id": "숙제",
+    "ko": "숙제",
+    "rom": "sukje",
+    "en": "homework",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 7
+  },
+  {
+    "id": "교실",
+    "ko": "교실",
+    "rom": "gyosil",
+    "en": "classroom",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 7
+  },
+  {
+    "id": "시험",
+    "ko": "시험",
+    "rom": "siheom",
+    "en": "test",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 7,
+    "count": true
+  },
+  {
+    "id": "연필",
+    "ko": "연필",
+    "rom": "yeonpil",
+    "en": "pencil",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 7,
+    "count": true
+  },
+  {
+    "id": "수업",
+    "ko": "수업",
+    "rom": "sueop",
+    "en": "class",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 7
+  },
+  {
+    "id": "읽다",
+    "ko": "읽다",
+    "rom": "ikda",
+    "en": "to read",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 7,
+    "pol": "읽어요",
+    "past": "읽었어요"
+  },
+  {
+    "id": "쓰다",
+    "ko": "쓰다",
+    "rom": "sseuda",
+    "en": "to write",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 7,
+    "pol": "써요",
+    "past": "썼어요"
+  },
+  {
+    "id": "배우다",
+    "ko": "배우다",
+    "rom": "baeuda",
+    "en": "to learn",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 7,
+    "pol": "배워요",
+    "past": "배웠어요"
+  },
+  {
+    "id": "하다",
+    "ko": "하다",
+    "rom": "hada",
+    "en": "to do",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 7,
+    "pol": "해요",
+    "past": "했어요",
+    "alt": [
+      "하고"
+    ]
+  },
+  {
+    "id": "옷",
+    "ko": "옷",
+    "rom": "ot",
+    "en": "clothes",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 8
+  },
+  {
+    "id": "신발",
+    "ko": "신발",
+    "rom": "sinbal",
+    "en": "shoes",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 8
+  },
+  {
+    "id": "사다",
+    "ko": "사다",
+    "rom": "sada",
+    "en": "to buy",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 8,
+    "pol": "사요",
+    "past": "샀어요"
+  },
+  {
+    "id": "돈",
+    "ko": "돈",
+    "rom": "don",
+    "en": "money",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 8
+  },
+  {
+    "id": "가격",
+    "ko": "가격",
+    "rom": "gagyeok",
+    "en": "price",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 8
+  },
+  {
+    "id": "얼마",
+    "ko": "얼마",
+    "rom": "eolma",
+    "en": "how much",
+    "enVariants": [],
+    "pos": "phrase",
+    "unit": 8
+  },
+  {
+    "id": "싸다",
+    "ko": "싸다",
+    "rom": "ssada",
+    "en": "to be cheap",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 8,
+    "pol": "싸요",
+    "past": "쌌어요"
+  },
+  {
+    "id": "비싸다",
+    "ko": "비싸다",
+    "rom": "bissada",
+    "en": "to be expensive",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 8,
+    "pol": "비싸요",
+    "past": "비쌌어요"
+  },
+  {
+    "id": "마트",
+    "ko": "마트",
+    "rom": "mateu",
+    "en": "supermarket",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 8
+  },
+  {
+    "id": "카드",
+    "ko": "카드",
+    "rom": "kadeu",
+    "en": "card",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 8,
+    "count": true
+  },
+  {
+    "id": "주식",
+    "ko": "주식",
+    "rom": "jusik",
+    "en": "stock / share",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 8
+  },
+  {
+    "id": "내리다",
+    "ko": "내리다",
+    "rom": "naerida",
+    "en": "to fall",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 8,
+    "pol": "내려요",
+    "past": "내렸어요"
+  },
+  {
+    "id": "날씨",
+    "ko": "날씨",
+    "rom": "nalssi",
+    "en": "weather",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 9
+  },
+  {
+    "id": "비",
+    "ko": "비",
+    "rom": "bi",
+    "en": "rain",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 9
+  },
+  {
+    "id": "눈",
+    "ko": "눈",
+    "rom": "nun",
+    "en": "snow",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 9
+  },
+  {
+    "id": "오다",
+    "ko": "오다",
+    "rom": "oda",
+    "en": "to come",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 9,
+    "pol": "와요",
+    "past": "왔어요"
+  },
+  {
+    "id": "춥다",
+    "ko": "춥다",
+    "rom": "chupda",
+    "en": "to be cold",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 9,
+    "pol": "추워요",
+    "past": "추웠어요"
+  },
+  {
+    "id": "덥다",
+    "ko": "덥다",
+    "rom": "deopda",
+    "en": "to be hot",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 9,
+    "pol": "더워요",
+    "past": "더웠어요"
+  },
+  {
+    "id": "아프다",
+    "ko": "아프다",
+    "rom": "apeuda",
+    "en": "to hurt",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 9,
+    "pol": "아파요",
+    "past": "아팠어요"
+  },
+  {
+    "id": "머리",
+    "ko": "머리",
+    "rom": "meori",
+    "en": "head",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 9
+  },
+  {
+    "id": "약",
+    "ko": "약",
+    "rom": "yak",
+    "en": "medicine",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 9
+  },
+  {
+    "id": "괜찮다",
+    "ko": "괜찮다",
+    "rom": "gwaenchanta",
+    "en": "to be okay",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 9,
+    "pol": "괜찮아요",
+    "past": "괜찮았어요"
+  },
+  {
+    "id": "대학생",
+    "ko": "대학생",
+    "rom": "daehaksaeng",
+    "en": "university student",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 9
+  },
+  {
+    "id": "모이다",
+    "ko": "모이다",
+    "rom": "moida",
+    "en": "to gather",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 9,
+    "pol": "모여요",
+    "past": "모였어요"
+  },
+  {
+    "id": "한국",
+    "ko": "한국",
+    "rom": "hanguk",
+    "en": "Korea",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 9
+  },
+  {
+    "id": "미국",
+    "ko": "미국",
+    "rom": "miguk",
+    "en": "the United States",
+    "enVariants": [],
+    "pos": "place",
+    "unit": 9
+  },
+  {
+    "id": "반도체",
+    "ko": "반도체",
+    "rom": "bandoche",
+    "en": "semiconductor",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 9
+  },
+  {
+    "id": "수출하다",
+    "ko": "수출하다",
+    "rom": "suchulhada",
+    "en": "to export",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 9,
+    "pol": "수출해요",
+    "past": "수출했어요"
+  },
+  {
+    "id": "많이",
+    "ko": "많이",
+    "rom": "mani",
+    "en": "a lot",
+    "enVariants": [],
+    "pos": "adv",
+    "unit": 9
+  },
+  {
+    "id": "다음",
+    "ko": "다음",
+    "rom": "daeum",
+    "en": "next",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 9
+  },
+  {
+    "id": "달",
+    "ko": "달",
+    "rom": "dal",
+    "en": "month",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 9
+  },
+  {
+    "id": "다시",
+    "ko": "다시",
+    "rom": "dasi",
+    "en": "again",
+    "enVariants": [],
+    "pos": "adv",
+    "unit": 9
+  },
+  {
+    "id": "좋다",
+    "ko": "좋다",
+    "rom": "jota",
+    "en": "to be good",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 10,
+    "pol": "좋아요",
+    "past": "좋았어요"
+  },
+  {
+    "id": "많다",
+    "ko": "많다",
+    "rom": "manta",
+    "en": "to be many",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 10,
+    "pol": "많아요",
+    "past": "많았어요"
+  },
+  {
+    "id": "작다",
+    "ko": "작다",
+    "rom": "jakda",
+    "en": "to be small",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 10,
+    "pol": "작아요",
+    "past": "작았어요"
+  },
+  {
+    "id": "크다",
+    "ko": "크다",
+    "rom": "keuda",
+    "en": "to be big",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 10,
+    "pol": "커요",
+    "past": "컸어요"
+  },
+  {
+    "id": "맛있다",
+    "ko": "맛있다",
+    "rom": "masitda",
+    "en": "to be delicious",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 10,
+    "pol": "맛있어요",
+    "past": "맛있었어요"
+  },
+  {
+    "id": "같이",
+    "ko": "같이",
+    "rom": "gachi",
+    "en": "together",
+    "enVariants": [],
+    "pos": "adv",
+    "unit": 10
+  },
+  {
+    "id": "그리고",
+    "ko": "그리고",
+    "rom": "geurigo",
+    "en": "and",
+    "enVariants": [],
+    "pos": "grammar",
+    "unit": 10
+  },
+  {
+    "id": "하지만",
+    "ko": "하지만",
+    "rom": "hajiman",
+    "en": "but",
+    "enVariants": [],
+    "pos": "grammar",
+    "unit": 10
+  },
+  {
+    "id": "그래서",
+    "ko": "그래서",
+    "rom": "geuraeseo",
+    "en": "so",
+    "enVariants": [],
+    "pos": "grammar",
+    "unit": 10
+  },
+  {
+    "id": "또",
+    "ko": "또",
+    "rom": "tto",
+    "en": "also",
+    "enVariants": [],
+    "pos": "adv",
+    "unit": 10
+  },
+  {
+    "id": "우리",
+    "ko": "우리",
+    "rom": "uri",
+    "en": "we / our",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 10
+  },
+  {
+    "id": "옛날",
+    "ko": "옛날",
+    "rom": "yetnal",
+    "en": "long ago",
+    "enVariants": [],
+    "pos": "time",
+    "unit": 10
+  },
+  {
+    "id": "한글",
+    "ko": "한글",
+    "rom": "hangeul",
+    "en": "Hangul",
+    "enVariants": [],
+    "pos": "noun",
+    "unit": 10
+  },
+  {
+    "id": "세종",
+    "ko": "세종",
+    "rom": "sejong",
+    "en": "Sejong",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 10
+  },
+  {
+    "id": "만들다",
+    "ko": "만들다",
+    "rom": "mandeulda",
+    "en": "to make",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 10,
+    "pol": "만들어요",
+    "past": "만들었어요"
+  },
+  {
+    "id": "형제",
+    "ko": "형제",
+    "rom": "hyeongje",
+    "en": "brothers",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 10
+  },
+  {
+    "id": "착하다",
+    "ko": "착하다",
+    "rom": "chakada",
+    "en": "to be kind",
+    "enVariants": [],
+    "pos": "adj",
+    "unit": 10,
+    "pol": "착해요",
+    "past": "착했어요"
+  },
+  {
+    "id": "흥부",
+    "ko": "흥부",
+    "rom": "heungbu",
+    "en": "Heungbu",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 10
+  },
+  {
+    "id": "놀부",
+    "ko": "놀부",
+    "rom": "nolbu",
+    "en": "Nolbu",
+    "enVariants": [],
+    "pos": "person",
+    "unit": 10
+  },
+  {
+    "id": "살다",
+    "ko": "살다",
+    "rom": "salda",
+    "en": "to live",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 10,
+    "pol": "살아요",
+    "past": "살았어요"
+  },
+  {
+    "id": "나중에",
+    "ko": "나중에",
+    "rom": "najunge",
+    "en": "later",
+    "enVariants": [],
+    "pos": "adv",
+    "unit": 10
+  },
+  {
+    "id": "있다",
+    "ko": "있다",
+    "rom": "itda",
+    "en": "to be / to have",
+    "enVariants": [],
+    "pos": "verb",
+    "unit": 10,
+    "pol": "있어요",
+    "past": "있었어요"
+  },
+  {
+    "id": "진짜",
+    "ko": "진짜",
+    "rom": "jinjja",
+    "en": "really",
+    "enVariants": [],
+    "pos": "adv",
+    "unit": 3
+  }
+]

@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eduardoxmlg.github.io/schemas/content-item.schema.json",
+  "title": "Korean Reading Program ContentItem Schema (v1.2)",
+  "description": "Unified schema for S0 decoding drills, S1-S4 graded sentences/bridges, passages, and serialized arc stories.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "stage",
+    "targetLemmaIds",
+    "allLemmaIds",
+    "structureIds",
+    "charCount",
+    "isProbeOnly"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "decoding",
+        "sentence",
+        "passage",
+        "story"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    "unit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic": {
+      "type": "string"
+    },
+    "structure": {
+      "type": "string"
+    },
+    "difficulty": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "isProbeOnly": {
+      "type": "boolean"
+    },
+    "charCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ko": {
+      "type": "string"
+    },
+    "en": {
+      "type": "string"
+    },
+    "enVariants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "koVariants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "phoneticOverride": {
+      "type": "string"
+    },
+    "ttsOverride": {
+      "type": "string"
+    },
+    "pronunciationCueEn": {
+      "type": "string"
+    },
+    "romanization": {
+      "type": "string"
+    },
+    "titleKo": {
+      "type": "string"
+    },
+    "titleEn": {
+      "type": "string"
+    },
+    "arcId": {
+      "type": "string"
+    },
+    "chapterIndex": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "totalChapters": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "prerequisiteChapterId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "register": {
+      "type": "string",
+      "enum": [
+        "polite",
+        "narrative",
+        "formal",
+        "mixed"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "lemmaIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LemmaId"
+      }
+    },
+    "targetLemmaIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LemmaId"
+      }
+    },
+    "allLemmaIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LemmaId"
+      }
+    },
+    "properNounIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ProperNounId"
+      }
+    },
+    "structureIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StructureId"
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Token"
+      }
+    },
+    "grammarNotes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "soundChangeRule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "explanationEn": {
+          "type": "string"
+        }
+      }
+    },
+    "sentences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StorySentence"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComprehensionQuestion"
+      }
+    }
+  },
+  "$defs": {
+    "LemmaId": {
+      "type": "string",
+      "pattern": "^[\\uAC00-\\uD7A3]+(#[a-z0-9_]+)?$"
+    },
+    "ProperNounId": {
+      "type": "string",
+      "pattern": "^(P:)?[\\uAC00-\\uD7A3]+$"
+    },
+    "StructureId": {
+      "type": "string",
+      "pattern": "^s[0-4]_(part|pred|conn|mod|aux|voice|quote|disc|phon)_[a-z0-9_]+$"
+    },
+    "Token": {
+      "type": "object",
+      "required": [
+        "surface",
+        "lemmaId",
+        "gloss"
+      ],
+      "properties": {
+        "surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lemmaId": {
+          "type": "string",
+          "pattern": "^(P:)?[\\uAC00-\\uD7A3]+(#[a-z0-9_]+)?$"
+        },
+        "gloss": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pos": {
+          "type": "string"
+        },
+        "particle": {
+          "type": "string"
+        },
+        "structureId": {
+          "$ref": "#/$defs/StructureId"
+        },
+        "phonetic": {
+          "type": "string"
+        },
+        "isProperNoun": {
+          "type": "boolean"
+        }
+      }
+    },
+    "StorySentence": {
+      "type": "object",
+      "required": [
+        "ko",
+        "en"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ko": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "charCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phoneticOverride": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Token"
+          }
+        }
+      }
+    },
+    "ComprehensionQuestion": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "promptEn"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "mcq",
+            "short_answer"
+          ]
+        },
+        "questionType": {
+          "type": "string",
+          "enum": [
+            "literal",
+            "inference_relational",
+            "main_idea_sequence",
+            "phonology"
+          ]
+        },
+        "promptKo": {
+          "type": "string"
+        },
+        "promptEn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string"
+              },
+              "ko": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "answerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enVariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "targetLemmaId": {
+          "$ref": "#/$defs/LemmaId"
+        },
+        "structureId": {
+          "$ref": "#/$defs/StructureId"
+        },
+        "explanationEn": {
+          "type": "string"
+        },
+        "evidenceSentenceIndices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "StageTargets": {
+      "type": "object",
+      "const": {
+        "S1": 800,
+        "S2": 1000,
+        "S3": 1700,
+        "S4": 2500
+      }
+    }
+  }
+}

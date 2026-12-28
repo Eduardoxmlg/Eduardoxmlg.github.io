@@ -1,0 +1,2089 @@
+{
+  "schemaVersion": "1.2",
+  "arcId": "s1-arc-heungbu",
+  "titleKo": "흥부와 놀부",
+  "titleEn": "Heungbu and Nolbu",
+  "items": [
+    {
+      "id": "s1-story-heungbu-01",
+      "type": "story",
+      "stage": "S1",
+      "titleKo": "두 형제",
+      "titleEn": "Two Brothers",
+      "arcId": "s1-arc-heungbu",
+      "chapterIndex": 1,
+      "totalChapters": 3,
+      "prerequisiteChapterId": null,
+      "register": "spoken_polite",
+      "isProbeOnly": false,
+      "difficulty": 0.4,
+      "topic": "folktale",
+      "source": "흥부와 놀부",
+      "properNounIds": [
+        "흥부",
+        "놀부"
+      ],
+      "targetLemmaIds": [
+        "형제",
+        "부자",
+        "욕심",
+        "가난하다",
+        "착하다"
+      ],
+      "en": "Long ago, Nolbu and Heungbu were brothers. Nolbu was the older brother, and he was a rich man with a lot of money. Nolbu’s house was big, and he had a lot of money too. And Nolbu was a greedy person. But Heungbu was the younger brother, and he was poor. Heungbu’s house was small, but Heungbu was truly kind. Heungbu lived with his father, mother, and child in the small house. In the small house, Heungbu’s family ate rice and drank water, and they also met a friend.",
+      "enVariants": [
+        "Once upon a time, Nolbu and Heungbu were brothers. Nolbu, the older brother, was rich: his house was big and he had plenty of money. He was also greedy. Heungbu, the younger brother, was poor. His house was small, but he was truly kind. He lived there with his father, mother, and child, and Heungbu’s family ate, drank, and met a friend."
+      ],
+      "charCount": 141,
+      "allLemmaIds": [
+        "옛날",
+        "형제",
+        "형",
+        "돈",
+        "많다",
+        "부자",
+        "집",
+        "크다",
+        "그리고",
+        "욕심",
+        "사람",
+        "하지만",
+        "동생",
+        "가난하다",
+        "작다",
+        "진짜",
+        "착하다",
+        "아버지",
+        "어머니",
+        "아이",
+        "같이",
+        "살다",
+        "가족",
+        "밥",
+        "먹다",
+        "물",
+        "마시다",
+        "친구",
+        "만나다"
+      ],
+      "structureIds": [
+        "s1_part_e_time_place",
+        "s1_part_wagwa_and_with",
+        "s1_part_eunneun_topic",
+        "s1_pred_copula_ieyo",
+        "s1_conn_go_and",
+        "s1_part_iga_subject",
+        "s1_mod_adj_eun_n",
+        "s1_part_ui_possessive",
+        "s1_part_do_also",
+        "s1_pred_past_asseo_eosseo",
+        "s1_conn_geurigo_and",
+        "s1_conn_hajiman_but",
+        "s1_conn_jiman_but",
+        "s1_part_eseo_action_place",
+        "s1_part_eulreul_object"
+      ],
+      "ko": "옛날에 놀부와 흥부는 형제였어요. 놀부는 형이고, 돈이 많은 부자였어요. 놀부의 집은 크고, 돈도 많았어요. 그리고 놀부는 욕심이 많은 사람이었어요. 하지만 흥부는 동생이고, 가난했어요. 흥부의 집은 작았지만, 흥부는 진짜 착했어요. 흥부는 아버지, 어머니, 아이와 같이 작은 집에서 살았어요. 작은 집에서 흥부 가족은 밥을 먹고 물을 마셨고, 친구도 만났어요.",
+      "sentences": [
+        {
+          "index": 0,
+          "ko": "옛날에 놀부와 흥부는 형제였어요.",
+          "phoneticOverride": "옌나레 놀부와 흥부는 형제여써요.",
+          "charCount": 14,
+          "en": "Long ago, Nolbu and Heungbu were brothers.",
+          "tokens": [
+            {
+              "surface": "옛날에",
+              "lemmaId": "옛날",
+              "pos": "time",
+              "gloss": "long ago",
+              "particle": "에",
+              "structureId": "s1_part_e_time_place",
+              "phonetic": "옌나레"
+            },
+            {
+              "surface": "놀부와",
+              "lemmaId": "놀부",
+              "pos": "proper_noun",
+              "gloss": "Nolbu and",
+              "isProperNoun": true,
+              "particle": "와",
+              "structureId": "s1_part_wagwa_and_with"
+            },
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "형제였어요",
+              "lemmaId": "형제",
+              "pos": "person",
+              "gloss": "were brothers",
+              "structureId": "s1_pred_copula_ieyo",
+              "phonetic": "형제여써요",
+              "culturalNoteEn": "형제 means brothers. In this folktale the older brother is 형 and the younger brother is 동생."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "ko": "놀부는 형이고, 돈이 많은 부자였어요.",
+          "phoneticOverride": "놀부는 형이고 도니 마는 부자여써요.",
+          "charCount": 15,
+          "en": "Nolbu was the older brother, and he was a rich man with a lot of money.",
+          "tokens": [
+            {
+              "surface": "놀부는",
+              "lemmaId": "놀부",
+              "pos": "proper_noun",
+              "gloss": "Nolbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "형이고",
+              "lemmaId": "형",
+              "pos": "person",
+              "gloss": "was the older brother and",
+              "structureId": "s1_conn_go_and"
+            },
+            {
+              "surface": "돈이",
+              "lemmaId": "돈",
+              "pos": "noun",
+              "gloss": "money (subject)",
+              "particle": "이",
+              "structureId": "s1_part_iga_subject",
+              "phonetic": "도니"
+            },
+            {
+              "surface": "많은",
+              "lemmaId": "많다",
+              "pos": "adj",
+              "gloss": "much / many",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "마는"
+            },
+            {
+              "surface": "부자였어요",
+              "lemmaId": "부자",
+              "pos": "noun",
+              "gloss": "was a rich person",
+              "structureId": "s1_pred_copula_ieyo",
+              "phonetic": "부자여써요"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "ko": "놀부의 집은 크고, 돈도 많았어요.",
+          "phoneticOverride": "놀부에 지븐 크고 돈도 마나써요.",
+          "charCount": 13,
+          "en": "Nolbu’s house was big, and he had a lot of money too.",
+          "tokens": [
+            {
+              "surface": "놀부의",
+              "lemmaId": "놀부",
+              "pos": "proper_noun",
+              "gloss": "Nolbu’s",
+              "isProperNoun": true,
+              "particle": "의",
+              "structureId": "s1_part_ui_possessive",
+              "phonetic": "놀부에"
+            },
+            {
+              "surface": "집은",
+              "lemmaId": "집",
+              "pos": "place",
+              "gloss": "house (topic)",
+              "particle": "은",
+              "structureId": "s1_part_eunneun_topic",
+              "phonetic": "지븐"
+            },
+            {
+              "surface": "크고",
+              "lemmaId": "크다",
+              "pos": "adj",
+              "gloss": "was big and",
+              "structureId": "s1_conn_go_and"
+            },
+            {
+              "surface": "돈도",
+              "lemmaId": "돈",
+              "pos": "noun",
+              "gloss": "money too",
+              "particle": "도",
+              "structureId": "s1_part_do_also"
+            },
+            {
+              "surface": "많았어요",
+              "lemmaId": "많다",
+              "pos": "adj",
+              "gloss": "was much / a lot",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "마나써요"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "ko": "그리고 놀부는 욕심이 많은 사람이었어요.",
+          "phoneticOverride": "그리고 놀부는 욕씨미 마는 사라미여써요.",
+          "charCount": 17,
+          "en": "And Nolbu was a greedy person.",
+          "tokens": [
+            {
+              "surface": "그리고",
+              "lemmaId": "그리고",
+              "pos": "grammar",
+              "gloss": "and",
+              "structureId": "s1_conn_geurigo_and"
+            },
+            {
+              "surface": "놀부는",
+              "lemmaId": "놀부",
+              "pos": "proper_noun",
+              "gloss": "Nolbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "욕심이",
+              "lemmaId": "욕심",
+              "pos": "noun",
+              "gloss": "greed (subject)",
+              "particle": "이",
+              "structureId": "s1_part_iga_subject",
+              "phonetic": "욕씨미"
+            },
+            {
+              "surface": "많은",
+              "lemmaId": "많다",
+              "pos": "adj",
+              "gloss": "much",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "마는"
+            },
+            {
+              "surface": "사람이었어요",
+              "lemmaId": "사람",
+              "pos": "person",
+              "gloss": "was a person",
+              "structureId": "s1_pred_copula_ieyo",
+              "phonetic": "사라미여써요"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "ko": "하지만 흥부는 동생이고, 가난했어요.",
+          "phoneticOverride": "하지만 흥부는 동생이고 가나내써요.",
+          "charCount": 15,
+          "en": "But Heungbu was the younger brother, and he was poor.",
+          "tokens": [
+            {
+              "surface": "하지만",
+              "lemmaId": "하지만",
+              "pos": "grammar",
+              "gloss": "but",
+              "structureId": "s1_conn_hajiman_but"
+            },
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "동생이고",
+              "lemmaId": "동생",
+              "pos": "person",
+              "gloss": "was the younger brother and",
+              "structureId": "s1_conn_go_and"
+            },
+            {
+              "surface": "가난했어요",
+              "lemmaId": "가난하다",
+              "pos": "adj",
+              "gloss": "was poor",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "가나내써요"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "ko": "흥부의 집은 작았지만, 흥부는 진짜 착했어요.",
+          "phoneticOverride": "흥부에 지븐 자가찌만 흥부는 진짜 차캐써요.",
+          "charCount": 18,
+          "en": "Heungbu’s house was small, but Heungbu was truly kind.",
+          "tokens": [
+            {
+              "surface": "흥부의",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu’s",
+              "isProperNoun": true,
+              "particle": "의",
+              "structureId": "s1_part_ui_possessive",
+              "phonetic": "흥부에"
+            },
+            {
+              "surface": "집은",
+              "lemmaId": "집",
+              "pos": "place",
+              "gloss": "house (topic)",
+              "particle": "은",
+              "structureId": "s1_part_eunneun_topic",
+              "phonetic": "지븐"
+            },
+            {
+              "surface": "작았지만",
+              "lemmaId": "작다",
+              "pos": "adj",
+              "gloss": "was small, but",
+              "structureId": "s1_conn_jiman_but",
+              "phonetic": "자가찌만"
+            },
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "진짜",
+              "lemmaId": "진짜",
+              "pos": "adv",
+              "gloss": "truly / really"
+            },
+            {
+              "surface": "착했어요",
+              "lemmaId": "착하다",
+              "pos": "adj",
+              "gloss": "was kind",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "차캐써요"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "ko": "흥부는 아버지, 어머니, 아이와 같이 작은 집에서 살았어요.",
+          "phoneticOverride": "흥부는 아버지 어머니 아이와 가치 자근 지베서 사라써요.",
+          "charCount": 23,
+          "en": "Heungbu lived with his father, mother, and child in the small house.",
+          "tokens": [
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "아버지",
+              "lemmaId": "아버지",
+              "pos": "person",
+              "gloss": "father"
+            },
+            {
+              "surface": "어머니",
+              "lemmaId": "어머니",
+              "pos": "person",
+              "gloss": "mother"
+            },
+            {
+              "surface": "아이와",
+              "lemmaId": "아이",
+              "pos": "person",
+              "gloss": "with a child",
+              "particle": "와",
+              "structureId": "s1_part_wagwa_and_with"
+            },
+            {
+              "surface": "같이",
+              "lemmaId": "같이",
+              "pos": "adv",
+              "gloss": "together",
+              "phonetic": "가치"
+            },
+            {
+              "surface": "작은",
+              "lemmaId": "작다",
+              "pos": "adj",
+              "gloss": "small",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "자근"
+            },
+            {
+              "surface": "집에서",
+              "lemmaId": "집",
+              "pos": "place",
+              "gloss": "in the house",
+              "particle": "에서",
+              "structureId": "s1_part_eseo_action_place",
+              "phonetic": "지베서"
+            },
+            {
+              "surface": "살았어요",
+              "lemmaId": "살다",
+              "pos": "verb",
+              "gloss": "lived",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "사라써요"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "ko": "작은 집에서 흥부 가족은 밥을 먹고 물을 마셨고, 친구도 만났어요.",
+          "phoneticOverride": "자근 지베서 흥부 가족은 밥을 먹꼬 무를 마셔꼬 친구도 만나써요.",
+          "charCount": 26,
+          "en": "In the small house, Heungbu’s family ate rice and drank water, and they also met a friend.",
+          "tokens": [
+            {
+              "surface": "작은",
+              "lemmaId": "작다",
+              "pos": "adj",
+              "gloss": "small",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "자근"
+            },
+            {
+              "surface": "집에서",
+              "lemmaId": "집",
+              "pos": "place",
+              "gloss": "in the house",
+              "particle": "에서",
+              "structureId": "s1_part_eseo_action_place",
+              "phonetic": "지베서"
+            },
+            {
+              "surface": "흥부",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu",
+              "isProperNoun": true
+            },
+            {
+              "surface": "가족은",
+              "lemmaId": "가족",
+              "pos": "person",
+              "gloss": "family (topic)",
+              "particle": "은",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "밥을",
+              "lemmaId": "밥",
+              "pos": "food",
+              "gloss": "rice / a meal",
+              "particle": "을",
+              "structureId": "s1_part_eulreul_object"
+            },
+            {
+              "surface": "먹고",
+              "lemmaId": "먹다",
+              "pos": "verb",
+              "gloss": "ate and",
+              "structureId": "s1_conn_go_and",
+              "phonetic": "먹꼬"
+            },
+            {
+              "surface": "물을",
+              "lemmaId": "물",
+              "pos": "food",
+              "gloss": "water",
+              "particle": "을",
+              "structureId": "s1_part_eulreul_object",
+              "phonetic": "무를"
+            },
+            {
+              "surface": "마셨고",
+              "lemmaId": "마시다",
+              "pos": "verb",
+              "gloss": "drank and",
+              "structureId": "s1_conn_go_and",
+              "phonetic": "마셔꼬"
+            },
+            {
+              "surface": "친구도",
+              "lemmaId": "친구",
+              "pos": "person",
+              "gloss": "a friend too",
+              "particle": "도",
+              "structureId": "s1_part_do_also"
+            },
+            {
+              "surface": "만났어요",
+              "lemmaId": "만나다",
+              "pos": "verb",
+              "gloss": "met",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "만나써요"
+            }
+          ]
+        }
+      ],
+      "grammarNotes": [
+        "s1_part_e_time_place — 에 marks a time (옛날에, 봄에는) or a place of existence or arrival (집에, 박에).",
+        "s1_part_wagwa_and_with — 와/과 means “and” between nouns or “with” a companion (놀부와 흥부, 가족과 같이).",
+        "s1_part_eunneun_topic — 은/는 marks the topic, often contrasting one person with another (놀부는 vs 흥부는).",
+        "s1_pred_copula_ieyo — copula 이다 in the polite past -였어요/-이었어요 (형제였어요, 부자였어요).",
+        "s1_conn_go_and — -고 links two clauses or descriptions (형이고, 크고, 심었고).",
+        "s1_part_iga_subject — 이/가 marks the grammatical subject (욕심이, 봄이, 제비가, 다리가, 박이).",
+        "s1_mod_adj_eun_n — adjective modifier -은/ㄴ before a noun (작은 집, 큰 박, 아픈 제비, 착한 흥부, 많은 부자).",
+        "s1_part_ui_possessive — 의 marks possession (놀부의 집, 흥부의 집).",
+        "s1_part_do_also — 도 means “also/too” (돈도, 가족도, 친구도).",
+        "s1_pred_past_asseo_eosseo — polite past -았/었어요 for verbs and adjectives (살았어요, 아팠어요, 기뻤어요).",
+        "s1_conn_geurigo_and — 그리고 means “and/and then” and adds the next fact or event.",
+        "s1_conn_hajiman_but — 하지만 means “but” and contrasts the following clause with what came before.",
+        "s1_conn_jiman_but — -지만 means “but/although” and sets up a contrast (작았지만).",
+        "s1_part_eseo_action_place — 에서 marks the place where an action happens (작은 집에서 살았어요).",
+        "s1_part_eulreul_object — 을/를 marks the direct object (제비를, 씨앗을, 큰 박을)."
+      ],
+      "questions": [
+        {
+          "id": "s1-story-heungbu-01-q1",
+          "kind": "mcq",
+          "questionType": "literal",
+          "promptEn": "Which fact about the characters is true in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Heungbu was the older brother."
+            },
+            {
+              "id": "b",
+              "en": "Nolbu was the older brother."
+            },
+            {
+              "id": "c",
+              "en": "They were friends from school, not brothers."
+            },
+            {
+              "id": "d",
+              "en": "The two brothers were the same age."
+            }
+          ],
+          "answerId": "b",
+          "targetLemmaId": "형",
+          "structureId": "s1_part_eunneun_topic",
+          "explanationEn": "놀부는 형이고 says Nolbu was the older brother.",
+          "evidenceSentenceIndices": [
+            1
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-01-q2",
+          "kind": "mcq",
+          "questionType": "literal",
+          "promptEn": "Which detail is stated in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Nolbu was poor."
+            },
+            {
+              "id": "b",
+              "en": "Heungbu was poor."
+            },
+            {
+              "id": "c",
+              "en": "The two brothers were both rich."
+            },
+            {
+              "id": "d",
+              "en": "Heungbu was a rich merchant."
+            }
+          ],
+          "answerId": "b",
+          "targetLemmaId": "가난하다",
+          "structureId": "s1_pred_past_asseo_eosseo",
+          "explanationEn": "흥부는 동생이고, 가난했어요 says Heungbu was poor.",
+          "evidenceSentenceIndices": [
+            4
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-01-q3",
+          "kind": "mcq",
+          "questionType": "inference_relational",
+          "promptEn": "Which contrast does this episode make?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Heungbu’s house was small, but Heungbu was kind."
+            },
+            {
+              "id": "b",
+              "en": "Heungbu’s house was small, but Heungbu was greedy."
+            },
+            {
+              "id": "c",
+              "en": "Nolbu’s house was big, but Nolbu was kind."
+            },
+            {
+              "id": "d",
+              "en": "Nolbu’s house was small, but Nolbu was kind."
+            }
+          ],
+          "answerId": "a",
+          "targetLemmaId": "착하다",
+          "structureId": "s1_conn_jiman_but",
+          "explanationEn": "흥부의 집은 작았지만, 흥부는 진짜 착했어요 contrasts the small house with Heungbu’s kindness.",
+          "evidenceSentenceIndices": [
+            5
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-01-q4",
+          "kind": "mcq",
+          "questionType": "inference_relational",
+          "promptEn": "Which paired detail is connected in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Nolbu had a lot of money, and he was kind."
+            },
+            {
+              "id": "b",
+              "en": "Heungbu had a lot of money, and he was greedy."
+            },
+            {
+              "id": "c",
+              "en": "Nolbu had a lot of money, and he was greedy."
+            },
+            {
+              "id": "d",
+              "en": "Heungbu was poor, and he was greedy."
+            }
+          ],
+          "answerId": "c",
+          "targetLemmaId": "욕심",
+          "structureId": "s1_conn_geurigo_and",
+          "explanationEn": "그리고 adds that Nolbu, who had a lot of money, was a greedy person.",
+          "evidenceSentenceIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-01-q5",
+          "kind": "mcq",
+          "questionType": "main_idea_sequence",
+          "promptEn": "Which sequence best matches what happens in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "The other brother’s life is described first, then the brothers are introduced, then the family meal is described."
+            },
+            {
+              "id": "b",
+              "en": "The brothers are introduced, then one brother’s circumstances are described, then the other brother’s circumstances are described."
+            },
+            {
+              "id": "c",
+              "en": "The brothers argue over money, then one leaves the house, then the family moves away."
+            },
+            {
+              "id": "d",
+              "en": "The brothers share a large house, then they lose their money, then they live apart."
+            }
+          ],
+          "answerId": "b",
+          "targetLemmaId": "형제",
+          "structureId": "s1_conn_hajiman_but",
+          "explanationEn": "The episode first introduces the brothers, then describes Nolbu, then describes Heungbu and his family.",
+          "evidenceSentenceIndices": [
+            0,
+            1,
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-story-heungbu-02",
+      "type": "story",
+      "stage": "S1",
+      "titleKo": "아픈 제비",
+      "titleEn": "The Hurt Swallow",
+      "arcId": "s1-arc-heungbu",
+      "chapterIndex": 2,
+      "totalChapters": 3,
+      "prerequisiteChapterId": "s1-story-heungbu-01",
+      "register": "spoken_polite",
+      "isProbeOnly": false,
+      "difficulty": 0.43,
+      "topic": "folktale",
+      "source": "흥부와 놀부",
+      "properNounIds": [
+        "흥부"
+      ],
+      "targetLemmaIds": [
+        "봄",
+        "제비",
+        "다리#leg",
+        "도와주다",
+        "씨앗"
+      ],
+      "en": "Spring came. In spring, the weather was good. A little swallow came to Heungbu’s small house. The swallow’s leg hurt. So kind Heungbu helped the hurt swallow. Heungbu’s family also saw the hurt swallow. Later, the swallow was all right. And later the swallow came again and gave Heungbu a small seed.",
+      "enVariants": [
+        "Spring arrived, and the weather was fine. A little swallow came to Heungbu’s small house with a hurt leg. So kind Heungbu helped it, and his family saw the hurt swallow too. Later the swallow recovered. Later still, it came back and gave Heungbu a small seed."
+      ],
+      "charCount": 110,
+      "allLemmaIds": [
+        "봄",
+        "오다",
+        "날씨",
+        "좋다",
+        "작다",
+        "제비",
+        "집",
+        "다리#leg",
+        "아프다",
+        "그래서",
+        "착하다",
+        "도와주다",
+        "가족",
+        "보다",
+        "나중에",
+        "괜찮다",
+        "그리고",
+        "다시",
+        "씨앗",
+        "주다"
+      ],
+      "structureIds": [
+        "s1_part_iga_subject",
+        "s1_pred_past_asseo_eosseo",
+        "s1_part_e_time_place",
+        "s1_mod_adj_eun_n",
+        "s1_part_ui_possessive",
+        "s1_part_eunneun_topic",
+        "s1_conn_geuraeseo_so",
+        "s1_part_eulreul_object",
+        "s1_part_do_also",
+        "s1_conn_geurigo_and",
+        "s1_conn_aseo_eoseo_cause_seq",
+        "s1_part_ege_hante_to"
+      ],
+      "ko": "봄이 왔어요. 봄에는 날씨가 좋았어요. 작은 제비가 흥부의 작은 집에 왔어요. 제비는 다리가 아팠어요. 그래서 착한 흥부는 아픈 제비를 도와주었어요. 흥부의 가족도 아픈 제비를 봤어요. 나중에 제비는 괜찮았어요. 그리고 나중에 제비가 다시 와서 작은 씨앗을 흥부에게 주었어요.",
+      "sentences": [
+        {
+          "index": 0,
+          "ko": "봄이 왔어요.",
+          "phoneticOverride": "보미 와써요.",
+          "charCount": 5,
+          "en": "Spring came.",
+          "tokens": [
+            {
+              "surface": "봄이",
+              "lemmaId": "봄",
+              "pos": "time",
+              "gloss": "spring (subject)",
+              "particle": "이",
+              "structureId": "s1_part_iga_subject",
+              "phonetic": "보미"
+            },
+            {
+              "surface": "왔어요",
+              "lemmaId": "오다",
+              "pos": "verb",
+              "gloss": "came",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "와써요"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "ko": "봄에는 날씨가 좋았어요.",
+          "phoneticOverride": "보메는 날씨가 조아써요.",
+          "charCount": 10,
+          "en": "In spring, the weather was good.",
+          "tokens": [
+            {
+              "surface": "봄에는",
+              "lemmaId": "봄",
+              "pos": "time",
+              "gloss": "in spring",
+              "particle": "에는",
+              "structureId": "s1_part_e_time_place",
+              "phonetic": "보메는"
+            },
+            {
+              "surface": "날씨가",
+              "lemmaId": "날씨",
+              "pos": "noun",
+              "gloss": "weather (subject)",
+              "particle": "가",
+              "structureId": "s1_part_iga_subject"
+            },
+            {
+              "surface": "좋았어요",
+              "lemmaId": "좋다",
+              "pos": "adj",
+              "gloss": "was good",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "조아써요"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "ko": "작은 제비가 흥부의 작은 집에 왔어요.",
+          "phoneticOverride": "자근 제비가 흥부에 자근 지베 와써요.",
+          "charCount": 15,
+          "en": "A little swallow came to Heungbu’s small house.",
+          "tokens": [
+            {
+              "surface": "작은",
+              "lemmaId": "작다",
+              "pos": "adj",
+              "gloss": "little / small",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "자근"
+            },
+            {
+              "surface": "제비가",
+              "lemmaId": "제비",
+              "pos": "noun",
+              "gloss": "swallow (bird, subject)",
+              "particle": "가",
+              "structureId": "s1_part_iga_subject",
+              "culturalNoteEn": "제비 is a swallow. In 흥부와 놀부, the swallow Heungbu helps later brings back a seed."
+            },
+            {
+              "surface": "흥부의",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu’s",
+              "isProperNoun": true,
+              "particle": "의",
+              "structureId": "s1_part_ui_possessive",
+              "phonetic": "흥부에"
+            },
+            {
+              "surface": "작은",
+              "lemmaId": "작다",
+              "pos": "adj",
+              "gloss": "small",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "자근"
+            },
+            {
+              "surface": "집에",
+              "lemmaId": "집",
+              "pos": "place",
+              "gloss": "to the house",
+              "particle": "에",
+              "structureId": "s1_part_e_time_place",
+              "phonetic": "지베"
+            },
+            {
+              "surface": "왔어요",
+              "lemmaId": "오다",
+              "pos": "verb",
+              "gloss": "came",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "와써요"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "ko": "제비는 다리가 아팠어요.",
+          "phoneticOverride": "제비는 다리가 아파써요.",
+          "charCount": 10,
+          "en": "The swallow’s leg hurt.",
+          "tokens": [
+            {
+              "surface": "제비는",
+              "lemmaId": "제비",
+              "pos": "noun",
+              "gloss": "the swallow (topic)",
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "다리가",
+              "lemmaId": "다리#leg",
+              "pos": "noun",
+              "gloss": "leg (subject)",
+              "particle": "가",
+              "structureId": "s1_part_iga_subject"
+            },
+            {
+              "surface": "아팠어요",
+              "lemmaId": "아프다",
+              "pos": "adj",
+              "gloss": "hurt / was in pain",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "아파써요"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "ko": "그래서 착한 흥부는 아픈 제비를 도와주었어요.",
+          "phoneticOverride": "그래서 차칸 흥부는 아픈 제비를 도와주어써요.",
+          "charCount": 19,
+          "en": "So kind Heungbu helped the hurt swallow.",
+          "tokens": [
+            {
+              "surface": "그래서",
+              "lemmaId": "그래서",
+              "pos": "grammar",
+              "gloss": "so / therefore",
+              "structureId": "s1_conn_geuraeseo_so"
+            },
+            {
+              "surface": "착한",
+              "lemmaId": "착하다",
+              "pos": "adj",
+              "gloss": "kind",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "차칸"
+            },
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "아픈",
+              "lemmaId": "아프다",
+              "pos": "adj",
+              "gloss": "hurt",
+              "structureId": "s1_mod_adj_eun_n"
+            },
+            {
+              "surface": "제비를",
+              "lemmaId": "제비",
+              "pos": "noun",
+              "gloss": "the swallow (object)",
+              "particle": "를",
+              "structureId": "s1_part_eulreul_object"
+            },
+            {
+              "surface": "도와주었어요",
+              "lemmaId": "도와주다",
+              "pos": "verb",
+              "gloss": "helped",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "도와주어써요"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "ko": "흥부의 가족도 아픈 제비를 봤어요.",
+          "phoneticOverride": "흥부에 가족또 아픈 제비를 봐써요.",
+          "charCount": 14,
+          "en": "Heungbu’s family also saw the hurt swallow.",
+          "tokens": [
+            {
+              "surface": "흥부의",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu’s",
+              "isProperNoun": true,
+              "particle": "의",
+              "structureId": "s1_part_ui_possessive",
+              "phonetic": "흥부에"
+            },
+            {
+              "surface": "가족도",
+              "lemmaId": "가족",
+              "pos": "person",
+              "gloss": "family too",
+              "particle": "도",
+              "structureId": "s1_part_do_also",
+              "phonetic": "가족또"
+            },
+            {
+              "surface": "아픈",
+              "lemmaId": "아프다",
+              "pos": "adj",
+              "gloss": "hurt",
+              "structureId": "s1_mod_adj_eun_n"
+            },
+            {
+              "surface": "제비를",
+              "lemmaId": "제비",
+              "pos": "noun",
+              "gloss": "the swallow (object)",
+              "particle": "를",
+              "structureId": "s1_part_eulreul_object"
+            },
+            {
+              "surface": "봤어요",
+              "lemmaId": "보다",
+              "pos": "verb",
+              "gloss": "saw",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "봐써요"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "ko": "나중에 제비는 괜찮았어요.",
+          "phoneticOverride": "나중에 제비는 괜차나써요.",
+          "charCount": 11,
+          "en": "Later, the swallow was all right.",
+          "tokens": [
+            {
+              "surface": "나중에",
+              "lemmaId": "나중에",
+              "pos": "adv",
+              "gloss": "later"
+            },
+            {
+              "surface": "제비는",
+              "lemmaId": "제비",
+              "pos": "noun",
+              "gloss": "the swallow (topic)",
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "괜찮았어요",
+              "lemmaId": "괜찮다",
+              "pos": "adj",
+              "gloss": "was all right",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "괜차나써요"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "ko": "그리고 나중에 제비가 다시 와서 작은 씨앗을 흥부에게 주었어요.",
+          "phoneticOverride": "그리고 나중에 제비가 다시 와서 자근 씨아슬 흥부에게 주어써요.",
+          "charCount": 26,
+          "en": "And later the swallow came again and gave Heungbu a small seed.",
+          "tokens": [
+            {
+              "surface": "그리고",
+              "lemmaId": "그리고",
+              "pos": "grammar",
+              "gloss": "and then",
+              "structureId": "s1_conn_geurigo_and"
+            },
+            {
+              "surface": "나중에",
+              "lemmaId": "나중에",
+              "pos": "adv",
+              "gloss": "later"
+            },
+            {
+              "surface": "제비가",
+              "lemmaId": "제비",
+              "pos": "noun",
+              "gloss": "the swallow (subject)",
+              "particle": "가",
+              "structureId": "s1_part_iga_subject"
+            },
+            {
+              "surface": "다시",
+              "lemmaId": "다시",
+              "pos": "adv",
+              "gloss": "again"
+            },
+            {
+              "surface": "와서",
+              "lemmaId": "오다",
+              "pos": "verb",
+              "gloss": "came and",
+              "structureId": "s1_conn_aseo_eoseo_cause_seq"
+            },
+            {
+              "surface": "작은",
+              "lemmaId": "작다",
+              "pos": "adj",
+              "gloss": "small",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "자근"
+            },
+            {
+              "surface": "씨앗을",
+              "lemmaId": "씨앗",
+              "pos": "noun",
+              "gloss": "seed (object)",
+              "particle": "을",
+              "structureId": "s1_part_eulreul_object",
+              "phonetic": "씨아슬",
+              "culturalNoteEn": "씨앗 is a seed. In the folktale the swallow brings a gourd seed, which later grows into the gourds of episode 3."
+            },
+            {
+              "surface": "흥부에게",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "to Heungbu",
+              "isProperNoun": true,
+              "particle": "에게",
+              "structureId": "s1_part_ege_hante_to"
+            },
+            {
+              "surface": "주었어요",
+              "lemmaId": "주다",
+              "pos": "verb",
+              "gloss": "gave",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "주어써요"
+            }
+          ]
+        }
+      ],
+      "grammarNotes": [
+        "s1_part_iga_subject — 이/가 marks the grammatical subject (욕심이, 봄이, 제비가, 다리가, 박이).",
+        "s1_pred_past_asseo_eosseo — polite past -았/었어요 for verbs and adjectives (살았어요, 아팠어요, 기뻤어요).",
+        "s1_part_e_time_place — 에 marks a time (옛날에, 봄에는) or a place of existence or arrival (집에, 박에).",
+        "s1_mod_adj_eun_n — adjective modifier -은/ㄴ before a noun (작은 집, 큰 박, 아픈 제비, 착한 흥부, 많은 부자).",
+        "s1_part_ui_possessive — 의 marks possession (놀부의 집, 흥부의 집).",
+        "s1_part_eunneun_topic — 은/는 marks the topic, often contrasting one person with another (놀부는 vs 흥부는).",
+        "s1_conn_geuraeseo_so — 그래서 means “so/therefore” and links a cause to its result.",
+        "s1_part_eulreul_object — 을/를 marks the direct object (제비를, 씨앗을, 큰 박을).",
+        "s1_part_do_also — 도 means “also/too” (돈도, 가족도, 친구도).",
+        "s1_conn_geurigo_and — 그리고 means “and/and then” and adds the next fact or event.",
+        "s1_conn_aseo_eoseo_cause_seq — -아/어서 links a prior action to the next one (와서 = came and then).",
+        "s1_part_ege_hante_to — 에게 marks the person who receives something (흥부에게 주었어요)."
+      ],
+      "questions": [
+        {
+          "id": "s1-story-heungbu-02-q1",
+          "kind": "mcq",
+          "questionType": "literal",
+          "promptEn": "Which detail about the setting or time is stated in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Winter came."
+            },
+            {
+              "id": "b",
+              "en": "Summer came."
+            },
+            {
+              "id": "c",
+              "en": "Spring came."
+            },
+            {
+              "id": "d",
+              "en": "Autumn came."
+            }
+          ],
+          "answerId": "c",
+          "targetLemmaId": "봄",
+          "structureId": "s1_part_iga_subject",
+          "explanationEn": "봄이 왔어요 means spring came.",
+          "evidenceSentenceIndices": [
+            0
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-02-q2",
+          "kind": "mcq",
+          "questionType": "literal",
+          "promptEn": "Which detail is stated in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "The swallow’s wing hurt."
+            },
+            {
+              "id": "b",
+              "en": "The swallow’s leg hurt."
+            },
+            {
+              "id": "c",
+              "en": "Heungbu’s leg hurt."
+            },
+            {
+              "id": "d",
+              "en": "Nolbu’s leg hurt."
+            }
+          ],
+          "answerId": "b",
+          "targetLemmaId": "다리#leg",
+          "structureId": "s1_part_iga_subject",
+          "explanationEn": "제비는 다리가 아팠어요 says the swallow’s leg hurt.",
+          "evidenceSentenceIndices": [
+            3
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-02-q3",
+          "kind": "mcq",
+          "questionType": "inference_relational",
+          "promptEn": "Which cause-and-effect link is shown in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Because the swallow was hurt, Nolbu helped it."
+            },
+            {
+              "id": "b",
+              "en": "Because the swallow brought money, Heungbu helped it."
+            },
+            {
+              "id": "c",
+              "en": "Because the weather was cold, Heungbu chased it away."
+            },
+            {
+              "id": "d",
+              "en": "Because the swallow was hurt, Heungbu helped it."
+            }
+          ],
+          "answerId": "d",
+          "targetLemmaId": "그래서",
+          "structureId": "s1_conn_geuraeseo_so",
+          "explanationEn": "그래서 links the hurt swallow to kind Heungbu helping it.",
+          "evidenceSentenceIndices": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-02-q4",
+          "kind": "mcq",
+          "questionType": "inference_relational",
+          "promptEn": "Which fact about the characters is true in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Nolbu helped the swallow."
+            },
+            {
+              "id": "b",
+              "en": "Heungbu helped the swallow."
+            },
+            {
+              "id": "c",
+              "en": "The swallow helped Nolbu."
+            },
+            {
+              "id": "d",
+              "en": "Nobody helped the swallow."
+            }
+          ],
+          "answerId": "b",
+          "targetLemmaId": "도와주다",
+          "structureId": "s1_part_eunneun_topic",
+          "explanationEn": "착한 흥부는 아픈 제비를 도와주었어요 says Heungbu helped the swallow.",
+          "evidenceSentenceIndices": [
+            4
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-02-q5",
+          "kind": "mcq",
+          "questionType": "main_idea_sequence",
+          "promptEn": "Which sequence best matches what happens in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "The swallow came back first, then it arrived hurt, then it was helped."
+            },
+            {
+              "id": "b",
+              "en": "The swallow was chased away, then it left, then it never came back."
+            },
+            {
+              "id": "c",
+              "en": "The swallow arrived, then it was helped, then it later came back."
+            },
+            {
+              "id": "d",
+              "en": "The swallow arrived healthy, ate with Nolbu, and stayed through the season."
+            }
+          ],
+          "answerId": "c",
+          "targetLemmaId": "다시",
+          "structureId": "s1_conn_geurigo_and",
+          "explanationEn": "The swallow arrives, Heungbu helps it, it recovers, and later it comes back with a seed.",
+          "evidenceSentenceIndices": [
+            2,
+            4,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-story-heungbu-03",
+      "type": "story",
+      "stage": "S1",
+      "titleKo": "박 속의 선물",
+      "titleEn": "The Gift Inside the Gourd",
+      "arcId": "s1-arc-heungbu",
+      "chapterIndex": 3,
+      "totalChapters": 3,
+      "prerequisiteChapterId": "s1-story-heungbu-02",
+      "register": "spoken_polite",
+      "isProbeOnly": false,
+      "difficulty": 0.45,
+      "topic": "folktale",
+      "source": "흥부와 놀부",
+      "properNounIds": [
+        "흥부"
+      ],
+      "targetLemmaIds": [
+        "씨앗",
+        "심다",
+        "자라다",
+        "박#gourd",
+        "열다",
+        "기쁘다"
+      ],
+      "en": "Heungbu planted the seed, and big gourds grew. Later, there were many big gourds at Heungbu’s small house. Heungbu opened a big gourd. In the big gourd there was a lot of money, rice, delicious food, fruit, and apples too. Heungbu ate the delicious food together with his father, mother, and child. And people from the village came to Heungbu’s house too. Heungbu ate food and drank water together with the village people. Heungbu’s family and the village people were happy.",
+      "enVariants": [
+        "Heungbu planted the seed, and big gourds grew. Later many big gourds stood at his small house. He opened a big one and found money, rice, delicious food, fruit, and apples. He ate with his father, mother, and child. Then village people came too, and he ate and drank with them. Heungbu’s family and the village people were happy."
+      ],
+      "charCount": 140,
+      "allLemmaIds": [
+        "씨앗",
+        "심다",
+        "크다",
+        "박#gourd",
+        "자라다",
+        "나중에",
+        "작다",
+        "집",
+        "많다",
+        "열다",
+        "돈",
+        "밥",
+        "맛있다",
+        "음식",
+        "과일",
+        "사과",
+        "아버지",
+        "어머니",
+        "아이",
+        "같이",
+        "먹다",
+        "그리고",
+        "마을",
+        "사람",
+        "오다",
+        "물",
+        "마시다",
+        "가족",
+        "기쁘다"
+      ],
+      "structureIds": [
+        "s1_part_eunneun_topic",
+        "s1_part_eulreul_object",
+        "s1_conn_go_and",
+        "s1_mod_adj_eun_n",
+        "s1_part_iga_subject",
+        "s1_pred_past_asseo_eosseo",
+        "s1_part_ui_possessive",
+        "s1_part_e_time_place",
+        "s1_part_wagwa_and_with",
+        "s1_part_do_also",
+        "s1_conn_geurigo_and"
+      ],
+      "ko": "흥부는 씨앗을 심었고, 큰 박이 자랐어요. 나중에 흥부의 작은 집에 큰 박이 많았어요. 흥부는 큰 박을 열었어요. 큰 박에 돈과 밥과 맛있는 음식, 과일과 사과도 많았어요. 흥부는 아버지, 어머니, 아이와 같이 맛있는 음식을 먹었어요. 그리고 마을 사람도 흥부의 집에 왔어요. 흥부는 마을 사람과 같이 음식을 먹고 물을 마셨어요. 흥부 가족과 마을 사람은 기뻤어요.",
+      "sentences": [
+        {
+          "index": 0,
+          "ko": "흥부는 씨앗을 심었고, 큰 박이 자랐어요.",
+          "phoneticOverride": "흥부는 씨아슬 시멌꼬 큰 바기 자라써요.",
+          "charCount": 16,
+          "en": "Heungbu planted the seed, and big gourds grew.",
+          "tokens": [
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "씨앗을",
+              "lemmaId": "씨앗",
+              "pos": "noun",
+              "gloss": "seed (object)",
+              "particle": "을",
+              "structureId": "s1_part_eulreul_object",
+              "phonetic": "씨아슬",
+              "culturalNoteEn": "씨앗 is a seed. The swallow gave Heungbu a seed in the previous episode; here he plants it and gourds grow."
+            },
+            {
+              "surface": "심었고",
+              "lemmaId": "심다",
+              "pos": "verb",
+              "gloss": "planted and",
+              "structureId": "s1_conn_go_and",
+              "phonetic": "시멌꼬"
+            },
+            {
+              "surface": "큰",
+              "lemmaId": "크다",
+              "pos": "adj",
+              "gloss": "big",
+              "structureId": "s1_mod_adj_eun_n"
+            },
+            {
+              "surface": "박이",
+              "lemmaId": "박#gourd",
+              "pos": "noun",
+              "gloss": "gourds (subject)",
+              "particle": "이",
+              "structureId": "s1_part_iga_subject",
+              "phonetic": "바기",
+              "culturalNoteEn": "박 is a gourd. In 흥부와 놀부, huge gourds grow and, when opened, hold riches and food."
+            },
+            {
+              "surface": "자랐어요",
+              "lemmaId": "자라다",
+              "pos": "verb",
+              "gloss": "grew",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "자라써요"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "ko": "나중에 흥부의 작은 집에 큰 박이 많았어요.",
+          "phoneticOverride": "나중에 흥부에 자근 지베 큰 바기 마나써요.",
+          "charCount": 17,
+          "en": "Later, there were many big gourds at Heungbu’s small house.",
+          "tokens": [
+            {
+              "surface": "나중에",
+              "lemmaId": "나중에",
+              "pos": "adv",
+              "gloss": "later"
+            },
+            {
+              "surface": "흥부의",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu’s",
+              "isProperNoun": true,
+              "particle": "의",
+              "structureId": "s1_part_ui_possessive",
+              "phonetic": "흥부에"
+            },
+            {
+              "surface": "작은",
+              "lemmaId": "작다",
+              "pos": "adj",
+              "gloss": "small",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "자근"
+            },
+            {
+              "surface": "집에",
+              "lemmaId": "집",
+              "pos": "place",
+              "gloss": "at the house",
+              "particle": "에",
+              "structureId": "s1_part_e_time_place",
+              "phonetic": "지베"
+            },
+            {
+              "surface": "큰",
+              "lemmaId": "크다",
+              "pos": "adj",
+              "gloss": "big",
+              "structureId": "s1_mod_adj_eun_n"
+            },
+            {
+              "surface": "박이",
+              "lemmaId": "박#gourd",
+              "pos": "noun",
+              "gloss": "gourds (subject)",
+              "particle": "이",
+              "structureId": "s1_part_iga_subject",
+              "phonetic": "바기",
+              "culturalNoteEn": "박 is a gourd. In 흥부와 놀부, huge gourds grow and, when opened, hold riches and food."
+            },
+            {
+              "surface": "많았어요",
+              "lemmaId": "많다",
+              "pos": "adj",
+              "gloss": "were many",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "마나써요"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "ko": "흥부는 큰 박을 열었어요.",
+          "phoneticOverride": "흥부는 큰 바글 여러써요.",
+          "charCount": 10,
+          "en": "Heungbu opened a big gourd.",
+          "tokens": [
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "큰",
+              "lemmaId": "크다",
+              "pos": "adj",
+              "gloss": "big",
+              "structureId": "s1_mod_adj_eun_n"
+            },
+            {
+              "surface": "박을",
+              "lemmaId": "박#gourd",
+              "pos": "noun",
+              "gloss": "gourd (object)",
+              "particle": "을",
+              "structureId": "s1_part_eulreul_object",
+              "phonetic": "바글"
+            },
+            {
+              "surface": "열었어요",
+              "lemmaId": "열다",
+              "pos": "verb",
+              "gloss": "opened",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "여러써요"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "ko": "큰 박에 돈과 밥과 맛있는 음식, 과일과 사과도 많았어요.",
+          "phoneticOverride": "큰 바게 돈과 밥과 마신는 음식 과일과 사과도 마나써요.",
+          "charCount": 22,
+          "en": "In the big gourd there was a lot of money, rice, delicious food, fruit, and apples too.",
+          "tokens": [
+            {
+              "surface": "큰",
+              "lemmaId": "크다",
+              "pos": "adj",
+              "gloss": "big",
+              "structureId": "s1_mod_adj_eun_n"
+            },
+            {
+              "surface": "박에",
+              "lemmaId": "박#gourd",
+              "pos": "noun",
+              "gloss": "in the gourd",
+              "particle": "에",
+              "structureId": "s1_part_e_time_place",
+              "phonetic": "바게"
+            },
+            {
+              "surface": "돈과",
+              "lemmaId": "돈",
+              "pos": "noun",
+              "gloss": "money and",
+              "particle": "과",
+              "structureId": "s1_part_wagwa_and_with"
+            },
+            {
+              "surface": "밥과",
+              "lemmaId": "밥",
+              "pos": "food",
+              "gloss": "rice and",
+              "particle": "과",
+              "structureId": "s1_part_wagwa_and_with"
+            },
+            {
+              "surface": "맛있는",
+              "lemmaId": "맛있다",
+              "pos": "adj",
+              "gloss": "delicious",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "마신는"
+            },
+            {
+              "surface": "음식",
+              "lemmaId": "음식",
+              "pos": "food",
+              "gloss": "food"
+            },
+            {
+              "surface": "과일과",
+              "lemmaId": "과일",
+              "pos": "food",
+              "gloss": "fruit and",
+              "particle": "과",
+              "structureId": "s1_part_wagwa_and_with"
+            },
+            {
+              "surface": "사과도",
+              "lemmaId": "사과",
+              "pos": "food",
+              "gloss": "apples too",
+              "particle": "도",
+              "structureId": "s1_part_do_also"
+            },
+            {
+              "surface": "많았어요",
+              "lemmaId": "많다",
+              "pos": "adj",
+              "gloss": "was much / a lot",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "마나써요"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "ko": "흥부는 아버지, 어머니, 아이와 같이 맛있는 음식을 먹었어요.",
+          "phoneticOverride": "흥부는 아버지 어머니 아이와 가치 마신는 음시글 머거써요.",
+          "charCount": 24,
+          "en": "Heungbu ate the delicious food together with his father, mother, and child.",
+          "tokens": [
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "아버지",
+              "lemmaId": "아버지",
+              "pos": "person",
+              "gloss": "father"
+            },
+            {
+              "surface": "어머니",
+              "lemmaId": "어머니",
+              "pos": "person",
+              "gloss": "mother"
+            },
+            {
+              "surface": "아이와",
+              "lemmaId": "아이",
+              "pos": "person",
+              "gloss": "with a child",
+              "particle": "와",
+              "structureId": "s1_part_wagwa_and_with"
+            },
+            {
+              "surface": "같이",
+              "lemmaId": "같이",
+              "pos": "adv",
+              "gloss": "together",
+              "phonetic": "가치"
+            },
+            {
+              "surface": "맛있는",
+              "lemmaId": "맛있다",
+              "pos": "adj",
+              "gloss": "delicious",
+              "structureId": "s1_mod_adj_eun_n",
+              "phonetic": "마신는"
+            },
+            {
+              "surface": "음식을",
+              "lemmaId": "음식",
+              "pos": "food",
+              "gloss": "food (object)",
+              "particle": "을",
+              "structureId": "s1_part_eulreul_object",
+              "phonetic": "음시글"
+            },
+            {
+              "surface": "먹었어요",
+              "lemmaId": "먹다",
+              "pos": "verb",
+              "gloss": "ate",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "머거써요"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "ko": "그리고 마을 사람도 흥부의 집에 왔어요.",
+          "phoneticOverride": "그리고 마을 사람도 흥부에 지베 와써요.",
+          "charCount": 16,
+          "en": "And people from the village came to Heungbu’s house too.",
+          "tokens": [
+            {
+              "surface": "그리고",
+              "lemmaId": "그리고",
+              "pos": "grammar",
+              "gloss": "and then",
+              "structureId": "s1_conn_geurigo_and"
+            },
+            {
+              "surface": "마을",
+              "lemmaId": "마을",
+              "pos": "place",
+              "gloss": "village"
+            },
+            {
+              "surface": "사람도",
+              "lemmaId": "사람",
+              "pos": "person",
+              "gloss": "people too",
+              "particle": "도",
+              "structureId": "s1_part_do_also"
+            },
+            {
+              "surface": "흥부의",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu’s",
+              "isProperNoun": true,
+              "particle": "의",
+              "structureId": "s1_part_ui_possessive",
+              "phonetic": "흥부에"
+            },
+            {
+              "surface": "집에",
+              "lemmaId": "집",
+              "pos": "place",
+              "gloss": "to the house",
+              "particle": "에",
+              "structureId": "s1_part_e_time_place",
+              "phonetic": "지베"
+            },
+            {
+              "surface": "왔어요",
+              "lemmaId": "오다",
+              "pos": "verb",
+              "gloss": "came",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "와써요"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "ko": "흥부는 마을 사람과 같이 음식을 먹고 물을 마셨어요.",
+          "phoneticOverride": "흥부는 마을 사람과 가치 음시글 먹꼬 무를 마셔써요.",
+          "charCount": 21,
+          "en": "Heungbu ate food and drank water together with the village people.",
+          "tokens": [
+            {
+              "surface": "흥부는",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu (topic)",
+              "isProperNoun": true,
+              "particle": "는",
+              "structureId": "s1_part_eunneun_topic"
+            },
+            {
+              "surface": "마을",
+              "lemmaId": "마을",
+              "pos": "place",
+              "gloss": "village"
+            },
+            {
+              "surface": "사람과",
+              "lemmaId": "사람",
+              "pos": "person",
+              "gloss": "with the people",
+              "particle": "과",
+              "structureId": "s1_part_wagwa_and_with"
+            },
+            {
+              "surface": "같이",
+              "lemmaId": "같이",
+              "pos": "adv",
+              "gloss": "together",
+              "phonetic": "가치"
+            },
+            {
+              "surface": "음식을",
+              "lemmaId": "음식",
+              "pos": "food",
+              "gloss": "food (object)",
+              "particle": "을",
+              "structureId": "s1_part_eulreul_object",
+              "phonetic": "음시글"
+            },
+            {
+              "surface": "먹고",
+              "lemmaId": "먹다",
+              "pos": "verb",
+              "gloss": "ate and",
+              "structureId": "s1_conn_go_and",
+              "phonetic": "먹꼬"
+            },
+            {
+              "surface": "물을",
+              "lemmaId": "물",
+              "pos": "food",
+              "gloss": "water",
+              "particle": "을",
+              "structureId": "s1_part_eulreul_object",
+              "phonetic": "무를"
+            },
+            {
+              "surface": "마셨어요",
+              "lemmaId": "마시다",
+              "pos": "verb",
+              "gloss": "drank",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "마셔써요"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "ko": "흥부 가족과 마을 사람은 기뻤어요.",
+          "phoneticOverride": "흥부 가족과 마을 사라믄 기뻐써요.",
+          "charCount": 14,
+          "en": "Heungbu’s family and the village people were happy.",
+          "tokens": [
+            {
+              "surface": "흥부",
+              "lemmaId": "흥부",
+              "pos": "proper_noun",
+              "gloss": "Heungbu",
+              "isProperNoun": true
+            },
+            {
+              "surface": "가족과",
+              "lemmaId": "가족",
+              "pos": "person",
+              "gloss": "family and",
+              "particle": "과",
+              "structureId": "s1_part_wagwa_and_with"
+            },
+            {
+              "surface": "마을",
+              "lemmaId": "마을",
+              "pos": "place",
+              "gloss": "village"
+            },
+            {
+              "surface": "사람은",
+              "lemmaId": "사람",
+              "pos": "person",
+              "gloss": "people (topic)",
+              "particle": "은",
+              "structureId": "s1_part_eunneun_topic",
+              "phonetic": "사라믄"
+            },
+            {
+              "surface": "기뻤어요",
+              "lemmaId": "기쁘다",
+              "pos": "adj",
+              "gloss": "were happy / were glad",
+              "structureId": "s1_pred_past_asseo_eosseo",
+              "phonetic": "기뻐써요"
+            }
+          ]
+        }
+      ],
+      "grammarNotes": [
+        "s1_part_eunneun_topic — 은/는 marks the topic, often contrasting one person with another (놀부는 vs 흥부는).",
+        "s1_part_eulreul_object — 을/를 marks the direct object (제비를, 씨앗을, 큰 박을).",
+        "s1_conn_go_and — -고 links two clauses or descriptions (형이고, 크고, 심었고).",
+        "s1_mod_adj_eun_n — adjective modifier -은/ㄴ before a noun (작은 집, 큰 박, 아픈 제비, 착한 흥부, 많은 부자).",
+        "s1_part_iga_subject — 이/가 marks the grammatical subject (욕심이, 봄이, 제비가, 다리가, 박이).",
+        "s1_pred_past_asseo_eosseo — polite past -았/었어요 for verbs and adjectives (살았어요, 아팠어요, 기뻤어요).",
+        "s1_part_ui_possessive — 의 marks possession (놀부의 집, 흥부의 집).",
+        "s1_part_e_time_place — 에 marks a time (옛날에, 봄에는) or a place of existence or arrival (집에, 박에).",
+        "s1_part_wagwa_and_with — 와/과 means “and” between nouns or “with” a companion (놀부와 흥부, 가족과 같이).",
+        "s1_part_do_also — 도 means “also/too” (돈도, 가족도, 친구도).",
+        "s1_conn_geurigo_and — 그리고 means “and/and then” and adds the next fact or event."
+      ],
+      "questions": [
+        {
+          "id": "s1-story-heungbu-03-q1",
+          "kind": "mcq",
+          "questionType": "literal",
+          "promptEn": "Which detail is stated in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Nolbu planted the seed."
+            },
+            {
+              "id": "b",
+              "en": "Heungbu planted the seed."
+            },
+            {
+              "id": "c",
+              "en": "The swallow planted the seed."
+            },
+            {
+              "id": "d",
+              "en": "Nobody planted the seed."
+            }
+          ],
+          "answerId": "b",
+          "targetLemmaId": "심다",
+          "structureId": "s1_conn_go_and",
+          "explanationEn": "흥부는 씨앗을 심었고 says Heungbu planted the seed.",
+          "evidenceSentenceIndices": [
+            0
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-03-q2",
+          "kind": "mcq",
+          "questionType": "literal",
+          "promptEn": "Which fact about the characters is true in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Nolbu opened a big gourd."
+            },
+            {
+              "id": "b",
+              "en": "Heungbu opened a small house."
+            },
+            {
+              "id": "c",
+              "en": "The swallow opened a big gourd."
+            },
+            {
+              "id": "d",
+              "en": "Heungbu opened a big gourd."
+            }
+          ],
+          "answerId": "d",
+          "targetLemmaId": "열다",
+          "structureId": "s1_part_eulreul_object",
+          "explanationEn": "흥부는 큰 박을 열었어요 says Heungbu opened a big gourd.",
+          "evidenceSentenceIndices": [
+            2
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-03-q3",
+          "kind": "mcq",
+          "questionType": "inference_relational",
+          "promptEn": "Which paired detail is connected in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "The opened gourd was empty, and nothing was inside."
+            },
+            {
+              "id": "b",
+              "en": "The opened gourd had money and food inside."
+            },
+            {
+              "id": "c",
+              "en": "The opened house had money and food inside."
+            },
+            {
+              "id": "d",
+              "en": "The opened gourd had only clothes inside."
+            }
+          ],
+          "answerId": "b",
+          "targetLemmaId": "돈",
+          "structureId": "s1_part_e_time_place",
+          "explanationEn": "큰 박에 돈과 밥과 맛있는 음식이 많았어요 says the opened gourd held money and food.",
+          "evidenceSentenceIndices": [
+            3
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-03-q4",
+          "kind": "mcq",
+          "questionType": "inference_relational",
+          "promptEn": "Which cause-and-effect link is shown in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "Because village people came, Heungbu ate with them."
+            },
+            {
+              "id": "b",
+              "en": "Because village people came, Nolbu ate with them."
+            },
+            {
+              "id": "c",
+              "en": "Because village people came, Heungbu sent them away."
+            },
+            {
+              "id": "d",
+              "en": "Because the swallow came, Heungbu closed the door."
+            }
+          ],
+          "answerId": "a",
+          "targetLemmaId": "마을",
+          "structureId": "s1_conn_geurigo_and",
+          "explanationEn": "그리고 마을 사람도 흥부의 집에 왔어요 is followed by 흥부는 마을 사람과 같이 음식을 먹고, so the visit is followed by eating together.",
+          "evidenceSentenceIndices": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "s1-story-heungbu-03-q5",
+          "kind": "mcq",
+          "questionType": "main_idea_sequence",
+          "promptEn": "Which sequence best matches what happens in this episode?",
+          "choices": [
+            {
+              "id": "a",
+              "en": "The food was shared first, then a seed was planted, then gourds grew."
+            },
+            {
+              "id": "b",
+              "en": "Nolbu planted a seed, then he kept everything, then the family left."
+            },
+            {
+              "id": "c",
+              "en": "A seed was planted, then gourds grew, then what was inside was shared."
+            },
+            {
+              "id": "d",
+              "en": "Gourds grew first, then the house was sold, then the village people left."
+            }
+          ],
+          "answerId": "c",
+          "targetLemmaId": "자라다",
+          "structureId": "s1_conn_go_and",
+          "explanationEn": "Heungbu plants the seed, gourds grow, he opens one, and the food is shared with family and village people.",
+          "evidenceSentenceIndices": [
+            0,
+            1,
+            2,
+            4,
+            6
+          ]
+        }
+      ]
+    }
+  ]
+}

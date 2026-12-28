@@ -1,0 +1,11 @@
+{
+  "name": "korean-reading-program",
+  "version": "1.1.0-p0",
+  "private": true,
+  "type": "module",
+  "description": "TOPIK 1 Korean Reading Program — reading-first static web app",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "qa:serve": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}
